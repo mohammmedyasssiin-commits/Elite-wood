@@ -21,8 +21,8 @@
   {
    "id": "EW-F18",
    "name": {
-    "ar": "كراسي سفرة خيزران",
-    "en": "Cane Dining Armchairs"
+    "ar": "كرسي سفرة خيزران",
+    "en": "Cane Dining Armchair"
    },
    "about": {
     "ar": "من مشروع سفرة من الورشة EW-014. المقاسات والخامات والتشطيب والتركيب بنأكدهم معاك وقت عرض السعر.",
@@ -33,12 +33,32 @@
     "accents"
    ],
    "photos": [
-    "p14-06",
-    "p14-02",
-    "p14-01",
-    "p14-04"
+    "p14-02"
    ],
    "price": "6500"
+  },
+  {
+   "id": "EW-F22",
+   "name": {
+    "ar": "سفرة كاملة بكراسي خيزران",
+    "en": "Dining Set with Cane Armchairs"
+   },
+   "about": {
+    "ar": "السفرة ومعاها الكراسي الخيزران، من مشروع سفرة من الورشة EW-014. المقاسات والخامات والتشطيب والتركيب بنأكدهم معاك وقت عرض السعر.",
+    "en": "The table with its cane armchairs, shown in The Workshop Dining Set, EW-014. Dimensions, materials, finish and installation requirements are confirmed during your quotation."
+   },
+   "rooms": [
+    "dining"
+   ],
+   "photos": [
+    "p14-07",
+    "p14-03",
+    "p14-05",
+    "p14-01",
+    "p14-06",
+    "p14-04"
+   ],
+   "price": ""
   },
   {
    "id": "EW-F19",
@@ -147,8 +167,8 @@
   {
    "id": "EW-F10",
    "name": {
-    "ar": "سفرة دائرية وكراسي",
-    "en": "Round Dining Table & Chairs"
+    "ar": "سفرة دائرية كاملة بالكراسي",
+    "en": "Round Dining Set with Chairs"
    },
    "about": {
     "ar": "سفرة دائرية، من مشروع الليفينج المفتوح EW-006. بنراجع المقاسات والخامات والتشطيب والتركيب قبل عرض السعر.",
@@ -160,6 +180,25 @@
    "photos": [
     "p06-03",
     "p06-01"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F23",
+   "name": {
+    "ar": "كرسي سفرة خشب بظهر دائري",
+    "en": "Curved-back Wooden Dining Chair"
+   },
+   "about": {
+    "ar": "كرسي السفرة الدائرية، من مشروع الليفينج المفتوح EW-006. المقاسات والخامات والتشطيب والتركيب بنأكدهم معاك وقت عرض السعر.",
+    "en": "The chair from the round dining set, shown in The Open Living Edit, EW-006. Dimensions, materials, finish and installation requirements are confirmed during your quotation."
+   },
+   "rooms": [
+    "dining",
+    "accents"
+   ],
+   "photos": [
+    "u/round-chair.webp"
    ],
    "price": ""
   },
@@ -784,6 +823,7 @@
    ],
    "video": "",
    "pieces": [
+    "EW-F22",
     "EW-F18"
    ]
   },
@@ -999,7 +1039,8 @@
    ],
    "video": "",
    "pieces": [
-    "EW-F10"
+    "EW-F10",
+    "EW-F23"
    ]
   },
   {
