@@ -789,8 +789,8 @@ function panel(id,full){
       ${full?`<p class="about">${t(p.description)}</p>`:''}
       <fieldset><legend>${t('Choose a colour')}</legend>${colours.map((c,i)=>`<label><input type="radio" name="colour-${id}" value="${c}"${i===0?' checked':''}><span>${t(c)}</span></label>`).join('')}</fieldset>
       <strong class="qty-label">${t('Quantity')}</strong>
-      <div class="buy-row">${quantity(1)}<button type="button" class="btn grey" data-add="${id}">${t('Add to order')}</button></div>
-      <a class="btn wide" data-buy="${id}" target="_blank" rel="noopener" href="${waLink(orderMessage([{id,colour:colours[0],qty:1}]))}">${t('Order now on WhatsApp')}</a>
+      <div class="buy-row">${quantity(1)}<button type="button" class="btn" data-add="${id}">${t('Add to order')}</button></div>
+      <a class="btn wa wide" data-buy="${id}" target="_blank" rel="noopener" href="${waLink(orderMessage([{id,colour:colours[0],qty:1}]))}">${t('Order now on WhatsApp')}</a>
       ${full?'':`<a class="link" href="#item-${id}">${t('View full details')}</a>`}
     </div>
   </article>`;
@@ -804,7 +804,7 @@ function searchForm(){return `<form class="search" role="search" data-search><in
 const projectKeys=Object.keys(projectData).sort((a,b)=>projectData[b].code.localeCompare(projectData[a].code));
 const pages={
   home(){return `
-    <section class="hero">${photo('p11-01',t('Oak coffee table and cream corner sofa made by Elite Wood'),'100vw',true)}<div><a class="btn" href="#shop-all">${t('Browse the pieces')}</a><a class="btn" href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">${t('Order on WhatsApp')}</a></div></section>
+    <section class="hero">${photo('p11-01',t('Oak coffee table and cream corner sofa made by Elite Wood'),'100vw',true)}<div><a class="btn" href="#shop-all">${t('Browse the pieces')}</a><a class="btn wa" href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">${t('Order on WhatsApp')}</a></div></section>
     <section class="block"><h2 class="plain">${t('Browse by room')}</h2><div class="promo">${collections.map(([k,s])=>`<a href="#shop-${k}">${photo(s,'','(max-width:760px) 95vw, 25vw')}<span>${t(spaceNames[k])}</span></a>`).join('')}</div></section>
     <section class="block">${panel('EW-F15')}${panel('EW-F13')}</section>
     <section class="block look"><div class="look-text"><h2>${t('The Natural Wood Suite')}</h2><strong>${t('A calm room in cane and oak tones.')}</strong><p>${t('Cane headboard bed and a wooden daybed, made together so the wood and proportions match. Tap a point to see the piece.')}</p><a class="btn" href="#project-suite">${t('View the project')}</a></div>
@@ -822,7 +822,7 @@ const pages={
   project(key){
     const p=projectData[key],items=[...new Set(Object.values(roomViews[key]||{}).flatMap(v=>v.items||[]))].filter(product),first=projectCover(key);
     const shots=[...p.photos].map(f=>[f[0].replace('.webp',''),f[2]]).sort((a,b)=>(b[0]===first)-(a[0]===first)||(a[0]==='p16-01')-(b[0]==='p16-01'));
-    return `<section class="block page">${crumbs(`<a href="#projects">${t('Finished projects')}</a>`,t(p.title))}<div class="project-head"><div><h1>${t(p.title)}</h1><p>${t(p.description)}</p></div><a class="btn" target="_blank" rel="noopener" href="${waLink(`${t('Hello Elite Wood, I would like something similar to:')} ${t(p.title)} (${p.code})`)}">${t('Order something similar')}</a></div><div class="album">${shots.map(([s,alt])=>photo(s,t(alt),'(max-width:760px) 95vw, 45vw')).join('')}${p.video?`<video src="assets/${p.video}" controls playsinline preload="none" poster="assets/${first}.webp" aria-label="${t(p.title)}"></video>`:''}</div>${items.length?`<h2 class="sub">${t('Pieces in this project')}</h2><div class="cards">${items.map(id=>pieceCard(product(id))).join('')}</div>`:''}</section>`;},
+    return `<section class="block page">${crumbs(`<a href="#projects">${t('Finished projects')}</a>`,t(p.title))}<div class="project-head"><div><h1>${t(p.title)}</h1><p>${t(p.description)}</p></div><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`${t('Hello Elite Wood, I would like something similar to:')} ${t(p.title)} (${p.code})`)}">${t('Order something similar')}</a></div><div class="album">${shots.map(([s,alt])=>photo(s,t(alt),'(max-width:760px) 95vw, 45vw')).join('')}${p.video?`<video src="assets/${p.video}" controls playsinline preload="none" poster="assets/${first}.webp" aria-label="${t(p.title)}"></video>`:''}</div>${items.length?`<h2 class="sub">${t('Pieces in this project')}</h2><div class="cards">${items.map(id=>pieceCard(product(id))).join('')}</div>`:''}</section>`;},
   search(){
     const words=query.q.toLowerCase().split(/\s+/).filter(Boolean),space=query.cat;
     // Match the English text and the Arabic one, whichever language is on screen.
