@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- This page can talk to GitHub and nowhere else. The access key is never written into any file. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com https://raw.githubusercontent.com; img-src blob: https://raw.githubusercontent.com; media-src https://raw.githubusercontent.com; font-src https://raw.githubusercontent.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>إدارة موقع Elite Wood</title>
+<style>
+@font-face{font-family:'Plex Arabic';font-weight:400;font-display:swap;src:url('https://raw.githubusercontent.com/mohammmedyasssiin-commits/Elite-wood/arabic-and-fast-images/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Plex Arabic';font-weight:600 700;font-display:swap;src:url('https://raw.githubusercontent.com/mohammmedyasssiin-commits/Elite-wood/arabic-and-fast-images/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2') format('woff2')}
+:root{--bg:#f3efe8;--card:#fffefb;--ink:#2b1711;--mid:#6a584b;--walnut:#7a3e25;--espresso:#35160f;--sand:#ecdcc5;--gold:#e3bd7c;--olive:#445235;--line:#d9cbb7;--red:#a32b1d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plex Arabic','Segoe UI',Tahoma,sans-serif;padding-bottom:110px}
+h1,h2,h3,p{margin:0}
+h2{font-size:20px}h3{font-size:16px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+a{color:var(--walnut)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:9px 18px;min-height:44px}
+.btn:hover:not(:disabled){border-color:var(--walnut)}
+.btn.main{background:var(--walnut);border-color:var(--walnut);color:#fff;font-weight:600}
+.btn.small{padding:4px 12px;min-height:36px;font-size:14px}
+.text{border:0;background:none;color:var(--walnut);padding:6px 4px;min-height:36px;text-decoration:underline;text-underline-offset:4px}
+.text.red{color:var(--red)}
+header{background:var(--espresso);color:#f8ecd9;padding:16px max(20px,calc((100vw - 1080px)/2));display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header h1{font-size:20px;font-weight:600}
+#where{border-radius:99px;padding:3px 14px;font-size:14px;background:var(--gold);color:var(--espresso)}
+#where.live{background:#cfe0b8}
+header .text{color:#f8ecd9;margin-inline-start:auto}
+.tabs{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:0 max(14px,calc((100vw - 1080px)/2))}
+.tabs button{border:0;background:none;padding:14px 16px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs [aria-selected=true]{border-color:var(--walnut);font-weight:600}
+main{max-width:1080px;margin:auto;padding:26px 20px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.top input{flex:1 1 220px}
+.hint{color:var(--mid);font-size:14px}
+input:not([type=checkbox],[type=file]),textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:6px;padding:9px 12px;min-height:44px}
+textarea{min-height:76px;resize:vertical;display:block}
+input::placeholder,textarea::placeholder{color:#8a7869}
+.row{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+.row.changed{border-inline-start:5px solid var(--gold)}
+.row.bad{border-color:var(--red)}
+.head{display:grid;grid-template-columns:64px minmax(0,1fr) 210px auto;gap:16px;align-items:center;padding:12px 14px}
+.head img,.head .none{width:64px;height:64px;object-fit:contain;background:var(--sand);border-radius:4px}
+.head b{display:block;font-weight:600}
+.body{border-top:1px solid var(--line);padding:18px;display:grid;gap:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+label.field,.field{display:block}
+.field>span,.label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 12px;display:flex;gap:8px;align-items:center;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--walnut);flex:none;margin:0}
+.photos{display:flex;flex-wrap:wrap;gap:12px}
+.photos figure{margin:0;width:150px}
+.photos img{width:150px;height:150px;object-fit:contain;background:var(--sand);border-radius:6px;display:block}
+.photos figcaption{font-size:13px;color:var(--mid);min-height:21px}
+.photos .tools{display:flex;gap:4px}
+.photos .tools button{border:1px solid var(--line);background:#fff;border-radius:5px;flex:1;min-height:34px;padding:0;font-size:14px}
+.add{width:150px;height:150px;border:2px dashed var(--line);border-radius:6px;background:#fff;display:grid;place-items:center;text-align:center;cursor:pointer;padding:12px;font-size:14px;position:relative}
+.add:hover,.add.over{border-color:var(--walnut)}
+.add input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.add:focus-within{outline:3px solid var(--gold)}
+.items{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:48px minmax(0,1fr) 170px auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:6px;background:#fff;padding:8px 10px}
+.item .add,.item img,.item .none{width:48px;height:48px;padding:0;font-size:20px;object-fit:contain;background:var(--sand);border-radius:4px}
+.actions{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:14px;display:grid;gap:12px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+select{border:1px solid var(--line);background:#fff;border-radius:6px;padding:9px 12px;min-height:44px;max-width:100%}
+#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -3px 14px rgb(53 22 15/.1);padding:12px max(20px,calc((100vw - 1080px)/2));display:flex;flex-wrap:wrap;gap:10px;align-items:center;z-index:6}
+#state{margin-inline-end:auto}
+#toast{position:fixed;bottom:92px;inset-inline-start:max(20px,calc((100vw - 1080px)/2));background:var(--espresso);color:#f8ecd9;border-radius:8px;padding:12px 18px;display:flex;gap:14px;align-items:center;z-index:7;max-width:calc(100vw - 40px)}
+#toast .text{color:var(--gold)}
+dialog{border:0;border-radius:12px;background:var(--card);color:var(--ink);padding:26px;width:min(600px,94vw);max-height:92vh}
+dialog::backdrop{background:rgb(30 12 8/.55)}
+dialog form,dialog .stack{display:grid;gap:14px}
+dialog ol{margin:0;padding-inline-start:22px;display:grid;gap:10px}
+.end{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start}
+.error{color:var(--red);font-weight:600}
+#preview{width:96vw;max-width:none;height:94vh;padding:0;overflow:hidden}
+#preview[open]{display:grid;grid-template-rows:auto 1fr}
+#preview .top{margin:0;padding:10px 14px;border-bottom:1px solid var(--line)}
+#preview .stage{background:var(--sand);overflow:auto;display:grid;justify-content:center;grid-template-columns:100%}
+#preview .stage.phone{grid-template-columns:390px}
+#preview iframe{border:0;width:100%;height:100%;background:#fff}
+.version{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+@media(max-width:720px){
+  .head{grid-template-columns:56px minmax(0,1fr) auto;gap:10px 12px}.head img,.head .none{width:56px;height:56px}
+  .head .price{grid-column:1/-1;order:1}
+  .two{grid-template-columns:1fr}
+  .item{grid-template-columns:48px minmax(0,1fr) auto}.item .price{grid-column:1/-1;order:1}
+  main{padding:18px 12px}
+  #bar{padding:10px 12px}#state{flex:1 0 100%}#bar .btn{flex:1}
+}
+</style>
+</head>
+<body>
+<header><h1>إدارة موقع Elite Wood</h1><span id="where" hidden></span><button class="text" id="old" type="button" hidden>نسخ سابقة</button></header>
+<nav class="tabs" role="tablist" id="tabs" hidden></nav>
+<main id="main"><p>بنفتح بيانات الموقع…</p></main>
+<div id="toast" role="status" hidden></div>
+<div id="bar" hidden><span id="state"></span><button class="btn" id="look" type="button">معاينة</button><button class="btn main" id="save" type="button">حفظ</button></div>
+
+<dialog id="key" aria-labelledby="key-title"><form method="dialog">
+  <h2 id="key-title">مفتاح الحفظ</h2>
+  <p>المفتاح ده بيسمح للوحة تعدّل الموقع. بتعمله مرة واحدة من حساب GitHub بتاع الموقع.</p>
+  <ol>
+    <li><a id="key-link" target="_blank" rel="noopener noreferrer">افتح صفحة المفتاح على GitHub</a>. الاسم والمدة والإذن بيكونوا مكتوبين جاهزين.</li>
+    <li>تحت <bdi>Repository access</bdi> اختار <bdi>Only select repositories</bdi>، وبعدها <bdi>Elite-wood</bdi> بس.</li>
+    <li>دوس <bdi>Generate token</bdi>، وانسخ المفتاح اللي هيظهر، والزقه هنا.</li>
+  </ol>
+  <label class="field"><span>المفتاح</span><input id="key-value" type="password" autocomplete="off" spellcheck="false" dir="ltr" placeholder="github_pat_…"></label>
+  <label class="checks"><span><input type="checkbox" id="key-keep" checked> افتكره على الجهاز ده</span></label>
+  <p class="hint">المفتاح بيفضل على جهازك ومش بيتحط في الموقع. متبعتهوش لحد، ولا في الشات.</p>
+  <p class="error" id="key-error" role="alert" hidden></p>
+  <div class="end"><button class="btn main" id="key-ok" type="button">كمّل الحفظ</button><button class="btn" value="cancel">رجوع</button><button class="text red" id="key-forget" type="button" hidden>امسح المفتاح من الجهاز ده</button></div>
+</form></dialog>
+<dialog id="ask" aria-labelledby="ask-title"><div class="stack"><h2 id="ask-title"></h2><div id="ask-body" class="stack"></div><div class="end" id="ask-end"></div></div></dialog>
+<dialog id="preview" aria-label="معاينة"><div class="top"><b>معاينة قبل الحفظ</b><span class="hint">محدش شايفها غيرك</span><span style="margin-inline-start:auto"></span><button class="btn small" type="button" id="size">شكل الموبايل</button><button class="btn small" type="button" id="preview-close">اقفل</button></div><div class="stage"></div></dialog>
+
+<script>
+"use strict";
+const REPO='mohammmedyasssiin-commits/Elite-wood';
+const API=`https://api.github.com/repos/${REPO}`;
+const RAW=`https://raw.githubusercontent.com/${REPO}`;
+const TRIAL='arabic-and-fast-images';
+// Before publishing, content.json exists only on the trial branch. Once the site is published it is on main, and saving goes live.
+const LIVE=['main','gh-pages'];
+const HEAVY=2*1024*1024,LIMIT=25*1024*1024;
+const ROOMS={kitchens:'المطابخ',bedroom:'غرف النوم',dining:'السفرة',living:'الليفينج',accents:'قطع مميزة'};
+const TABS={pieces:'القطع والأسعار',offers:'العروض',projects:'المشاريع',home:'الصفحة الرئيسية'};
+
+let data,saved,sha,branches,live=false,tab='pieces',find='',busy=false;
+const open=new Set(),bad=new Set();
+const added=new Map(); // photos chosen here and not saved yet: name -> {blob,url}
+
+/* ---------- Small helpers ---------- */
+const $=id=>document.getElementById(id);
+const copy=x=>JSON.parse(JSON.stringify(x));
+const mb=n=>(n/1048576).toFixed(1);
+function el(tag,props={},...kids){
+  const node=document.createElement(tag);
+  for(const [k,v] of Object.entries(props)){
+    if(k.startsWith('on'))node.addEventListener(k.slice(2),v);
+    else if(k in node&&k!=='list')node[k]=v;
+    else node.setAttribute(k,v);
+  }
+  node.append(...kids.flat().filter(x=>x!==null&&x!==undefined&&x!==false));
+  return node;
+}
+const button=(text,onclick,cls='btn small')=>el('button',{type:'button',className:cls,onclick},text);
+const src=name=>added.get(name)?.url||`${RAW}/${sha}/assets/${name.includes('.')?name:`sm/${name}.webp`}`;
+const thumb=name=>name?el('img',{src:src(name),alt:'',loading:'lazy'}):el('div',{className:'none'});
+const byId=(list,id)=>list.find(x=>x.id===id);
+const itemName=item=>item.piece?byId(data.pieces,item.piece)?.name.ar:item.offer?byId(data.offers,item.offer)?.name.ar:item.name.ar;
+let toastTimer;
+function toast(text,label,action){
+  clearTimeout(toastTimer);
+  $('toast').replaceChildren(el('span',{},text),action?button(label,()=>{$('toast').hidden=true;action();},'text'):'');
+  $('toast').hidden=false;toastTimer=setTimeout(()=>{$('toast').hidden=true;},action?12000:6000);
+}
+// Resolves with the value of the button that was pressed, or undefined when the box is closed.
+function ask(title,body,choices){
+  return new Promise(done=>{
+    const box=$('ask');let picked;
+    $('ask-title').textContent=title;$('ask-body').replaceChildren(...[body].flat());
+    $('ask-end').replaceChildren(...choices.map(([text,value,main])=>button(text,()=>{picked=value;box.close();},main?'btn main':'btn')));
+    box.onclose=()=>done(picked);box.showModal();
+  });
+}
+
+/* ---------- Photos: the picture itself is never touched ---------- */
+// Only hidden notes are taken out (location, device, author). Every byte that draws the picture is copied as it is.
+// The way the photo is turned is kept, because without it a phone photo would show on its side.
+function orientation(tiff){
+  const v=new DataView(tiff.buffer,tiff.byteOffset,tiff.byteLength),le=v.getUint16(0)===0x4949,at=v.getUint32(4,le);
+  for(let i=0,n=v.getUint16(at,le);i<n;i++)if(v.getUint16(at+2+i*12,le)===0x112)return v.getUint16(at+10+i*12,le);
+  return 1;
+}
+function readTurn(tiff){try{const n=orientation(tiff);return n>1&&n<9?n:0;}catch{return 0;}}
+const turnNote=n=>new Uint8Array([0x4d,0x4d,0,42,0,0,0,8,0,1,1,0x12,0,3,0,0,0,1,0,n,0,0,0,0,0,0]);
+const ascii=(b,at,n)=>String.fromCharCode(...b.subarray(at,at+n));
+function cleanJpeg(b){
+  const parts=[b.subarray(0,2)];let at=2,turn=0;
+  for(;;){
+    if(b[at]!==0xff)throw Error('jpeg');
+    while(b[at+1]===0xff)at++;
+    const mark=b[at+1];
+    if(mark===undefined)throw Error('jpeg');
+    if(mark===0xd9){parts.push(b.subarray(at,at+2));break;} // End of the picture. Anything after it is not part of it.
+    const size=b[at+2]*256+b[at+3],end=at+2+size;
+    if(size<2||end>b.length)throw Error('jpeg');
+    const label=ascii(b,at+4,Math.min(12,size-2)),app=mark>=0xe0&&mark<=0xef;
+    if(mark===0xe1&&label.startsWith('Exif\0'))turn=turn||readTurn(b.subarray(at+10,end));
+    const keep=mark===0xfe?false:!app||(mark===0xe0&&label.startsWith('JFIF'))||(mark===0xe2&&label.startsWith('ICC_PROFILE'))||(mark===0xee&&label.startsWith('Adobe'));
+    if(keep)parts.push(b.subarray(at,end));
+    at=end;
+    if(mark===0xda){ // Picture data runs until the next real marker.
+      const from=at;
+      while(at<b.length&&!(b[at]===0xff&&b[at+1]!==0&&!(b[at+1]>=0xd0&&b[at+1]<=0xd7)&&b[at+1]!==0xff))at++;
+      if(at>=b.length)throw Error('jpeg');
+      parts.push(b.subarray(from,at));
+    }
+  }
+  if(turn){
+    const note=turnNote(turn),n=note.length+8;
+    // After the JFIF block when there is one, as the format expects.
+    const place=parts[1]?.[1]===0xe0?2:1;
+    parts.splice(place,0,new Uint8Array([0xff,0xe1,n>>8,n&255,0x45,0x78,0x69,0x66,0,0,...note]));
+  }
+  return parts;
+}
+const crcTable=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
+const crc=b=>{let c=0xffffffff;for(const x of b)c=crcTable[(c^x)&255]^(c>>>8);return(c^0xffffffff)>>>0;};
+function cleanPng(b){
+  const keep=new Set(['IHDR','PLTE','IDAT','IEND','tRNS','gAMA','cHRM','sRGB','iCCP','cICP','mDCV','cLLI','sBIT','bKGD','hIST','pHYs','sPLT','acTL','fcTL','fdAT']);
+  const v=new DataView(b.buffer,b.byteOffset,b.byteLength),parts=[b.subarray(0,8)];let at=8,turn=0,type='';
+  while(type!=='IEND'){
+    const size=v.getUint32(at),end=at+12+size;type=ascii(b,at+4,4);
+    if(end>b.length)throw Error('png');
+    if(keep.has(type))parts.push(b.subarray(at,end));
+    else if(type==='eXIf')turn=readTurn(b.subarray(at+8,end-4));
+    at=end;
+  }
+  if(turn){
+    const body=new Uint8Array([0x65,0x58,0x49,0x66,...turnNote(turn)]),chunk=new Uint8Array(body.length+8),w=new DataView(chunk.buffer);
+    w.setUint32(0,body.length-4);chunk.set(body,4);w.setUint32(body.length+4,crc(body));parts.splice(2,0,chunk);
+  }
+  return parts;
+}
+function cleanWebp(b){
+  const v=new DataView(b.buffer,b.byteOffset,b.byteLength),keep=new Set(['VP8 ','VP8L','VP8X','ALPH','ANIM','ANMF','ICCP']);
+  const stop=Math.min(b.length,8+v.getUint32(4,true)),parts=[];let at=12,turn=0,flags;
+  while(at+8<=stop){
+    const type=ascii(b,at,4),size=v.getUint32(at+4,true),end=at+8+size+(size&1);
+    if(at+8+size>stop)throw Error('webp');
+    if(keep.has(type)){const part=b.slice(at,end);if(type==='VP8X')flags=part;parts.push(part);}
+    else if(type==='EXIF'){const skip=ascii(b,at+8,4)==='Exif'?6:0;turn=readTurn(b.subarray(at+8+skip,at+8+size));}
+    at=end;
+  }
+  if(!parts.length)throw Error('webp');
+  if(flags)flags[8]=(flags[8]&~0x0c)|(turn?8:0);
+  if(turn&&flags){const note=turnNote(turn),chunk=new Uint8Array(8+note.length);chunk.set([0x45,0x58,0x49,0x46]);new DataView(chunk.buffer).setUint32(4,note.length,true);chunk.set(note,8);parts.push(chunk);}
+  const head=b.slice(0,12);new DataView(head.buffer).setUint32(4,4+parts.reduce((n,p)=>n+p.length,0),true);
+  return [head,...parts];
+}
+async function readPhoto(file){
+  const b=new Uint8Array(await file.arrayBuffer());
+  const kind=b[0]===0xff&&b[1]===0xd8?'jpg':ascii(b,0,8)==='\x89PNG\r\n\x1a\n'?'png':ascii(b,0,4)==='RIFF'&&ascii(b,8,4)==='WEBP'?'webp':'';
+  if(!kind)throw Error(/^ftyp/.test(ascii(b,4,4))?'النوع ده (HEIC) مش بيفتح على كل الأجهزة. احفظ الصورة JPG أو PNG وضيفها تاني.':'النوع ده مش صورة JPG أو PNG أو WEBP.');
+  if(b.length>LIMIT)throw Error(`حجمها ${mb(b.length)} ميجا، وأقصى حاجة 25 ميجا.`);
+  let parts;
+  try{parts={jpg:cleanJpeg,png:cleanPng,webp:cleanWebp}[kind](b);}catch{throw Error('الملف مش سليم. احفظ الصورة من جديد وضيفها تاني.');}
+  const blob=new Blob(parts,{type:kind==='jpg'?'image/jpeg':'image/'+kind}),url=URL.createObjectURL(blob);
+  const image=new Image();image.src=url;
+  try{await image.decode();}catch{URL.revokeObjectURL(url);throw Error('الصورة مش بتفتح. احفظها من جديد وضيفها تاني.');}
+  const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('');
+  return {name:`u/${hash}.${kind}`,blob,url,size:blob.size,file:file.name};
+}
+async function takePhotos(files){
+  const good=[],failed=[];
+  for(const file of files){try{good.push(await readPhoto(file));}catch(e){failed.push(el('p',{},el('bdi',{},file.name),': ',e.message));}}
+  if(failed.length)await ask('الصور دي متضافتش',failed,[['تمام',1,true]]);
+  const heavy=good.filter(p=>p.size>HEAVY);let list=good;
+  if(heavy.length){
+    const go=await ask(heavy.length>1?'الصور دي تقيلة':'الصورة دي تقيلة',[...heavy.map(p=>el('p',{},el('bdi',{},p.file),`: ${mb(p.size)} ميجا`)),el('p',{},'هتخلي الصفحة تفتح أبطأ على نت الموبايل. لو ضفتها هتترفع زي ما هي من غير أي تغيير.')],[['ضيفها زي ما هي',1,true],['سيبها، هجيب نسخة أخف',0]]);
+    if(!go)list=good.filter(p=>!heavy.includes(p));
+  }
+  for(const p of list)if(!added.has(p.name))added.set(p.name,p);
+  return list.map(p=>p.name);
+}
+function addBox(text,multiple,done){
+  const input=el('input',{type:'file',accept:'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp',multiple,'aria-label':text});
+  const box=el('label',{className:'add'},el('span',{},text),input);
+  const take=async files=>{if(!files.length)return;const names=await takePhotos([...files].slice(0,multiple?50:1));if(names.length)done(names);};
+  input.addEventListener('change',()=>take(input.files));
+  box.addEventListener('dragover',e=>{e.preventDefault();box.classList.add('over');});
+  box.addEventListener('dragleave',()=>box.classList.remove('over'));
+  box.addEventListener('drop',e=>{e.preventDefault();box.classList.remove('over');take(e.dataTransfer.files);});
+  return box;
+}
+
+/* ---------- Form pieces ---------- */
+function field(label,obj,key,{area,hint,ltr,after}={}){
+  const input=el(area?'textarea':'input',{value:obj[key]||'',placeholder:hint||'',dir:ltr?'ltr':'auto',oninput(){obj[key]=input.value;after?.(input.value);status();}});
+  return el('label',{className:'field'},el('span',{},label),input);
+}
+function price(obj,after){
+  const input=el('input',{value:obj.price||'',placeholder:'السعر بالجنيه',className:'price','aria-label':'السعر بالجنيه',oninput(){const was=obj.price;obj.price=input.value.trim();after?.(was);status();}});
+  return input;
+}
+const words=x=>[el('div',{className:'two'},field('الاسم',x.name,'ar'),field('الاسم بالإنجليزي (اختياري)',x.name,'en',{ltr:true})),el('div',{className:'two'},field('الوصف',x.about,'ar',{area:true}),field('الوصف بالإنجليزي (اختياري)',x.about,'en',{area:true,ltr:true}))];
+function rooms(x){return el('div',{},el('span',{className:'label'},'تظهر في'),el('div',{className:'checks'},Object.entries(ROOMS).map(([k,n])=>el('label',{},el('input',{type:'checkbox',checked:x.rooms.includes(k),onchange(e){x.rooms=Object.keys(ROOMS).filter(r=>r===k?e.target.checked:x.rooms.includes(r));status();}}),n))));}
+function photos(x){
+  const list=x.photos,move=(i,j)=>{const [p]=list.splice(i,1);list.splice(j,0,p);draw();};
+  return el('div',{},el('span',{className:'label'},'الصور'),el('div',{className:'photos'},
+    list.map((name,i)=>el('figure',{},el('a',{href:src(name),target:'_blank',rel:'noopener'},thumb(name)),el('figcaption',{},i?'':'الصورة الأساسية'),el('div',{className:'tools'},
+      i?el('button',{type:'button',title:'قدّمها','aria-label':'قدّم الصورة',onclick:()=>move(i,i-1)},'→'):null,
+      i>1?el('button',{type:'button',onclick:()=>move(i,0)},'أساسية'):null,
+      el('button',{type:'button',onclick(){const [p]=list.splice(i,1);draw();toast('الصورة اتشالت من هنا.','رجّعها',()=>{list.splice(i,0,p);draw();});}},'شيل')))),
+    addBox('ضيف صور من جهازك',true,names=>{list.push(...names.filter(n=>!list.includes(n)));draw();})));
+}
+// Pick from things that already exist, keeping their order.
+function picker(label,all,ids){
+  const left=all.filter(x=>!ids.includes(x.id)),move=(i,j)=>{const [p]=ids.splice(i,1);ids.splice(j,0,p);draw();};
+  return el('div',{},el('span',{className:'label'},label),el('div',{className:'items'},ids.map((id,i)=>{const x=byId(all,id);return x?el('div',{className:'item'},thumb(x.photos[0]),el('span',{},x.name.ar),el('span',{className:'price'}),el('span',{},i?button('قدّم',()=>move(i,i-1),'text'):null,button('شيل',()=>{ids.splice(i,1);draw();},'text red'))):null;}),
+    left.length?chooser('ضيف',left.map(x=>[x.id,x.name.ar]),id=>{ids.push(id);draw();}):null));
+}
+function chooser(text,options,done){
+  return el('select',{'aria-label':text,onchange(e){if(e.target.value)done(e.target.value);}},el('option',{value:''},text+'…'),options.map(([v,n])=>el('option',{value:v},n)));
+}
+function offerItems(offer,key,label){
+  const list=offer[key],used=k=>list.map(x=>x[k]);
+  return el('div',{},el('span',{className:'label'},label),el('div',{className:'items'},
+    list.map((item,i)=>{
+      const linked=item.piece?byId(data.pieces,item.piece):item.offer?byId(data.offers,item.offer):null;
+      const pic=linked?thumb(linked.photos[0]):item.photo?el('span',{},thumb(item.photo)):addBox('+',false,([n])=>{item.photo=n;draw();});
+      if(!linked&&item.photo){pic.title='شيل الصورة';pic.style.cursor='pointer';pic.onclick=()=>{const was=item.photo;item.photo='';draw();toast('الصورة اتشالت.','رجّعها',()=>{item.photo=was;draw();});};}
+      return el('div',{className:'item'},pic,
+        linked?el('span',{},linked.name.ar):el('input',{value:item.name.ar,placeholder:'اسم القطعة','aria-label':'اسم القطعة',oninput(e){item.name.ar=e.target.value;item.name.en='';status();}}),
+        linked?el('span',{className:'price hint'},linked.price||'من غير سعر لوحدها'):price(item),
+        button('شيل',()=>{list.splice(i,1);draw();toast('اتشالت من العرض.','رجّعها',()=>{list.splice(i,0,item);draw();});},'text red'));
+    }),
+    el('div',{className:'top',style:'margin:0'},
+      chooser('ضيف قطعة من الموقع',data.pieces.filter(p=>!used('piece').includes(p.id)).map(p=>[p.id,p.name.ar]),id=>{list.push({piece:id});draw();}),
+      button('ضيف قطعة للعرض ده بس',()=>{list.push({name:{ar:'',en:''},photo:'',price:''});draw();}),
+      data.offers.length>1?chooser('ضيف غرفة من العروض',data.offers.filter(o=>o!==offer&&!used('offer').includes(o.id)).map(o=>[o.id,o.name.ar]),id=>{list.push({offer:id});draw();}):null)));
+}
+function remove(kind,x,text){
+  const before=copy(data);
+  data[kind]=data[kind].filter(y=>y!==x);
+  // Take it out of every place that points to it.
+  const drop=list=>list.filter(id=>id!==x.id);
+  data.featured=drop(data.featured);data.homeProjects=drop(data.homeProjects);
+  data.projects.forEach(p=>{p.pieces=drop(p.pieces);});
+  data.offers.forEach(o=>{for(const k of ['items','apart'])o[k]=o[k].filter(i=>i.piece!==x.id&&i.offer!==x.id);if(o.project===x.id)o.project='';});
+  draw();toast(text,'رجّعها',()=>{data=before;draw();});
+}
+function row(kind,x,sub,extra,body){
+  const isOpen=open.has(x.id),list=data[kind],i=list.indexOf(x),swap=j=>{[list[i],list[j]]=[list[j],list[i]];draw();};
+  const old=byId(saved[kind],x.id),node=el('section',{className:'row',id:'row-'+x.id});
+  node.dataset.kind=kind;node.dataset.id=x.id;
+  node.append(el('div',{className:'head'},thumb(x.photos[0]),el('div',{},el('b',{},x.name.ar||'من غير اسم'),el('span',{className:'hint'},old?sub:'جديد، لسه متحفظش')),extra||el('span'),button(isOpen?'اقفل':'تعديل',()=>{isOpen?open.delete(x.id):open.add(x.id);draw();})));
+  if(isOpen)node.append(el('div',{className:'body'},...body(),el('div',{className:'actions'},
+    i?button('طلّعها لفوق',()=>swap(i-1)):null,i<list.length-1?button('نزّلها لتحت',()=>swap(i+1)):null,
+    old&&JSON.stringify(old)!==JSON.stringify(x)?button('رجّعها زي آخر حفظ',()=>{list[i]=copy(old);draw();},'text'):null,
+    button('احذفها من الموقع',()=>remove(kind,x,`«${x.name.ar||'من غير اسم'}» اتحذفت.`),'text red'))));
+  return node;
+}
+const nextNumber=(ids)=>Math.max(0,...ids.map(id=>Number(id.match(/\d+/)?.[0])||0))+1;
+function add(kind,x){data[kind].unshift(x);open.clear();open.add(x.id);find='';draw();document.querySelector('.body input')?.focus();}
+
+/* ---------- Tabs ---------- */
+const roomText=x=>x.rooms.map(r=>ROOMS[r]).join('، ');
+const views={
+  pieces(){
+    const list=data.pieces.filter(p=>[p.name.ar,p.name.en,p.id,roomText(p)].join(' ').toLowerCase().includes(find.toLowerCase()));
+    return [el('div',{className:'top'},el('input',{type:'search',id:'find',value:find,placeholder:'دوّر على قطعة','aria-label':'دوّر على قطعة',oninput(e){find=e.target.value;draw();const f=$('find');f.focus();f.setSelectionRange(find.length,find.length);}}),
+      button('ضيف قطعة جديدة',()=>add('pieces',{id:'EW-F'+String(nextNumber(data.pieces.map(p=>p.id))).padStart(2,'0'),name:{ar:'',en:''},about:{ar:'',en:''},rooms:[],photos:[],price:''}),'btn main')),
+      el('p',{className:'hint',style:'margin-bottom:12px'},'اكتب رقم السعر بس وكلمة جنيه بتتحط لوحدها. لو سبته فاضي، مش هيظهر مكانه حاجة.'),
+      ...list.map(p=>row('pieces',p,`${p.id}، ${roomText(p)}`,price(p),()=>[...words(p),rooms(p),photos(p)])),
+      list.length?null:el('p',{},'مفيش قطعة بالاسم ده.')];
+  },
+  offers(){
+    return [el('div',{className:'top'},el('p',{className:'hint',style:'flex:1'},'العرض بيظهر للزباين لما تعلّم على «ظاهر في الموقع».'),
+      button('ضيف عرض جديد',()=>add('offers',{id:'OFFER-'+nextNumber(data.offers.map(o=>o.id)),visible:true,name:{ar:'',en:''},about:{ar:'',en:''},photos:[],project:'',price:'',line:'',items:[],apart:[]}),'btn main')),
+      ...data.offers.map(o=>row('offers',o,o.visible?'ظاهر في الموقع':'مخفي',price(o,was=>{if(!was&&o.price&&!o.visible){o.visible=true;toast('العرض بقى ظاهر في الموقع.','خليه مخفي',()=>{o.visible=false;draw();});const box=document.querySelector(`#row-${o.id} [data-visible]`);if(box)box.checked=true;document.querySelector(`#row-${o.id} .hint`).textContent='ظاهر في الموقع';}}),()=>[
+        el('div',{className:'checks'},el('label',{},el('input',{type:'checkbox','data-visible':'',checked:o.visible,onchange(e){o.visible=e.target.checked;draw();}}),'ظاهر في الموقع')),
+        ...words(o),field('جملة تظهر جنب السعر (اختياري)',o,'line',{hint:'مثلًا: العرض لحد آخر الشهر'}),
+        photos(o),offerItems(o,'items','اللي جوه العرض'),offerItems(o,'apart','باين في الصورة ومش جوه العرض'),
+        el('label',{className:'field'},el('span',{},'المشروع اللي العرض معمول زيه (اختياري)'),el('select',{onchange(e){o.project=e.target.value;status();}},el('option',{value:''},'من غير'),data.projects.map(p=>el('option',{value:p.id,selected:p.id===o.project},p.name.ar))))]))];
+  },
+  projects(){
+    return [el('div',{className:'top'},el('p',{className:'hint',style:'flex:1'},'المشاريع بتظهر بنفس الترتيب ده.'),
+      button('ضيف مشروع جديد',()=>{const n=nextNumber(data.projects.map(p=>p.code));add('projects',{id:'p'+n,code:'EW-'+String(n).padStart(3,'0'),name:{ar:'',en:''},about:{ar:'',en:''},rooms:[],photos:[],video:'',pieces:[]});},'btn main')),
+      ...data.projects.map(p=>row('projects',p,`${p.code}، ${roomText(p)}`,null,()=>[...words(p),rooms(p),photos(p),picker('قطع من المشروع ده',data.pieces,p.pieces)]))];
+  },
+  home(){
+    const slot=(label,name,set)=>el('div',{className:'photos'},el('figure',{},el('span',{className:'label'},label),thumb(name)),el('div',{style:'align-self:end'},addBox('غيّر الصورة',false,([n])=>{set(n);draw();})));
+    return [el('section',{className:'section'},el('h2',{},'الصورة الكبيرة فوق'),slot('الصورة دلوقتي',data.hero,n=>{data.hero=n;}),el('p',{className:'hint'},'الصورة بالعرض بتملى المكان أحسن.')),
+      el('section',{className:'section'},el('h2',{},'صور الغرف'),el('div',{className:'slots',style:'grid-template-columns:repeat(auto-fill,minmax(320px,1fr))'},Object.keys(data.rooms).map(k=>slot(ROOMS[k],data.rooms[k],n=>{data.rooms[k]=n;})))),
+      el('section',{className:'section'},el('h2',{},'قطع بتظهر كبيرة'),picker('بالترتيب',data.pieces,data.featured)),
+      el('section',{className:'section'},el('h2',{},'مشاريع بتظهر في الرئيسية'),picker('بالترتيب',data.projects,data.homeProjects)),
+      el('section',{className:'section'},el('div',{className:'checks'},el('label',{},el('input',{type:'checkbox',checked:data.look,onchange(e){data.look=e.target.checked;status();}}),'اظهر صورة جناح الخشب الطبيعي اللي عليها نقط')))];
+  }
+};
+function draw(){
+  $('tabs').replaceChildren(...Object.entries(TABS).map(([k,n])=>el('button',{type:'button',role:'tab','aria-selected':String(k===tab),onclick(){tab=k;draw();scrollTo(0,0);}},n)));
+  $('main').replaceChildren(...views[tab]().filter(Boolean));status();
+}
+function changes(){
+  let n=0;
+  for(const kind of ['pieces','offers','projects']){
+    const now=new Map(data[kind].map(x=>[x.id,JSON.stringify(x)])),was=new Map(saved[kind].map(x=>[x.id,JSON.stringify(x)]));
+    for(const id of new Set([...now.keys(),...was.keys()]))if(now.get(id)!==was.get(id))n++;
+    const order=(a,b)=>a.filter(x=>b.has(x.id)).map(x=>x.id).join();
+    if(order(data[kind],was)!==order(saved[kind],now))n++;
+  }
+  for(const k of ['hero','rooms','featured','homeProjects','look'])if(JSON.stringify(data[k])!==JSON.stringify(saved[k]))n++;
+  return n;
+}
+function status(){
+  const n=changes();
+  document.querySelectorAll('.row').forEach(r=>{const {kind,id}=r.dataset;r.classList.toggle('changed',JSON.stringify(byId(saved[kind],id))!==JSON.stringify(byId(data[kind],id)));r.classList.toggle('bad',bad.has(id));});
+  if(!busy)$('state').textContent=n?(n===1?'فيه تعديل واحد لسه متحفظش':n===2?'فيه تعديلين لسه متحفظوش':`فيه ${n} ${n<11?'تعديلات':'تعديل'} لسه متحفظتش`):'كل حاجة محفوظة';
+  $('save').disabled=busy||!n;
+}
+addEventListener('beforeunload',e=>{if(data&&changes())e.preventDefault();});
+
+/* ---------- GitHub ---------- */
+const KEY='elite-wood-key';
+const store=(kind,fn)=>{try{return fn(window[kind]);}catch{return null;}};
+let key=store('localStorage',s=>s.getItem(KEY))||'';
+class Problem extends Error{}
+async function api(path,{method='GET',body,auth=key}={}){
+  let r;
+  try{r=await fetch(API+path,{method,cache:'no-store',headers:{Accept:'application/vnd.github+json',...(auth?{Authorization:`Bearer ${auth}`}:{})},body:body&&JSON.stringify(body)});}
+  catch{throw new Problem('مفيش اتصال بـ GitHub. اتأكد من النت وجرّب تاني.');}
+  if(r.ok)return r.json();
+  const e=new Problem(r.status===401?'المفتاح غلط أو مدته خلصت. اعمل مفتاح جديد.'
+    :r.status===429||r.headers.get('x-ratelimit-remaining')==='0'?'GitHub طلب نستنى شوية. جرّب تاني بعد ساعة.'
+    :r.status===403||(r.status===404&&method!=='GET')?'المفتاح مالوش إذن يحفظ في الموقع. اتأكد إنك اخترت Elite-wood، وإن Contents عليها Read and write.'
+    :r.status>=500?'GitHub واقف دلوقتي. جرّب تاني بعد شوية.':`GitHub رفض الطلب (${r.status}). جرّب تاني.`);
+  e.status=r.status;throw e;
+}
+async function rawText(at,file){
+  let r;
+  try{r=await fetch(`${RAW}/${at}/${file}`);}catch{throw new Problem('مفيش اتصال بـ GitHub. اتأكد من النت وجرّب تاني.');}
+  if(!r.ok)throw new Problem(`ملف ${file} مش موجود على GitHub.`);
+  return r.text();
+}
+const head=async branch=>(await api(`/git/ref/heads/${branch}`)).object.sha;
+const contentId=async at=>(await api(`/contents/?ref=${at}`)).find(f=>f.name==='content.json')?.sha;
+let base; // The content.json this page was opened with.
+async function load(){
+  try{
+    // A key that has run out must not stop the page from opening.
+    try{sha=await head('main');}catch(e){if(e.status!==401)throw e;key='';sha=await head('main');}
+    base=await contentId(sha);live=Boolean(base);branches=LIVE;
+    if(!live){branches=[TRIAL];sha=await head(TRIAL);base=await contentId(sha);}
+    data=JSON.parse(await rawText(sha,'content.json'));saved=copy(data);
+    $('where').textContent=live?'الحفظ بينزل على الموقع الحقيقي':'نسخة التجربة: الموقع الحقيقي مش هيتغير';
+    $('where').classList.toggle('live',live);
+    for(const id of ['where','old','tabs','bar'])$(id).hidden=false;
+    draw();
+  }catch(e){
+    if(!(e instanceof Problem))console.error(e);
+    $('main').replaceChildren(el('div',{className:'section'},el('p',{className:'error'},e instanceof Problem?e.message:'بيانات الموقع مفتحتش.'),el('div',{},button('جرّب تاني',load,'btn main'))));
+  }
+}
+function problems(){
+  bad.clear();const out=[],flag=(kind,x,text)=>{bad.add(x.id);out.push([kind,x,`«${x.name.ar||'من غير اسم'}»: ${text}`]);};
+  for(const [kind,list] of [['pieces',data.pieces],['projects',data.projects],['offers',data.offers]])for(const x of list){
+    if(kind==='offers'&&!x.visible)continue;
+    if(!x.name.ar.trim())flag(kind,x,'اكتب الاسم.');
+    if(!x.photos.length)flag(kind,x,'ضيف صورة واحدة على الأقل.');
+    if(x.rooms&&!x.rooms.length)flag(kind,x,'اختار تظهر في أنهي قسم.');
+    if(kind==='offers'&&[...x.items,...x.apart].some(i=>i.name&&!i.name.ar.trim()))flag(kind,x,'فيه قطعة من غير اسم.');
+  }
+  return out;
+}
+async function base64(blob){
+  const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(blob);});
+  return url.slice(url.indexOf(',')+1);
+}
+async function save(){
+  if(busy)return;
+  const wrong=problems();
+  if(wrong.length){
+    draw();
+    const go=await ask('فيه حاجة ناقصة قبل الحفظ',wrong.map(([,,text])=>el('p',{},text)),[['وريني',1,true],['رجوع',0]]);
+    if(go){const [kind,x]=wrong[0];tab=kind;find='';open.add(x.id);draw();$('row-'+x.id).scrollIntoView({block:'center'});}
+    return;
+  }
+  if(!key){openKey();return;}
+  busy=true;status();
+  const say=text=>{$('state').textContent=text;};
+  const sending=JSON.stringify(data,null,1)+'\n';
+  try{
+    say('بنراجع آخر نسخة…');
+    const parent=await head(branches[0]);
+    if(parent!==sha&&await contentId(parent)!==base)throw Object.assign(new Problem('حد حفظ تعديل تاني من ساعة ما فتحت الصفحة.'),{stale:true});
+    const used=[...added.values()].filter(p=>sending.includes(`"${p.name}"`)),tree=[{path:'content.json',mode:'100644',type:'blob',content:sending}];
+    for(const [i,p] of used.entries()){
+      say(`بنرفع صورة ${i+1} من ${used.length}…`);
+      const {sha:id}=await api('/git/blobs',{method:'POST',body:{content:await base64(p.blob),encoding:'base64'}});
+      tree.push({path:'assets/'+p.name,mode:'100644',type:'blob',sha:id});
+    }
+    say('بنحفظ…');
+    const from=(await api(`/git/commits/${parent}`)).tree.sha;
+    const made=await api('/git/trees',{method:'POST',body:{base_tree:from,tree}});
+    const who={name:'Elite Wood',email:'site@elite-wood.invalid',date:new Date().toISOString().replace(/\.\d+Z/,'Z')};
+    const commit=await api('/git/commits',{method:'POST',body:{message:'Update the site from the control page',tree:made.sha,parents:[parent],author:who,committer:who}});
+    // Never forced: if someone saved in the meantime GitHub refuses, and nothing is lost.
+    await api(`/git/refs/heads/${branches[0]}`,{method:'PATCH',body:{sha:commit.sha,force:false}});
+    let second=true;
+    for(const b of branches.slice(1))await api(`/git/refs/heads/${b}`,{method:'PATCH',body:{sha:commit.sha,force:false}}).catch(()=>{second=false;});
+    sha=commit.sha;saved=JSON.parse(sending);base=await contentId(sha).catch(()=>made.tree.find(f=>f.path==='content.json')?.sha);
+    busy=false;draw();
+    toast(!live?'اتحفظ على نسخة التجربة. الموقع الحقيقي زي ما هو.':second?'اتحفظ. الموقع بيتحدّث خلال كام دقيقة.':'اتحفظ، بس ممكن الموقع ميتحدّثش. قولنا في الشات.');
+  }catch(e){
+    busy=false;status();
+    if(!(e instanceof Problem))console.error(e);
+    if(e.status===401||e.status===403||e.status===404){openKey(e.message);return;}
+    const text=e.status===422||e.stale?'حد حفظ تعديل تاني من ساعة ما فتحت الصفحة. لو فتحت النسخة الجديدة، تعديلاتك اللي لسه متحفظتش هتروح.':e instanceof Problem?e.message:'الحفظ منفعش. تعديلاتك لسه هنا، جرّب تاني.';
+    if(e.stale||e.status===422){if(await ask('الموقع اتغيّر',el('p',{},text),[['خليني هنا',0,true],['افتح النسخة الجديدة',1]]))await load();}
+    else await ask('الحفظ متمش',el('p',{},text),[['تمام',1,true]]);
+  }
+}
+function openKey(error=''){
+  $('key-error').hidden=!error;$('key-error').textContent=error;$('key-value').value='';$('key-forget').hidden=!key;
+  $('key').showModal();$('key-value').focus();
+}
+$('key-link').href=`https://github.com/settings/personal-access-tokens/new?${new URLSearchParams({name:'Elite Wood site',description:'Lets the control page save to the Elite Wood site',target_name:REPO.split('/')[0],expires_in:'366',contents:'write'})}`;
+$('key-ok').addEventListener('click',async()=>{
+  const value=$('key-value').value.trim(),fail=text=>{$('key-error').hidden=false;$('key-error').textContent=text;};
+  if(!value.startsWith('github_pat_')){fail(value?'المفتاح لازم يبدأ بـ github_pat_. اعمله من اللينك اللي فوق.':'الزق المفتاح الأول.');return;}
+  $('key-ok').disabled=true;
+  try{
+    // Saves a loose note that no branch points to, only to be sure this key is allowed to write.
+    await api('/git/blobs',{method:'POST',body:{content:'ok',encoding:'utf-8'},auth:value});
+    key=value;
+    store('localStorage',s=>$('key-keep').checked?s.setItem(KEY,key):s.removeItem(KEY));
+    $('key').close();save();
+  }catch(e){fail(e.message);}
+  $('key-ok').disabled=false;
+});
+$('key-value').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('key-ok').click();}});
+$('key-forget').addEventListener('click',()=>{key='';store('localStorage',s=>s.removeItem(KEY));$('key').close();toast('المفتاح اتمسح من الجهاز ده.');});
+$('save').addEventListener('click',save);
+
+/* ---------- Earlier versions ---------- */
+$('old').addEventListener('click',async()=>{
+  try{
+    const list=await api(`/commits?path=content.json&per_page=30&sha=${sha}`);
+    const when=d=>new Date(d).toLocaleString('ar-EG',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+    const pick=await ask('نسخ سابقة',[el('p',{},'هتفتح النسخة هنا الأول، والموقع مش بيتغير غير لما تدوس حفظ.'),el('div',{},list.map((c,i)=>el('div',{className:'version'},el('span',{},when(c.commit.committer.date)),i?button('افتحها',()=>{$('ask').close();restore(c.sha);}):el('span',{className:'hint'},'آخر حفظ'))))],[['اقفل',0]]);
+    return pick;
+  }catch(e){toast(e.message);}
+});
+async function restore(at){
+  const before=data;
+  try{data=JSON.parse(await rawText(at,'content.json'));open.clear();draw();toast('النسخة القديمة مفتوحة. راجعها ودوس حفظ لو عايزها.','رجوع',()=>{data=before;draw();});}
+  catch(e){data=before;toast(e instanceof Problem?e.message:'النسخة دي مفتحتش.');}
+}
+
+/* ---------- Preview: the real site with the unsaved changes, closed off from this page ---------- */
+$('look').addEventListener('click',async()=>{
+  const stage=document.querySelector('#preview .stage');
+  $('look').disabled=true;
+  try{
+    const [html,css,ar,app]=await Promise.all(['index.html','style.css','ar.js','app.js'].map(f=>rawText(sha,f)));
+    const boot=`const ready=new Promise(ok=>addEventListener('message',e=>{if(e.source!==parent||!e.data.content)return;window.EW_FILES=Object.fromEntries(e.data.files.map(([n,b])=>[n,URL.createObjectURL(b)]));ok(e.data.content);}));window.fetch=()=>ready.then(c=>new Response(c));document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();location.hash=a.getAttribute('href');}});`;
+    const page=html.replace('<head>',()=>`<head><base href="${RAW}/${sha}/">`).replace('<html lang="en">','<html lang="ar" dir="rtl">')
+      .replace('<link rel="stylesheet" href="style.css">',()=>`<style>${css}</style>`)
+      .replace('<script src="ar.js"><\/script>',()=>`<script>${boot}<\/script><script>${ar}<\/script>`)
+      .replace('<script src="app.js"><\/script>',()=>`<script>${app}<\/script>`);
+    const frame=el('iframe',{title:'معاينة الموقع',sandbox:'allow-scripts allow-popups allow-popups-to-escape-sandbox'});
+    frame.addEventListener('load',()=>frame.contentWindow.postMessage({content:JSON.stringify(data),files:[...added].map(([n,p])=>[n,p.blob])},'*'));
+    frame.srcdoc=page;stage.replaceChildren(frame);$('preview').showModal();
+  }catch(e){toast(e instanceof Problem?e.message:'المعاينة مفتحتش.');}
+  $('look').disabled=false;
+});
+$('size').addEventListener('click',()=>{const phone=document.querySelector('#preview .stage').classList.toggle('phone');$('size').textContent=phone?'شكل الكمبيوتر':'شكل الموبايل';});
+$('preview-close').addEventListener('click',()=>$('preview').close());
+$('preview').addEventListener('close',()=>document.querySelector('#preview .stage').replaceChildren());
+
+load();
+</script>
+</body>
+</html>

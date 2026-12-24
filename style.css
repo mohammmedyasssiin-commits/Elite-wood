@@ -52,6 +52,8 @@ input::placeholder{color:#806d5e;opacity:1}
 .hero{position:relative;height:500px;overflow:hidden}
 .hero img{height:100%;object-fit:cover;object-position:50% 36%}
 .hero div{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:center;justify-content:center;padding:20px}
+/* A photo added from the control page is always shown whole, never cropped. */
+.hero:has(.whole){height:auto;background:var(--sand)}
 .block{max-width:1428px;margin:auto;padding:0 var(--pad)}
 .block+.block{margin-top:28px}
 .plain{font:400 16px/1.4 Inter,'Plex Arabic',Tahoma,sans-serif;text-align:center;padding-block:66px 24px}
@@ -153,6 +155,9 @@ footer :focus-visible{outline-color:#f5e8d5}
 .line img{aspect-ratio:4/5;object-fit:cover}.line strong{display:block;font-weight:400;font-size:17px;line-height:1.4}.line span{display:block;color:var(--mid);font-size:14px}.line .price{color:var(--price)}
 .line .qty{width:140px;height:44px;margin-block:8px}.line .link{min-height:32px;font-size:14px}
 #order-send p{color:var(--mid);font-size:14px;margin-bottom:14px}
+
+.promo img.whole,.thumbs img.whole,.shot img.whole,.card img.whole,.line img.whole,.tip img.whole{object-fit:contain;background:var(--sand)}
+.hero img.whole{height:auto;max-height:82vh;object-fit:contain}
 
 @media(max-width:1000px){.look{grid-template-columns:minmax(0,1fr) 58%}.panel{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr)}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.view-home .cards{grid-template-columns:repeat(4,minmax(0,1fr))}.buy-row{grid-template-columns:130px minmax(0,1fr)}}
 @media(max-width:760px){

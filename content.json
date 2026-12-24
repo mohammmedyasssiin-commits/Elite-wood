@@ -1,0 +1,1143 @@
+{
+ "hero": "p11-01",
+ "rooms": {
+  "bedroom": "p08-04",
+  "kitchens": "p13-02",
+  "living": "p11-04",
+  "dining": "p15-02"
+ },
+ "featured": [
+  "EW-F15",
+  "EW-F13"
+ ],
+ "homeProjects": [
+  "p13",
+  "p16",
+  "p12",
+  "p17"
+ ],
+ "look": true,
+ "pieces": [
+  {
+   "id": "EW-F18",
+   "name": {
+    "ar": "كراسي سفرة خيزران",
+    "en": "Cane Dining Armchairs"
+   },
+   "about": {
+    "ar": "من مشروع سفرة من الورشة EW-014. المقاسات والخامات والتشطيب والتركيب بنأكدهم معاك وقت عرض السعر.",
+    "en": "Shown in The Workshop Dining Set, EW-014. Dimensions, materials, finish and installation requirements are confirmed during your quotation."
+   },
+   "rooms": [
+    "dining",
+    "accents"
+   ],
+   "photos": [
+    "p14-06",
+    "p14-02",
+    "p14-01",
+    "p14-04"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F19",
+   "name": {
+    "ar": "بوفيه بواجهة خيزران",
+    "en": "Cane-front Sideboard"
+   },
+   "about": {
+    "ar": "من مشروع بيت الخيزران EW-015. المقاسات والخامات والتشطيب والتركيب بنأكدهم معاك وقت عرض السعر.",
+    "en": "Shown in The Woven Home, EW-015. Dimensions, materials, finish and installation requirements are confirmed during your quotation."
+   },
+   "rooms": [
+    "dining",
+    "accents"
+   ],
+   "photos": [
+    "p15-01",
+    "p15-05"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F20",
+   "name": {
+    "ar": "دولاب بضلف زجاج",
+    "en": "Glazed Wardrobe"
+   },
+   "about": {
+    "ar": "من مشروع جناح الخشب المضيء EW-016. المقاسات والخامات والتشطيب والتركيب بنأكدهم معاك وقت عرض السعر.",
+    "en": "Shown in The Timber Glow Suite, EW-016. Dimensions, materials, finish and installation requirements are confirmed during your quotation."
+   },
+   "rooms": [
+    "bedroom"
+   ],
+   "photos": [
+    "p16-02",
+    "p16-08",
+    "p16-06"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F21",
+   "name": {
+    "ar": "وحدات مطبخ بخطوط",
+    "en": "Linear Kitchen Cabinetry"
+   },
+   "about": {
+    "ar": "من مشروع المطبخ العاجي EW-017. المقاسات والخامات والتشطيب والتركيب بنأكدهم معاك وقت عرض السعر.",
+    "en": "Shown in The Ivory Line Kitchen, EW-017. Dimensions, materials, finish and installation requirements are confirmed during your quotation."
+   },
+   "rooms": [
+    "kitchens"
+   ],
+   "photos": [
+    "p17-07",
+    "p17-01",
+    "p17-03",
+    "p17-09"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F08",
+   "name": {
+    "ar": "سرير منجّد بتخزين",
+    "en": "Upholstered Storage Bed"
+   },
+   "about": {
+    "ar": "تخزين تحت السرير، من مشروع غرفة القوس الناعم EW-004. بنراجع المقاسات والخامات والتشطيب والتركيب قبل عرض السعر.",
+    "en": "Lift-up bed storage, shown in The Soft Arch Bedroom, EW-004. Dimensions, materials, finish and installation requirements are reviewed before quotation."
+   },
+   "rooms": [
+    "bedroom"
+   ],
+   "photos": [
+    "p04-01",
+    "p04-09",
+    "p04-04",
+    "p04-06"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F09",
+   "name": {
+    "ar": "وحدات مطبخ تفصيل",
+    "en": "Bespoke Kitchen Cabinetry"
+   },
+   "about": {
+    "ar": "المطبخ والبنينسولا، من مشروع مطبخ الخشب الدافي EW-005. بنراجع المقاسات والخامات والتشطيب والتركيب قبل عرض السعر.",
+    "en": "Kitchen and peninsula, shown in The Warm Grain Kitchen, EW-005. Dimensions, materials, finish and installation requirements are reviewed before quotation."
+   },
+   "rooms": [
+    "kitchens"
+   ],
+   "photos": [
+    "p05-05",
+    "p05-03",
+    "p05-02",
+    "p05-01"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F10",
+   "name": {
+    "ar": "سفرة دائرية وكراسي",
+    "en": "Round Dining Table & Chairs"
+   },
+   "about": {
+    "ar": "سفرة دائرية، من مشروع الليفينج المفتوح EW-006. بنراجع المقاسات والخامات والتشطيب والتركيب قبل عرض السعر.",
+    "en": "Round dining setting, shown in The Open Living Edit, EW-006. Dimensions, materials, finish and installation requirements are reviewed before quotation."
+   },
+   "rooms": [
+    "dining"
+   ],
+   "photos": [
+    "p06-03",
+    "p06-01"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F11",
+   "name": {
+    "ar": "سرير طاير وظهر خشب",
+    "en": "Floating Bed & Headboard"
+   },
+   "about": {
+    "ar": "الأوضة بعد الفرش، من مشروع غرفة السرير الطاير EW-007. بنراجع المقاسات والخامات والتشطيب والتركيب قبل عرض السعر.",
+    "en": "Furnished bedroom, shown in The Floating Timber Bedroom, EW-007. Dimensions, materials, finish and installation requirements are reviewed before quotation."
+   },
+   "rooms": [
+    "bedroom"
+   ],
+   "photos": [
+    "p07-03",
+    "p07-01",
+    "p07-02"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F12",
+   "name": {
+    "ar": "دولاب شرايح خشب",
+    "en": "Slatted Wardrobe"
+   },
+   "about": {
+    "ar": "تفصيلة الدولاب الشرايح، من مشروع غرفة الخشب الهادية EW-008. بنراجع المقاسات والخامات والتشطيب والتركيب قبل عرض السعر.",
+    "en": "Slatted wardrobe detail, shown in The Quiet Timber Room, EW-008. Dimensions, materials, finish and installation requirements are reviewed before quotation."
+   },
+   "rooms": [
+    "bedroom"
+   ],
+   "photos": [
+    "p08-03"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F13",
+   "name": {
+    "ar": "تسريحة وستول",
+    "en": "Dressing Table & Stool"
+   },
+   "about": {
+    "ar": "التسريحة والستول، من مشروع جناح الخيزران EW-009. بنراجع المقاسات والخامات والتشطيب والتركيب قبل عرض السعر.",
+    "en": "Dressing table and stool, shown in The Woven Light Suite, EW-009. Dimensions, materials, finish and installation requirements are reviewed before quotation."
+   },
+   "rooms": [
+    "accents"
+   ],
+   "photos": [
+    "p09-03",
+    "p09-06"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F14",
+   "name": {
+    "ar": "وحدة تلفزيون مفتوحة",
+    "en": "Open Media Console"
+   },
+   "about": {
+    "ar": "وحدة التلفزيون وترابيزة القهوة، من مشروع ركن التلفزيون EW-010. بنراجع المقاسات والخامات والتشطيب والتركيب قبل عرض السعر.",
+    "en": "Media console and coffee table, shown in The Everyday Media Corner, EW-010. Dimensions, materials, finish and installation requirements are reviewed before quotation."
+   },
+   "rooms": [
+    "living"
+   ],
+   "photos": [
+    "p10-04",
+    "p10-03",
+    "p10-01"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F15",
+   "name": {
+    "ar": "ترابيزة قهوة دائرية",
+    "en": "Round Pedestal Coffee Table"
+   },
+   "about": {
+    "ar": "ترابيزة القهوة الدائرية، من مشروع قعدة اللمّة EW-011. بنراجع المقاسات والخامات والتشطيب والتركيب قبل عرض السعر.",
+    "en": "Round pedestal coffee table, shown in The Soft Gathering, EW-011. Dimensions, materials, finish and installation requirements are reviewed before quotation."
+   },
+   "rooms": [
+    "living",
+    "accents"
+   ],
+   "photos": [
+    "p11-05",
+    "p11-04",
+    "p11-01",
+    "p11-02"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F16",
+   "name": {
+    "ar": "طقم سفرة خيزران",
+    "en": "Cane Dining Set"
+   },
+   "about": {
+    "ar": "السفرة والكراسي الخيزران، من مشروع سفرة الخيزران EW-012. بنراجع المقاسات والخامات والتشطيب والتركيب قبل عرض السعر.",
+    "en": "Dining table and cane chairs, shown in The Cane Dining Room, EW-012. Dimensions, materials, finish and installation requirements are reviewed before quotation."
+   },
+   "rooms": [
+    "dining"
+   ],
+   "photos": [
+    "p12-05",
+    "p12-01",
+    "p12-04"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F17",
+   "name": {
+    "ar": "بار فطار وكراسي خيزران",
+    "en": "Breakfast Bar & Cane Stools"
+   },
+   "about": {
+    "ar": "بار الفطار والكراسي الخيزران، من مشروع مطبخ اللمّة EW-013. بنراجع المقاسات والخامات والتشطيب والتركيب قبل عرض السعر.",
+    "en": "Breakfast bar and cane stools, shown in The Social Kitchen, EW-013. Dimensions, materials, finish and installation requirements are reviewed before quotation."
+   },
+   "rooms": [
+    "kitchens"
+   ],
+   "photos": [
+    "p13-02",
+    "p13-12",
+    "p13-06",
+    "p13-01",
+    "p13-03"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F06",
+   "name": {
+    "ar": "قعدة شباك بتخزين",
+    "en": "Window Seat with Storage"
+   },
+   "about": {
+    "ar": "قعدة شباك منجّدة على المقاس وتحتها 3 أدراج تخزين، من مشروع ركن الشباك EW-003. المقاسات والتنجيد والتشطيب بنأكدهم حسب مكانك.",
+    "en": "A fitted cushioned window seat with three storage drawers, shown in The Window Retreat, EW-003. Dimensions, upholstery and finish are confirmed to suit your space."
+   },
+   "rooms": [
+    "living"
+   ],
+   "photos": [
+    "window-retreat-1",
+    "window-retreat-3",
+    "window-retreat-4",
+    "window-retreat-6"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F07",
+   "name": {
+    "ar": "كونسول طاير ومراية",
+    "en": "Floating Console & Mirror"
+   },
+   "about": {
+    "ar": "كونسول معلّق بأدراج ورف ممتد ومراية بإضاءة، جنب قعدة الشباك في مشروع EW-003. بنراجع المقاسات والخامات والإضاءة والتركيب قبل عرض السعر.",
+    "en": "A wall-mounted drawer console with an extended shelf and illuminated mirror, shown alongside the window seat in EW-003. Dimensions, materials, lighting and installation requirements are reviewed before quotation."
+   },
+   "rooms": [
+    "accents"
+   ],
+   "photos": [
+    "window-retreat-2"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F05",
+   "name": {
+    "ar": "كونسول تلفزيون خشب طبيعي",
+    "en": "Natural Wood TV Console"
+   },
+   "about": {
+    "ar": "كونسول تلفزيون بتجزيعة خشب واضحة وحواف طبيعية وقواعد بلوك، من مشروع EW-002. نوع الخشب والمقاسات والتشطيب بيتأكدوا في كل عرض سعر.",
+    "en": "A TV console with expressive wood grain, natural contours and block-style supports. Shown in project EW-002. Wood species, dimensions and finish are confirmed for each quotation."
+   },
+   "rooms": [
+    "living",
+    "accents"
+   ],
+   "photos": [
+    "tv-console-2",
+    "tv-console-1",
+    "tv-console-3",
+    "tv-console-5"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F01",
+   "name": {
+    "ar": "سرير خيزران",
+    "en": "Natural Cane Bed"
+   },
+   "about": {
+    "ar": "سرير بإطار خشب دافي وظهر خيزران، بيتعمل على مقاس أوضتك. من مشروع جناح الخشب الطبيعي.",
+    "en": "A warm wooden frame and cane headboard, made to suit your bedroom. Shown in our Natural Wood Suite."
+   },
+   "rooms": [
+    "bedroom"
+   ],
+   "photos": [
+    "IMG_0123",
+    "IMG_0126"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F02",
+   "name": {
+    "ar": "كنبة سرير خشب",
+    "en": "Wooden Daybed"
+   },
+   "about": {
+    "ar": "كنبة سرير بإطار خشب ومراتب منجّدة، قدام السرير. المقاسات والتنجيد بنتفق عليهم في كل طلب.",
+    "en": "A wood-framed daybed with upholstered cushions, shown at the foot of the bed. Dimensions and upholstery are discussed for each order."
+   },
+   "rooms": [
+    "bedroom"
+   ],
+   "photos": [
+    "IMG_0125",
+    "IMG_0123"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F03",
+   "name": {
+    "ar": "مراية مقوّسة وستول",
+    "en": "Arched Mirror & Stool"
+   },
+   "about": {
+    "ar": "مراية مقوّسة بإطار خشب ومعاها ستول شغل يدوي. لمسة حلوة لغرفة النوم أو الدريسنج.",
+    "en": "An arched wood-framed mirror paired with a handcrafted stool. A thoughtful accent for bedrooms and dressing spaces."
+   },
+   "rooms": [
+    "accents"
+   ],
+   "photos": [
+    "IMG_0131",
+    "IMG_0972"
+   ],
+   "price": ""
+  },
+  {
+   "id": "EW-F04",
+   "name": {
+    "ar": "تجليد خشب تفصيل",
+    "en": "Custom Wood Cladding"
+   },
+   "about": {
+    "ar": "تجليد وسلالم خشب على المقاس حوالين جاكوزي. بنراجع مقاسات الموقع والخامة المناسبة والتركيب قبل عرض السعر.",
+    "en": "Made-to-measure wood cladding and steps, shown around a jacuzzi. Site dimensions, material suitability and installation requirements are reviewed before quoting."
+   },
+   "rooms": [
+    "accents"
+   ],
+   "photos": [
+    "IMG_0120"
+   ],
+   "price": ""
+  }
+ ],
+ "offers": [
+  {
+   "id": "OFFER-LIVING-DINING",
+   "visible": true,
+   "name": {
+    "ar": "ليفينج وسفرة",
+    "en": "Living & Dining"
+   },
+   "about": {
+    "ar": "طقم نفّذناه وسلّمناه قبل كده، وبنعمله على مقاس بيتك.",
+    "en": "A set we have already made and delivered, made again to your measurements."
+   },
+   "photos": [
+    "set-living-dining",
+    "set-living",
+    "set-dining-room"
+   ],
+   "project": "",
+   "price": "",
+   "line": "",
+   "items": [
+    {
+     "name": {
+      "ar": "ركنة",
+      "en": "Corner sofa"
+     },
+     "photo": "set-sofa",
+     "price": ""
+    },
+    {
+     "name": {
+      "ar": "سفرة دائرية",
+      "en": "Round dining table"
+     },
+     "photo": "set-dining",
+     "price": ""
+    },
+    {
+     "name": {
+      "ar": "4 كراسي",
+      "en": "4 chairs"
+     },
+     "photo": "set-chair",
+     "price": ""
+    }
+   ],
+   "apart": [
+    {
+     "name": {
+      "ar": "ترابيزة قهوة",
+      "en": "Coffee table"
+     },
+     "photo": "set-coffee-table",
+     "price": ""
+    },
+    {
+     "name": {
+      "ar": "ترابيزة جانبية صغيرة",
+      "en": "Small side table"
+     },
+     "photo": "set-side-table",
+     "price": ""
+    }
+   ]
+  },
+  {
+   "id": "OFFER-BEDROOM",
+   "visible": false,
+   "name": {
+    "ar": "غرفة نوم كاملة",
+    "en": "Complete bedroom"
+   },
+   "about": {
+    "ar": "نفس الأوضة اللي نفّذناها في مشروع جناح الخشب الطبيعي، بنعملها على مقاس أوضتك.",
+    "en": "The same bedroom we made for The Natural Wood Suite, made again to your room’s measurements."
+   },
+   "photos": [
+    "IMG_0123",
+    "IMG_0125",
+    "IMG_0131",
+    "IMG_0126"
+   ],
+   "project": "suite",
+   "price": "",
+   "line": "",
+   "items": [
+    {
+     "piece": "EW-F01"
+    },
+    {
+     "piece": "EW-F02"
+    },
+    {
+     "piece": "EW-F03"
+    }
+   ],
+   "apart": []
+  },
+  {
+   "id": "OFFER-LIVING",
+   "visible": false,
+   "name": {
+    "ar": "ليفينج كامل",
+    "en": "Complete living room"
+   },
+   "about": {
+    "ar": "نفس الليفينج اللي نفّذناه في مشروع قعدة اللمّة، بنعمله على مقاس بيتك.",
+    "en": "The same living room we made for The Soft Gathering, made again to your room’s measurements."
+   },
+   "photos": [
+    "p11-04",
+    "p11-05",
+    "p11-03",
+    "p11-01"
+   ],
+   "project": "p11",
+   "price": "",
+   "line": "",
+   "items": [
+    {
+     "name": {
+      "ar": "ركنة",
+      "en": "Corner sofa"
+     },
+     "photo": "",
+     "price": ""
+    },
+    {
+     "name": {
+      "ar": "2 فوتيه",
+      "en": "Two armchairs"
+     },
+     "photo": "",
+     "price": ""
+    },
+    {
+     "piece": "EW-F15"
+    },
+    {
+     "name": {
+      "ar": "ترابيزة جانبية صغيرة",
+      "en": "Small side table"
+     },
+     "photo": "",
+     "price": ""
+    }
+   ],
+   "apart": []
+  },
+  {
+   "id": "OFFER-DINING",
+   "visible": false,
+   "name": {
+    "ar": "سفرة كاملة",
+    "en": "Complete dining room"
+   },
+   "about": {
+    "ar": "نفس السفرة اللي نفّذناها في مشروع سفرة الخيزران، بنعملها على مقاس بيتك.",
+    "en": "The same dining room we made for The Cane Dining Room, made again to your room’s measurements."
+   },
+   "photos": [
+    "p12-05",
+    "p12-04",
+    "p12-01",
+    "p12-03"
+   ],
+   "project": "p12",
+   "price": "",
+   "line": "",
+   "items": [
+    {
+     "piece": "EW-F16"
+    },
+    {
+     "piece": "EW-F19"
+    },
+    {
+     "name": {
+      "ar": "مراية دائرية",
+      "en": "Round mirror"
+     },
+     "photo": "",
+     "price": ""
+    },
+    {
+     "name": {
+      "ar": "كونسول ومراية مقوّسة",
+      "en": "Console and arched mirror"
+     },
+     "photo": "",
+     "price": ""
+    }
+   ],
+   "apart": []
+  },
+  {
+   "id": "OFFER-HOME",
+   "visible": false,
+   "name": {
+    "ar": "الـ3 غرف سوا",
+    "en": "Three rooms together"
+   },
+   "about": {
+    "ar": "غرفة النوم والليفينج والسفرة في طلب واحد.",
+    "en": "Bedroom, living room and dining room in one order."
+   },
+   "photos": [
+    "p12-04",
+    "IMG_0123",
+    "p11-04",
+    "p12-05"
+   ],
+   "project": "",
+   "price": "",
+   "line": "",
+   "items": [
+    {
+     "offer": "OFFER-BEDROOM"
+    },
+    {
+     "offer": "OFFER-LIVING"
+    },
+    {
+     "offer": "OFFER-DINING"
+    }
+   ],
+   "apart": []
+  }
+ ],
+ "projects": [
+  {
+   "id": "p17",
+   "code": "EW-017",
+   "name": {
+    "ar": "المطبخ العاجي",
+    "en": "The Ivory Line Kitchen"
+   },
+   "about": {
+    "ar": "مطبخ بضلف فاتحة وخطوط غامقة وعلوي زجاج وأماكن للأجهزة على المقاس.",
+    "en": "A fitted kitchen with light cabinet fronts, dark linear details, glazed upper doors and integrated appliance spaces."
+   },
+   "rooms": [
+    "kitchens"
+   ],
+   "photos": [
+    "p17-07",
+    "p17-05",
+    "p17-01",
+    "p17-03",
+    "p17-09"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F21"
+   ]
+  },
+  {
+   "id": "p16",
+   "code": "EW-016",
+   "name": {
+    "ar": "جناح الخشب المضيء",
+    "en": "The Timber Glow Suite"
+   },
+   "about": {
+    "ar": "ظهر سرير شرايح خشب وكومودينات معلّقة ودولاب زجاج وتسريحة بمراية منوّرة.",
+    "en": "A bedroom with a slatted wood headboard, floating bedside drawers, glazed wardrobe doors and an illuminated dressing mirror."
+   },
+   "rooms": [
+    "bedroom"
+   ],
+   "photos": [
+    "p16-10",
+    "p16-04",
+    "p16-02",
+    "p16-03",
+    "p16-05",
+    "p16-06",
+    "p16-07",
+    "p16-08",
+    "p16-01"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F20"
+   ]
+  },
+  {
+   "id": "p15",
+   "code": "EW-015",
+   "name": {
+    "ar": "بيت الخيزران",
+    "en": "The Woven Home"
+   },
+   "about": {
+    "ar": "سفرة وليفينج طقم واحد: كراسي وبوفيه خيزران وترابيزة قهوة دائرية ووحدة تلفزيون.",
+    "en": "A coordinated dining and living setting with cane-backed chairs, a cane-front sideboard, round coffee table and media unit."
+   },
+   "rooms": [
+    "dining",
+    "living"
+   ],
+   "photos": [
+    "p15-02",
+    "p15-03",
+    "p15-01",
+    "p15-04",
+    "p15-05",
+    "p15-06",
+    "p15-07",
+    "p15-08",
+    "p15-09",
+    "p15-10"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F19"
+   ]
+  },
+  {
+   "id": "p14",
+   "code": "EW-014",
+   "name": {
+    "ar": "سفرة من الورشة",
+    "en": "The Workshop Dining Set"
+   },
+   "about": {
+    "ar": "سفرة خشب بكراسي ظهرها خيزران وقعدة منجّدة، متصوّرة في الورشة.",
+    "en": "A wood dining table with cane-backed armchairs and upholstered seats, photographed at the workshop."
+   },
+   "rooms": [
+    "dining"
+   ],
+   "photos": [
+    "p14-06",
+    "p14-03",
+    "p14-01",
+    "p14-02",
+    "p14-04",
+    "p14-05",
+    "p14-07"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F18"
+   ]
+  },
+  {
+   "id": "p13",
+   "code": "EW-013",
+   "name": {
+    "ar": "مطبخ اللمّة",
+    "en": "The Social Kitchen"
+   },
+   "about": {
+    "ar": "بار فطار بكراسي خيزران وأرفف بإضاءة، وإطار خشب بيربط المطبخ بالليفينج.",
+    "en": "A breakfast bar with cane stools, illuminated shelving and a framed opening linking kitchen and living spaces."
+   },
+   "rooms": [
+    "kitchens"
+   ],
+   "photos": [
+    "p13-06",
+    "p13-01",
+    "p13-02",
+    "p13-03",
+    "p13-04",
+    "p13-05",
+    "p13-08",
+    "p13-09",
+    "p13-10",
+    "p13-11",
+    "p13-12"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F17"
+   ]
+  },
+  {
+   "id": "p12",
+   "code": "EW-012",
+   "name": {
+    "ar": "سفرة الخيزران",
+    "en": "The Cane Dining Room"
+   },
+   "about": {
+    "ar": "سفرة خشب وكراسي خيزران، ومعاهم بوفيه خيزران وكونسول بمراية مقوّسة.",
+    "en": "A wood dining table and cane chairs, complemented by a cane-front sideboard and arched console mirror."
+   },
+   "rooms": [
+    "dining"
+   ],
+   "photos": [
+    "p12-01",
+    "p12-04",
+    "p12-02",
+    "p12-03",
+    "p12-05",
+    "p12-06"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F16"
+   ]
+  },
+  {
+   "id": "p11",
+   "code": "EW-011",
+   "name": {
+    "ar": "قعدة اللمّة",
+    "en": "The Soft Gathering"
+   },
+   "about": {
+    "ar": "ركنة منجّدة فاتحة وكراسي وترابيزة قهوة خشب دائرية.",
+    "en": "A light upholstered corner sofa, accent chairs and round wood coffee table arranged for conversation."
+   },
+   "rooms": [
+    "living"
+   ],
+   "photos": [
+    "p11-03",
+    "p11-01",
+    "p11-02",
+    "p11-04",
+    "p11-05"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F15"
+   ]
+  },
+  {
+   "id": "p10",
+   "code": "EW-010",
+   "name": {
+    "ar": "ركن التلفزيون",
+    "en": "The Everyday Media Corner"
+   },
+   "about": {
+    "ar": "وحدة تلفزيون بتخزين مفتوح وأرفف معلّقة وترابيزة قهوة خشب.",
+    "en": "A fitted media corner combining open storage, floating shelves and a wood coffee table."
+   },
+   "rooms": [
+    "living"
+   ],
+   "photos": [
+    "p10-04",
+    "p10-03",
+    "p10-01"
+   ],
+   "video": "p10-02.mp4",
+   "pieces": [
+    "EW-F14"
+   ]
+  },
+  {
+   "id": "p9",
+   "code": "EW-009",
+   "name": {
+    "ar": "جناح الخيزران",
+    "en": "The Woven Light Suite"
+   },
+   "about": {
+    "ar": "دولاب بضلف خيزران وسرير منجّد وتسريحة ومرايات بإطار خشب.",
+    "en": "Cane-front cabinetry, an upholstered bed, dressing table and mirrors with warm wood surrounds."
+   },
+   "rooms": [
+    "bedroom"
+   ],
+   "photos": [
+    "p09-04",
+    "p09-03",
+    "p09-01",
+    "p09-02",
+    "p09-05",
+    "p09-06",
+    "p09-07"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F13"
+   ]
+  },
+  {
+   "id": "p8",
+   "code": "EW-008",
+   "name": {
+    "ar": "غرفة الخشب الهادية",
+    "en": "The Quiet Timber Room"
+   },
+   "about": {
+    "ar": "سرير خشب وأسطح معلّقة ومراية ودولاب شرايح.",
+    "en": "A light bedroom setting with a timber bed, floating surfaces, mirror and slatted wardrobe."
+   },
+   "rooms": [
+    "bedroom"
+   ],
+   "photos": [
+    "p08-04",
+    "p08-01",
+    "p08-02",
+    "p08-03"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F12"
+   ]
+  },
+  {
+   "id": "p7",
+   "code": "EW-007",
+   "name": {
+    "ar": "غرفة السرير الطاير",
+    "en": "The Floating Timber Bedroom"
+   },
+   "about": {
+    "ar": "ظهر خشب عريض وسرير مرفوع بإضاءة من تحته، وقت التركيب وبعد الفرش.",
+    "en": "A broad wood headboard and raised bed frame, shown during installation and in the furnished room."
+   },
+   "rooms": [
+    "bedroom"
+   ],
+   "photos": [
+    "p07-03",
+    "p07-01",
+    "p07-02"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F11"
+   ]
+  },
+  {
+   "id": "p6",
+   "code": "EW-006",
+   "name": {
+    "ar": "الليفينج المفتوح",
+    "en": "The Open Living Edit"
+   },
+   "about": {
+    "ar": "سفرة دائرية ووحدة تلفزيون معلّقة وأرفف على المقاس في ليفينج مفتوح.",
+    "en": "A round dining setting, floating media console and fitted shelving within an open living space."
+   },
+   "rooms": [
+    "dining",
+    "living"
+   ],
+   "photos": [
+    "p06-03",
+    "p06-01",
+    "p06-02",
+    "p06-04",
+    "p06-05",
+    "p06-06",
+    "p06-07"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F10"
+   ]
+  },
+  {
+   "id": "p5",
+   "code": "EW-005",
+   "name": {
+    "ar": "مطبخ الخشب الدافي",
+    "en": "The Warm Grain Kitchen"
+   },
+   "about": {
+    "ar": "وحدات بلون الخشب، وضلف علوية زجاج، وبنينسولا مقوّسة بشرايح.",
+    "en": "Wood-look cabinetry, glazed upper doors and a curved, fluted peninsula bring the kitchen together."
+   },
+   "rooms": [
+    "kitchens"
+   ],
+   "photos": [
+    "p05-05",
+    "p05-03",
+    "p05-01",
+    "p05-02",
+    "p05-04"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F09"
+   ]
+  },
+  {
+   "id": "p4",
+   "code": "EW-004",
+   "name": {
+    "ar": "غرفة القوس الناعم",
+    "en": "The Soft Arch Bedroom"
+   },
+   "about": {
+    "ar": "سرير منجّد بتخزين بيترفع، وكومودينات بأدراج، ودولاب بأرفف مقوّسة.",
+    "en": "An upholstered bed with lift-up storage, bedside drawers and fitted cabinetry with arched shelving."
+   },
+   "rooms": [
+    "bedroom"
+   ],
+   "photos": [
+    "p04-01",
+    "p04-02",
+    "p04-04",
+    "p04-05",
+    "p04-06",
+    "p04-07",
+    "p04-08",
+    "p04-09"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F08"
+   ]
+  },
+  {
+   "id": "retreat",
+   "code": "EW-003",
+   "name": {
+    "ar": "ركن الشباك",
+    "en": "The Window Retreat"
+   },
+   "about": {
+    "ar": "قعدة شباك على المقاس وتحتها 3 أدراج، وحواليها أرفف غاطسة، ومعاها كونسول معلّق ومراية بإضاءة.",
+    "en": "A made-to-fit window seat with three storage drawers and cushioned seating, framed by recessed shelves. A floating drawer console, extended shelf and illuminated mirror complete the space."
+   },
+   "rooms": [
+    "living"
+   ],
+   "photos": [
+    "window-retreat-1",
+    "window-retreat-2",
+    "window-retreat-3",
+    "window-retreat-4",
+    "window-retreat-5",
+    "window-retreat-6"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F06",
+    "EW-F07"
+   ]
+  },
+  {
+   "id": "console",
+   "code": "EW-002",
+   "name": {
+    "ar": "كونسول تلفزيون خشب طبيعي",
+    "en": "Natural Wood TV Console"
+   },
+   "about": {
+    "ar": "كونسول تلفزيون من خشب بتجزيعة واضحة وقواعد كأنها منحوتة.",
+    "en": "A standalone TV console with expressive wood texture and sculptural supports. Explore the overall setting and close-up details."
+   },
+   "rooms": [
+    "living"
+   ],
+   "photos": [
+    "tv-console-5",
+    "tv-console-2",
+    "tv-console-4",
+    "tv-console-1",
+    "tv-console-3"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F05"
+   ]
+  },
+  {
+   "id": "suite",
+   "code": "EW-001",
+   "name": {
+    "ar": "جناح الخشب الطبيعي",
+    "en": "The Natural Wood Suite"
+   },
+   "about": {
+    "ar": "سرير بظهر خيزران وكنبة خشب ومراية وستول وتجليد جاكوزي. الأثاث من Elite Wood بالتعاون مع Mohamed Yassin Designs.",
+    "en": "Custom cane headboard, wooden daybed, mirror and stool, and jacuzzi wood cladding. Furniture by Elite Wood, in collaboration with Mohamed Yassin Designs."
+   },
+   "rooms": [
+    "bedroom"
+   ],
+   "photos": [
+    "IMG_0123",
+    "IMG_0126",
+    "IMG_0125",
+    "IMG_0131",
+    "IMG_0972",
+    "IMG_0120",
+    "IMG_3541"
+   ],
+   "video": "",
+   "pieces": [
+    "EW-F01",
+    "EW-F02"
+   ]
+  }
+ ]
+}
