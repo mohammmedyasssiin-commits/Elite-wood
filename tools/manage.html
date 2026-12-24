@@ -185,6 +185,8 @@ function orientation(tiff){
 function readTurn(tiff){try{const n=orientation(tiff);return n>1&&n<9?n:0;}catch{return 0;}}
 const turnNote=n=>new Uint8Array([0x4d,0x4d,0,42,0,0,0,8,0,1,1,0x12,0,3,0,0,0,1,0,n,0,0,0,0,0,0]);
 const ascii=(b,at,n)=>String.fromCharCode(...b.subarray(at,at+n));
+// The record of how a picture was made (Content Credentials) stays with it, unless it holds a location.
+const keepRecord=b=>!new TextDecoder('latin1').decode(b).includes('GPS');
 function cleanJpeg(b){
   const parts=[b.subarray(0,2)];let at=2,turn=0;
   for(;;){
@@ -197,7 +199,7 @@ function cleanJpeg(b){
     if(size<2||end>b.length)throw Error('jpeg');
     const label=ascii(b,at+4,Math.min(12,size-2)),app=mark>=0xe0&&mark<=0xef;
     if(mark===0xe1&&label.startsWith('Exif\0'))turn=turn||readTurn(b.subarray(at+10,end));
-    const keep=mark===0xfe?false:!app||(mark===0xe0&&label.startsWith('JFIF'))||(mark===0xe2&&label.startsWith('ICC_PROFILE'))||(mark===0xee&&label.startsWith('Adobe'));
+    const keep=mark===0xfe?false:!app||(mark===0xe0&&label.startsWith('JFIF'))||(mark===0xe2&&label.startsWith('ICC_PROFILE'))||(mark===0xee&&label.startsWith('Adobe'))||(mark===0xeb&&label.startsWith('JP')&&keepRecord(b.subarray(at,end)));
     if(keep)parts.push(b.subarray(at,end));
     at=end;
     if(mark===0xda){ // Picture data runs until the next real marker.
@@ -223,7 +225,7 @@ function cleanPng(b){
   while(type!=='IEND'){
     const size=v.getUint32(at),end=at+12+size;type=ascii(b,at+4,4);
     if(end>b.length)throw Error('png');
-    if(keep.has(type))parts.push(b.subarray(at,end));
+    if(keep.has(type)||(type==='caBX'&&keepRecord(b.subarray(at,end))))parts.push(b.subarray(at,end));
     else if(type==='eXIf')turn=readTurn(b.subarray(at+8,end-4));
     at=end;
   }
@@ -240,6 +242,7 @@ function cleanWebp(b){
     const type=ascii(b,at,4),size=v.getUint32(at+4,true),end=at+8+size+(size&1);
     if(at+8+size>stop)throw Error('webp');
     if(keep.has(type)){const part=b.slice(at,end);if(type==='VP8X')flags=part;parts.push(part);}
+    else if(type==='C2PA'&&keepRecord(b.subarray(at,end)))parts.push(b.slice(at,end));
     else if(type==='EXIF'){const skip=ascii(b,at+8,4)==='Exif'?6:0;turn=readTurn(b.subarray(at+8+skip,at+8+size));}
     at=end;
   }
