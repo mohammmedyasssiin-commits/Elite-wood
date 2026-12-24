@@ -73,6 +73,7 @@ input::placeholder{color:#806d5e;opacity:1}
 .buy{align-self:center;padding-inline-start:13px;text-align:center}
 .buy h1,.buy h2{font-size:22.4px}
 .buy .price{font-size:20px;margin-block:8px 18px}
+.buy h1+fieldset,.buy h2+fieldset,.buy h1+.about,.buy h2+.about{margin-top:18px}.buy .offer-line:nth-child(2){margin-top:8px}
 .about{color:var(--mid);max-width:46ch;margin:0 auto 22px}
 .includes{list-style:none;margin:0 auto 22px;padding:0;max-width:300px}.includes li{border-top:1px solid var(--line);padding-block:7px}.includes li:last-child{border-bottom:1px solid var(--line)}
 .apart{color:var(--mid);font-size:14px;margin-bottom:18px}

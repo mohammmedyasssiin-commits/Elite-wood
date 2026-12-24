@@ -776,7 +776,7 @@ const crumbs=(...items)=>`<nav class="crumbs" aria-label="Breadcrumb"><a href="#
 /* ---------- Prices and offers, all typed in prices.txt ---------- */
 const prices={};
 const liveOffer=id=>liveOffers().find(offer=>offer.id===id);
-const liveOffers=()=>offers.filter(offer=>prices[offer.id]);
+const liveOffers=()=>offers.filter(offer=>prices[offer.id]||offer.shown);
 const names=list=>list.split('+').map(x=>x.trim()).filter(Boolean);
 function readPrices(text){
   let offer=null,inPieces=false;
@@ -790,6 +790,7 @@ function readPrices(text){
     else if(offer&&label==='السعر'&&value)prices[offer.id]=value;
     else if(offer&&label==='القطع')offer.contents=names(value);
     else if(offer&&label==='مش جوه العرض')offer.apart=names(value);
+    else if(offer&&label==='يظهر من غير سعر')offer.shown=/^[أاإ]يو[هة]|^نعم/.test(value);
     else if(offer&&label==='جملة العرض')offer.line=value;
     else if(offer&&value)(offer.prices??={})[label]=value;
   }
@@ -797,9 +798,9 @@ function readPrices(text){
 const safe=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 // Typed text is Arabic; names the site already knows are shown in the visitor's language.
 const typed=s=>lang==='ar'?s:Object.keys(AR).find(key=>AR[key]===s)||s;
-function priceText(id){return priceLabel(prices[id]);}
+// No price typed: nothing at all is shown in its place.
+const priceTag=(value,tag='span')=>value?`<${tag} class="price">${priceLabel(value)}</${tag}>`:'';
 function priceLabel(value){
-  if(!value)return t('Priced to your size');
   const number=value.replace(/[,\s]/g,'');
   return /^\d+$/.test(number)?`${Number(number).toLocaleString('en-US')} ${t('EGP')}`:`<bdi>${safe(typed(value))}</bdi>`;
 }
@@ -815,7 +816,7 @@ function saveOrder(){try{localStorage.setItem('ew-order',JSON.stringify(order));
 function renderOrder(){
   const count=order.reduce((sum,line)=>sum+line.qty,0);
   $('#order-count').hidden=!count;$('#order-count').textContent=count;
-  $('#order-items').innerHTML=order.length?order.map((line,i)=>`<div class="line">${photo(pieceShots[line.id][0],'','80px')}<div><strong>${t(product(line.id).name)}</strong><span>${t(line.colour)}</span><span class="price">${priceText(line.id)}</span>${quantity(line.qty,`data-line="${i}"`)}<button type="button" class="link" data-remove="${i}">${t('Remove')}</button></div></div>`).join(''):`<p>${t('No pieces yet. Open any piece and add it here.')}</p>`;
+  $('#order-items').innerHTML=order.length?order.map((line,i)=>`<div class="line">${photo(pieceShots[line.id][0],'','80px')}<div><strong>${t(product(line.id).name)}</strong><span>${t(line.colour)}</span>${priceTag(prices[line.id])}${quantity(line.qty,`data-line="${i}"`)}<button type="button" class="link" data-remove="${i}">${t('Remove')}</button></div></div>`).join(''):`<p>${t('No pieces yet. Open any piece and add it here.')}</p>`;
   $('#order-send').hidden=!order.length;
   $('#order-send a').href=waLink(orderMessage(order));
 }
@@ -829,7 +830,7 @@ function panel(id,full){
     <div class="shot">${photo(shots[0],name,'(max-width:760px) 90vw, 580px',full)}</div>
     <div class="buy">
       ${full?`<h1>${name}</h1>`:`<h2><a href="#item-${id}">${name}</a></h2>`}
-      <p class="price">${priceText(id)}</p>
+      ${priceTag(prices[id],'p')}
       ${full?`<p class="about">${t(p.description)}</p>`:''}
       <fieldset><legend>${t('Choose a colour')}</legend>${colours.map((c,i)=>`<label><input type="radio" name="colour-${id}" value="${c}"${i===0?' checked':''}><span>${t(c)}</span></label>`).join('')}</fieldset>
       <strong class="qty-label">${t('Quantity')}</strong>
@@ -839,8 +840,8 @@ function panel(id,full){
     </div>
   </article>`;
 }
-function pieceCard(p){return `<a class="card" href="#item-${p.id}">${photo(pieceShots[p.id][0],t(p.name),'(max-width:760px) 45vw, 25vw')}<span class="price">${priceText(p.id)}</span><strong>${t(p.name)}</strong></a>`;}
-function offerCard(o){return `<a href="#item-${o.id}">${photo(o.shots[0],t(o.name),'(max-width:760px) 95vw, 25vw')}<strong>${t(o.name)}</strong><span>${safe(contents(o).join(lang==='ar'?'، ':', '))}</span><b class="price">${priceText(o.id)}</b>${offerLine(o)}</a>`;}
+function pieceCard(p){return `<a class="card" href="#item-${p.id}">${photo(pieceShots[p.id][0],t(p.name),'(max-width:760px) 45vw, 25vw')}${priceTag(prices[p.id])}<strong>${t(p.name)}</strong></a>`;}
+function offerCard(o){return `<a href="#item-${o.id}">${photo(o.shots[0],t(o.name),'(max-width:760px) 95vw, 25vw')}<strong>${t(o.name)}</strong><span>${safe(contents(o).join(lang==='ar'?'، ':', '))}</span>${priceTag(prices[o.id],'b')}${offerLine(o)}</a>`;}
 const offerCards=()=>`<div class="promo posters">${liveOffers().map(offerCard).join('')}</div>`;
 const projectCover=key=>Object.values(covers).map(set=>set[key]).find(Boolean);
 function projectCard(key){return `<a class="card" href="#project-${key}">${photo(projectCover(key),t(projectData[key].title),'(max-width:760px) 45vw, 25vw')}<strong>${t(projectData[key].title)}</strong></a>`;}
@@ -854,7 +855,7 @@ function offerPanel(o,full){
     <div class="shot">${photo(o.shots[0],name,'(max-width:760px) 90vw, 580px',full)}</div>
     <div class="buy">
       ${full?`<h1>${name}</h1>`:`<h2><a href="#item-${o.id}">${name}</a></h2>`}
-      <p class="price">${priceText(o.id)}</p>${offerLine(o)}
+      ${priceTag(prices[o.id],'p')}${offerLine(o)}
       <p class="about">${t(o.description)}${o.project?` <a class="link" href="#project-${o.project}">${t('View the project')}</a>`:''}</p>
       <ul class="includes" aria-label="${t('What is in the offer')}">${contents(o).map(x=>`<li>${safe(x)}</li>`).join('')}</ul>
       ${o.apart?.length?`<p class="apart">${t('Shown in the photo but not in the offer, sold separately:')} ${safe(o.apart.map(typed).join(lang==='ar'?'، ':', '))}</p>`:''}
@@ -866,10 +867,10 @@ function offerPanel(o,full){
 function offerPieces(o,list){
   return (list||[]).map(name=>{
     const piece=products.find(p=>AR[p.name]===name),room=liveOffers().find(x=>AR[x.name]===name);
-    if(room)return `<a class="card" href="#item-${room.id}">${photo(room.shots[0],'','(max-width:760px) 45vw, 25vw')}<span class="price">${priceText(room.id)}</span><strong>${t(room.name)}</strong></a>`;
+    if(room)return `<a class="card" href="#item-${room.id}">${photo(room.shots[0],'','(max-width:760px) 45vw, 25vw')}${priceTag(prices[room.id])}<strong>${t(room.name)}</strong></a>`;
     if(piece)return pieceCard(piece);
     const shot=o.photos?.[name];
-    return shot?`<a class="card" target="_blank" rel="noopener" href="${waLink(`${t('Hello Elite Wood, I would like to order:')}\n${typed(name)}`)}">${photo(shot,safe(typed(name)),'(max-width:760px) 45vw, 25vw')}<span class="price">${priceLabel(o.prices?.[name])}</span><strong>${safe(typed(name))}</strong><span class="link">${t('Order on WhatsApp')}</span></a>`:'';
+    return shot?`<a class="card" target="_blank" rel="noopener" href="${waLink(`${t('Hello Elite Wood, I would like to order:')}\n${typed(name)}`)}">${photo(shot,safe(typed(name)),'(max-width:760px) 45vw, 25vw')}${priceTag(o.prices?.[name])}<strong>${safe(typed(name))}</strong><span class="link">${t('Order on WhatsApp')}</span></a>`:'';
   }).join('');
 }
 
