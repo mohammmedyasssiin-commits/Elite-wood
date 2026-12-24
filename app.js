@@ -739,7 +739,6 @@ products.unshift(...[
 ]);
 const roomViews={"suite":{"bedroom":{"files":["IMG_0123.webp","IMG_0125.webp","IMG_0126.webp","IMG_3541.webp"],"items":["EW-F01","EW-F02"]}},"console":{"living":{"items":["EW-F05"]}},"retreat":{"living":{"items":["EW-F06","EW-F07"]}},"p4":{"bedroom":{"items":["EW-F08"]}},"p5":{"kitchens":{"items":["EW-F09"]}},"p6":{"dining":{"indices":[1,3],"items":["EW-F10"]},"living":{"indices":[2,4,5,6,7],"items":[]}},"p7":{"bedroom":{"items":["EW-F11"]}},"p8":{"bedroom":{"items":["EW-F12"]}},"p9":{"bedroom":{"indices":[2,4],"items":["EW-F13"]}},"p10":{"living":{"items":["EW-F14"]}},"p11":{"living":{"items":["EW-F15"]}},"p12":{"dining":{"indices":[1,2,4,5],"items":["EW-F16"]}},"p13":{"kitchens":{"items":["EW-F17"]}},"p14":{"dining":{"items":["EW-F18"]}},"p15":{"dining":{"indices":[1,2,3,4,5,8],"items":["EW-F19"]},"living":{"indices":[6,7,9,10],"items":[]}},"p16":{"bedroom":{"indices":[1,2,4,5,6,8,9,10],"items":["EW-F20"]}},"p17":{"kitchens":{"items":["EW-F21"]}}};
 const productSpaces={"EW-F01":["bedroom"],"EW-F02":["bedroom"],"EW-F03":["accents"],"EW-F04":["accents"],"EW-F05":["living","accents"],"EW-F06":["living"],"EW-F07":["accents"],"EW-F08":["bedroom"],"EW-F09":["kitchens"],"EW-F10":["dining"],"EW-F11":["bedroom"],"EW-F12":["bedroom"],"EW-F13":["accents"],"EW-F14":["living"],"EW-F15":["living","accents"],"EW-F16":["dining"],"EW-F17":["kitchens"],"EW-F18":["dining","accents"],"EW-F19":["dining","accents"],"EW-F20":["bedroom"],"EW-F21":["kitchens"]};
-
 // Best photo to lead with; a project in two spaces can lead with a different photo in each.
 const covers={
   kitchens:{p13:'p13-06',p17:'p17-07',p5:'p05-05'},
@@ -747,105 +746,157 @@ const covers={
   dining:{p12:'p12-01',p14:'p14-06',p15:'p15-02',p6:'p06-03'},
   living:{p11:'p11-03',retreat:'window-retreat-1',console:'tv-console-5',p6:'p06-06',p10:'p10-04',p15:'p15-07'}
 };
-const spaceNames={kitchens:'Kitchens',bedroom:'Bedrooms',dining:'Dining Rooms',living:'Living & Reception',accents:'Accent Pieces'};
-const $=s=>document.querySelector(s);
-const $$=s=>[...document.querySelectorAll(s)];
-const calm=window.matchMedia('(prefers-reduced-motion: reduce)');
-const scrollTo_=el=>el.scrollIntoView({behavior:calm.matches?'instant':'smooth',block:'start'});
-let currentSpace='kitchens';
+// Photos that show each piece, best one first.
+const pieceShots={'EW-F18':['p14-06','p14-02','p14-01','p14-04'],'EW-F19':['p15-01','p15-05'],'EW-F20':['p16-02','p16-08','p16-06'],'EW-F21':['p17-07','p17-01','p17-03','p17-09'],'EW-F08':['p04-01','p04-09','p04-04','p04-06'],'EW-F09':['p05-05','p05-03','p05-02','p05-01'],'EW-F10':['p06-03','p06-01'],'EW-F11':['p07-03','p07-01','p07-02'],'EW-F12':['p08-03'],'EW-F13':['p09-03','p09-06'],'EW-F14':['p10-04','p10-03','p10-01'],'EW-F15':['p11-05','p11-04','p11-01','p11-02'],'EW-F16':['p12-05','p12-01','p12-04'],'EW-F17':['p13-02','p13-12','p13-06','p13-01','p13-03'],'EW-F06':['window-retreat-1','window-retreat-3','window-retreat-4','window-retreat-6'],'EW-F07':['window-retreat-2'],'EW-F05':['tv-console-2','tv-console-1','tv-console-3','tv-console-5'],'EW-F01':['IMG_0123','IMG_0126'],'EW-F02':['IMG_0125','IMG_0123'],'EW-F03':['IMG_0131','IMG_0972'],'EW-F04':['IMG_0120']};
+const colours=['Wood','Beige','White'];
+const spaceNames={all:'All pieces',kitchens:'Kitchens',bedroom:'Bedrooms',dining:'Dining Rooms',living:'Living & Reception',accents:'Accent Pieces'};
+const collections=[['bedroom','p08-04'],['kitchens','p13-02'],['living','p11-04'],['dining','p15-02']];
+const spots=[['EW-F01',68.5,36],['EW-F02',26,60]];
 
-// Text below comes only from the fixed local catalogue.
-function photo(file,alt,sizes){return `<img src="assets/sm/${file}" srcset="assets/sm/${file} 600w, assets/${file} 1350w" sizes="${sizes}" alt="${alt}" loading="lazy" decoding="async">`;}
+const $=(s,root=document)=>root.querySelector(s);
+const $$=(s,root=document)=>[...root.querySelectorAll(s)];
+const main=$('#main');
+const product=id=>products.find(p=>p.id===id);
+// Markup below is built only from the fixed local catalogue; typed text is always set with textContent.
+function photo(name,alt,sizes,eager){return `<img src="assets/sm/${name}.webp" srcset="assets/sm/${name}.webp 600w, assets/${name}.webp 1350w" sizes="${sizes}" alt="${alt}"${eager?'':' loading="lazy"'} decoding="async">`;}
+const waLink=text=>`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+const crumbs=(...items)=>`<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">${t('Home')}</a>${items.map(x=>`<span>${x}</span>`).join('')}</nav>`;
 
-function renderSpace(){
-  $$('[data-space]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.space===currentSpace)));
-  $('#space-heading').textContent=t(spaceNames[currentSpace]);
-  const keys=Object.keys(covers[currentSpace]||{});
-  const rest=keys.length-1;
-  $('#project-list').innerHTML=keys.map((key,i)=>{
-    const p=projectData[key];
-    // The last row holds two or three projects, never one alone.
-    const wide=i>0&&((rest%3===2&&i>rest-2)||(rest%3===1&&i>rest-4));
-    const size=i===0?'(max-width:900px) 100vw, 62vw':'(max-width:700px) 100vw, 45vw';
-    return `<button type="button" class="project${i===0?' lead':wide?' wide':''}" data-project="${key}">${photo(covers[currentSpace][key]+'.webp',t(p.title),size)}<span class="project-text"><strong>${t(p.title)}</strong><span>${t(p.description)}</span><em>${countText(p.photos.length)}</em></span></button>`;
-  }).join('');
-  const pieces=products.filter(p=>productSpaces[p.id].includes(currentSpace));
-  $('#pieces-heading').hidden=currentSpace==='accents';
-  $('#pieces').className=currentSpace==='accents'?'pieces pieces-grid':'pieces';
-  $('#pieces').innerHTML=pieces.map(p=>`<button type="button" class="piece" data-product="${p.id}">${photo(p.image,t(p.name),'320px')}<strong>${t(p.name)}</strong></button>`).join('');
+/* ---------- Order list ---------- */
+let order=[];
+try{order=(JSON.parse(localStorage.getItem('ew-order'))||[]).filter(line=>product(line.id)&&colours.includes(line.colour)&&line.qty>0);}catch{/* No saved order, or storage is blocked. */}
+function lineText(line){return `${line.qty} × ${t(product(line.id).name)} (${line.id})، ${t('Colour')}: ${t(line.colour)}`.replace('،',lang==='ar'?'،':',');}
+function orderMessage(lines){return `${t('Hello Elite Wood, I would like to order:')}\n${lines.map(lineText).join('\n')}`;}
+function saveOrder(){try{localStorage.setItem('ew-order',JSON.stringify(order));}catch{/* The order lasts for this visit only. */}renderOrder();}
+function renderOrder(){
+  const count=order.reduce((sum,line)=>sum+line.qty,0);
+  $('#order-count').hidden=!count;$('#order-count').textContent=count;
+  $('#order-items').innerHTML=order.length?order.map((line,i)=>`<div class="line">${photo(pieceShots[line.id][0],'','80px')}<div><strong>${t(product(line.id).name)}</strong><span>${t(line.colour)}</span>${quantity(line.qty,`data-line="${i}"`)}<button type="button" class="link" data-remove="${i}">${t('Remove')}</button></div></div>`).join(''):`<p>${t('No pieces yet. Open any piece and add it here.')}</p>`;
+  $('#order-send').hidden=!order.length;
+  $('#order-send a').href=waLink(orderMessage(order));
 }
-function countText(n){return lang==='ar'?(n>=3&&n<=10?`${n} صور`:`${n} صورة`):`${n} photos`;}
-function selectSpace(key){currentSpace=key;renderSpace();}
+function quantity(n,attrs=''){return `<div class="qty" ${attrs}><button type="button" data-step="-1" aria-label="${t('Fewer')}">−</button><output>${n}</output><button type="button" data-step="1" aria-label="${t('More')}">+</button></div>`;}
 
-$$('.door').forEach(door=>door.addEventListener('click',()=>{selectSpace(door.dataset.space);scrollTo_($('#projects'));}));
-$$('.tabs button').forEach(tab=>tab.addEventListener('click',()=>selectSpace(tab.dataset.space)));
-
-// Full-screen viewer, used for projects and single pieces.
-const viewer=$('#viewer'),strip=$('#viewer-strip');
-let viewerIndex=0,viewerQuote='';
-function openViewer({title,text,quote,files,video}){
-  viewerQuote=quote;
-  $('#viewer-title').textContent=title;$('#viewer-text').textContent=text;
-  strip.innerHTML=files.map(([file,,alt])=>`<figure>${photo(file,t(alt),'100vw')}</figure>`).join('')+(video?`<figure><video src="assets/${video}" controls playsinline preload="none" poster="assets/${files[0][0]}"></video></figure>`:'');
-  viewer.showModal();document.body.classList.add('locked');
-  strip.scrollTo({left:0,behavior:'instant'});viewerIndex=0;updateCount();
+/* ---------- Building blocks ---------- */
+function panel(id,full){
+  const p=product(id),shots=pieceShots[id],name=t(p.name);
+  return `<article class="panel" data-panel="${id}">
+    <div class="thumbs">${shots.map((s,i)=>`<button type="button" data-shot="${s}" aria-label="${name} ${i+1}" aria-pressed="${i===0}">${photo(s,'','64px')}</button>`).join('')}</div>
+    <div class="shot">${photo(shots[0],name,'(max-width:760px) 90vw, 580px',full)}</div>
+    <div class="buy">
+      ${full?`<h1>${name}</h1>`:`<h2><a href="#item-${id}">${name}</a></h2>`}
+      <p class="price">${t('Priced to your size')}</p>
+      ${full?`<p class="about">${t(p.description)}</p>`:''}
+      <fieldset><legend>${t('Choose a colour')}</legend>${colours.map((c,i)=>`<label><input type="radio" name="colour-${id}" value="${c}"${i===0?' checked':''}><span>${t(c)}</span></label>`).join('')}</fieldset>
+      <strong class="qty-label">${t('Quantity')}</strong>
+      <div class="buy-row">${quantity(1)}<button type="button" class="btn grey" data-add="${id}">${t('Add to order')}</button></div>
+      <a class="btn wide" data-buy="${id}" target="_blank" rel="noopener" href="${waLink(orderMessage([{id,colour:colours[0],qty:1}]))}">${t('Order now on WhatsApp')}</a>
+      ${full?'':`<a class="link" href="#item-${id}">${t('View full details')}</a>`}
+    </div>
+  </article>`;
 }
-function updateCount(){
-  const total=strip.children.length;
-  $('#viewer-count').textContent=`${viewerIndex+1} / ${total}`;
-  $('.viewer-nav').hidden=total<2;
-  $('#viewer-prev').disabled=viewerIndex===0;$('#viewer-next').disabled=viewerIndex===total-1;
-}
-function goTo(i){const slide=strip.children[i];if(slide)strip.scrollTo({left:slide.offsetLeft-strip.offsetLeft,behavior:calm.matches?'instant':'smooth'});}
-strip.addEventListener('scroll',()=>{const i=Math.round(Math.abs(strip.scrollLeft)/strip.clientWidth);if(i!==viewerIndex){strip.children[viewerIndex]?.querySelector('video')?.pause();viewerIndex=i;updateCount();}},{passive:true});
-$('#viewer-prev').addEventListener('click',()=>goTo(viewerIndex-1));
-$('#viewer-next').addEventListener('click',()=>goTo(viewerIndex+1));
-viewer.addEventListener('keydown',e=>{const step={ArrowLeft:-1,ArrowRight:1}[e.key];if(step&&e.target.tagName!=='VIDEO'){e.preventDefault();goTo(viewerIndex+(lang==='ar'?-step:step));}});
-$('#viewer-close').addEventListener('click',()=>viewer.close());
-viewer.addEventListener('close',()=>{document.body.classList.remove('locked');strip.replaceChildren();});
-$('#viewer-order').addEventListener('click',()=>{viewer.close();$('#quote-piece').value=viewerQuote;scrollTo_($('#contact'));$('#q-name').focus({preventScroll:true});});
+function pieceCard(p){return `<a class="card" href="#item-${p.id}">${photo(pieceShots[p.id][0],t(p.name),'(max-width:760px) 45vw, 25vw')}<span class="price">${t('Priced to your size')}</span><strong>${t(p.name)}</strong></a>`;}
+const projectCover=key=>Object.values(covers).map(set=>set[key]).find(Boolean);
+function projectCard(key){return `<a class="card" href="#project-${key}">${photo(projectCover(key),t(projectData[key].title),'(max-width:760px) 45vw, 25vw')}<strong>${t(projectData[key].title)}</strong></a>`;}
+function searchForm(){return `<form class="search" role="search" data-search><input name="q" type="search" placeholder="${t('Looking for something specific?')}" aria-label="${t('Search')}"><button type="submit" aria-label="${t('Search')}">${$('.bar .search button').innerHTML}</button></form>`;}
 
+/* ---------- Pages ---------- */
+const projectKeys=Object.keys(projectData).sort((a,b)=>projectData[b].code.localeCompare(projectData[a].code));
+const pages={
+  home(){return `
+    <section class="hero">${photo('p11-01',t('Oak coffee table and cream corner sofa made by Elite Wood'),'100vw',true)}<div><a class="btn" href="#shop-all">${t('Browse the pieces')}</a><a class="btn" href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">${t('Order on WhatsApp')}</a></div></section>
+    <section class="block"><h2 class="plain">${t('Browse by room')}</h2><div class="promo">${collections.map(([k,s])=>`<a href="#shop-${k}">${photo(s,'','(max-width:760px) 95vw, 25vw')}<span>${t(spaceNames[k])}</span></a>`).join('')}</div></section>
+    <section class="block">${panel('EW-F15')}${panel('EW-F13')}</section>
+    <section class="block look"><div class="look-text"><h2>${t('The Natural Wood Suite')}</h2><strong>${t('A calm room in cane and oak tones.')}</strong><p>${t('Cane headboard bed and a wooden daybed, made together so the wood and proportions match. Tap a point to see the piece.')}</p><a class="btn" href="#project-suite">${t('View the project')}</a></div>
+      <div class="look-photo">${photo('suite-look',t('The Natural Wood Suite'),'(max-width:760px) 95vw, 900px')}${spots.map(([id,x,y])=>`<button type="button" class="spot" style="left:${x}%;top:${y}%" aria-expanded="false" aria-label="${t(product(id).name)}"></button><a class="tip" hidden style="left:${x}%;top:${y}%" href="#item-${id}">${photo(pieceShots[id][0],'','80px')}<span><b>${t(product(id).name)}</b><i>${t('View piece')}</i></span></a>`).join('')}</div></section>
+    <section class="block"><h2 class="plain">${t('Finished projects')}</h2><div class="cards">${['p13','p16','p12','p17'].map(projectCard).join('')}</div><p class="center"><a class="btn" href="#projects">${t('All projects')}</a></p></section>
+    <section class="block find"><h2>${t('Search our work')}</h2><p>${t('Type a word and find the piece or project you are after')}</p>${searchForm()}</section>`;},
+  shop(space){
+    const list=products.filter(p=>space==='all'||productSpaces[p.id].includes(space));
+    const keys=space==='all'?[]:Object.keys(covers[space]||{});
+    return `<section class="block page">${crumbs(t(spaceNames[space]))}<h1>${t(spaceNames[space])}</h1><div class="shop"><aside><h2>${t('Categories')}</h2>${Object.entries(spaceNames).map(([k,n])=>`<a href="#shop-${k}"${k===space?' aria-current="page"':''}>${t(n)} (${k==='all'?products.length:products.filter(p=>productSpaces[p.id].includes(k)).length})</a>`).join('')}</aside><div><div class="cards">${list.map(pieceCard).join('')}</div>${keys.length?`<h2 class="sub">${t('Finished projects')}</h2><div class="cards">${keys.map(projectCard).join('')}</div>`:''}</div></div></section>`;},
+  item(id){
+    const more=products.filter(p=>p.id!==id&&productSpaces[p.id].some(s=>productSpaces[id].includes(s))).slice(0,4);
+    return `<section class="block page">${crumbs(`<a href="#shop-${productSpaces[id][0]}">${t(spaceNames[productSpaces[id][0]])}</a>`,t(product(id).name))}${panel(id,true)}${more.length?`<h2 class="sub">${t('You may also like')}</h2><div class="cards">${more.map(pieceCard).join('')}</div>`:''}</section>`;},
+  projects(){return `<section class="block page">${crumbs(t('Finished projects'))}<h1>${t('Finished projects')}</h1><div class="cards">${projectKeys.map(projectCard).join('')}</div></section>`;},
+  project(key){
+    const p=projectData[key],items=[...new Set(Object.values(roomViews[key]||{}).flatMap(v=>v.items||[]))].filter(product),first=projectCover(key);
+    const shots=[...p.photos].map(f=>[f[0].replace('.webp',''),f[2]]).sort((a,b)=>(b[0]===first)-(a[0]===first)||(a[0]==='p16-01')-(b[0]==='p16-01'));
+    return `<section class="block page">${crumbs(`<a href="#projects">${t('Finished projects')}</a>`,t(p.title))}<div class="project-head"><div><h1>${t(p.title)}</h1><p>${t(p.description)}</p></div><a class="btn" target="_blank" rel="noopener" href="${waLink(`${t('Hello Elite Wood, I would like something similar to:')} ${t(p.title)} (${p.code})`)}">${t('Order something similar')}</a></div><div class="album">${shots.map(([s,alt])=>photo(s,t(alt),'(max-width:760px) 95vw, 45vw')).join('')}${p.video?`<video src="assets/${p.video}" controls playsinline preload="none" poster="assets/${first}.webp" aria-label="${t(p.title)}"></video>`:''}</div>${items.length?`<h2 class="sub">${t('Pieces in this project')}</h2><div class="cards">${items.map(id=>pieceCard(product(id))).join('')}</div>`:''}</section>`;},
+  search(){
+    const words=query.q.toLowerCase().split(/\s+/).filter(Boolean),space=query.cat;
+    // Match the English text and the Arabic one, whichever language is on screen.
+    const hit=(...parts)=>{const text=parts.flatMap(x=>[x,AR[x]||'',t(x)]).join(' ').toLowerCase();return words.every(w=>text.includes(w));};
+    const list=products.filter(p=>(space==='all'||productSpaces[p.id].includes(space))&&hit(p.name,p.id,p.description,...productSpaces[p.id].map(s=>spaceNames[s])));
+    const keys=projectKeys.filter(k=>(space==='all'||covers[space]?.[k])&&hit(projectData[k].title,projectData[k].description,projectData[k].code));
+    return `<section class="block page">${crumbs(t('Search'))}<h1>${t('Search results')}</h1><p class="term"></p>${list.length?`<div class="cards">${list.map(pieceCard).join('')}</div>`:''}${keys.length?`<h2 class="sub">${t('Finished projects')}</h2><div class="cards">${keys.map(projectCard).join('')}</div>`:''}${list.length||keys.length?'':`<p>${t('Nothing matched. Try a simpler word such as bed, table or kitchen, or send us the idea on WhatsApp.')}</p>${searchForm()}`}</section>`;}
+};
+let query={q:'',cat:'all'};
+function route(){
+  const [name,...rest]=location.hash.slice(1).split('-'),arg=rest.join('-');
+  if(name==='shop'&&spaceNames[arg])return ['shop',arg];
+  if(name==='item'&&product(arg))return ['item',arg];
+  if(name==='project'&&projectData[arg])return ['project',arg];
+  if(name==='projects'||name==='search')return [name];
+  return ['home'];
+}
+function render(){
+  const [name,arg]=route();
+  main.innerHTML=pages[name](arg);main.className='view-'+name;
+  if(name==='search')$('.term').textContent=query.q;
+  renderOrder();
+}
+addEventListener('hashchange',()=>{
+  if(location.hash==='#main')return;
+  $$('dialog[open]').forEach(d=>d.close());
+  render();scrollTo({top:0,behavior:'instant'});
+});
+
+/* ---------- Interaction ---------- */
+function panelLine(root){return {id:root.dataset.panel,colour:$('input:checked',root).value,qty:Number($('output',root).textContent)};}
+function refreshBuy(root){$('[data-buy]',root).href=waLink(orderMessage([panelLine(root)]));}
+document.addEventListener('change',e=>{const root=e.target.closest('[data-panel]');if(root)refreshBuy(root);});
 document.addEventListener('click',e=>{
-  const project=e.target.closest('[data-project]');
-  if(project){
-    const key=project.dataset.project,p=projectData[key],cover=covers[currentSpace][key]+'.webp',view=roomViews[key]?.[currentSpace];
-    const inSpace=([file])=>!view||(view.files?view.files.includes(file):view.indices?view.indices.includes(Number(file.match(/-(\d+)\./)?.[1])):true);
-    // Cover first, then the photos of this space, then the rest; the one tilted shot goes last.
-    const rank=f=>f[0]===cover?0:f[0]==='p16-01.webp'?3:inSpace(f)?1:2;
-    openViewer({title:t(p.title),text:t(p.description),quote:`${t(p.title)} (${p.code})`,files:[...p.photos].sort((x,y)=>rank(x)-rank(y)),video:p.video});
-    return;
+  const hit=s=>e.target.closest(s);let el;
+  if(el=hit('[data-shot]')){const root=el.closest('[data-panel]');$('.shot',root).innerHTML=photo(el.dataset.shot,t(product(root.dataset.panel).name),'(max-width:760px) 90vw, 580px',true);$$('[data-shot]',root).forEach(b=>b.setAttribute('aria-pressed',String(b===el)));}
+  else if(el=hit('[data-step]')){
+    const box=el.closest('.qty'),step=Number(el.dataset.step);
+    if(box.dataset.line){const line=order[box.dataset.line];line.qty=Math.max(1,line.qty+step);saveOrder();}
+    else{const out=$('output',box);out.textContent=Math.max(1,Number(out.textContent)+step);refreshBuy(box.closest('[data-panel]'));}
   }
-  const piece=e.target.closest('[data-product]');
-  if(piece){const p=products.find(x=>x.id===piece.dataset.product);openViewer({title:t(p.name),text:t(p.description),quote:`${t(p.name)} (${p.id})`,files:[[p.image,'',p.name]]});}
+  else if(el=hit('[data-add]')){
+    const line=panelLine(el.closest('[data-panel]')),same=order.find(x=>x.id===line.id&&x.colour===line.colour);
+    if(same)same.qty+=line.qty;else order.push(line);
+    saveOrder();$('#order').showModal();
+  }
+  else if(el=hit('[data-remove]')){order.splice(Number(el.dataset.remove),1);saveOrder();}
+  else if(hit('#order-open'))$('#order').showModal();
+  else if(hit('#menu-open'))$('#menu').showModal();
+  else if((el=hit('[data-close]')))el.closest('dialog').close();
+  else if(e.target.matches('dialog'))e.target.close();
+  else if(hit('#menu a'))$('#menu').close();
+  const spot=hit('.spot');
+  $$('.spot').forEach(s=>{const open=s===spot&&s.getAttribute('aria-expanded')!=='true';s.setAttribute('aria-expanded',String(open));s.nextElementSibling.hidden=!open;});
 });
-
-const form=$('#quote-form');
-form.addEventListener('submit',e=>{
-  e.preventDefault();
-  const get=name=>form.elements[name].value.trim();
-  const problem=!get('name')?['name','Please enter your name.']:get('phone').replace(/\D/g,'').length<7?['phone','Please enter a valid phone number.']:!get('need')?['need','Please tell us briefly what you need.']:null;
-  [...form.elements].forEach(el=>el.removeAttribute('aria-invalid'));
-  $('#form-error').hidden=!problem;$('#form-done').hidden=true;
-  if(problem){$('#form-error').textContent=t(problem[1]);const field=form.elements[problem[0]];field.setAttribute('aria-invalid','true');field.focus();return;}
-  const message=lang==='ar'?`أهلًا Elite Wood، حابب أطلب:\n${get('need')}\n\nالاسم: ${get('name')}\nالموبايل: ${get('phone')}`:`Hello Elite Wood, I would like to order:\n${get('need')}\n\nName: ${get('name')}\nPhone: ${get('phone')}`;
-  const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  $('#whatsapp-send').href=url;$('#form-done').hidden=false;
-  window.open(url,'_blank','noopener');
+document.addEventListener('submit',e=>{
+  const form=e.target;e.preventDefault();
+  if(form.matches('[data-search]')){
+    query={q:form.elements.q.value.trim(),cat:form.elements.cat?.value||'all'};
+    if(!query.q){location.hash='shop-'+query.cat;return;}
+    if(location.hash==='#search'){render();scrollTo({top:0,behavior:'instant'});}else location.hash='search';
+  }else if(form.id==='idea-form'){
+    const url=waLink(`${t('Hello Elite Wood, I would like to order:')}\n${form.elements.idea.value.trim()}`);
+    $('#idea-done').hidden=false;$('#idea-done a').href=url;window.open(url,'_blank','noopener');
+  }
 });
-form.addEventListener('input',()=>{$('#form-error').hidden=true;$('#form-done').hidden=true;});
 
 const langToggle=$('#lang-toggle');
 function labelLangToggle(){langToggle.textContent=lang==='ar'?'English':'عربي';langToggle.lang=lang==='ar'?'en':'ar';}
 langToggle.addEventListener('click',()=>{
   lang=lang==='ar'?'en':'ar';
   try{localStorage.setItem('ew-lang',lang);}catch{/* Private browsing: the choice lasts for this visit only. */}
-  applyStaticText();labelLangToggle();renderSpace();
+  applyStaticText();labelLangToggle();render();
 });
-
-// The order button at the bottom of phones steps aside while the form is on screen.
-new IntersectionObserver(([entry])=>$('.whatsapp-bar').classList.toggle('away',entry.isIntersecting)).observe($('#contact'));
-
-labelLangToggle();
-renderSpace();
-// One opening moment: the doors start closed, then the first one opens.
-requestAnimationFrame(()=>setTimeout(()=>$('.doors').classList.add('ready'),calm.matches?0:350));
+// Once the links scroll away, the menu button takes their place.
+new IntersectionObserver(([entry])=>$('.bar').classList.toggle('stuck',!entry.isIntersecting),{rootMargin:'-90px 0px 0px 0px'}).observe($('#links'));
+labelLangToggle();render();

@@ -5,119 +5,45 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elite Wood | Kitchens, wardrobes and furniture made to measure</title>
 <meta name="description" content="Kitchens, dressing rooms and furniture made to measure in our Cairo workshop. See finished projects and order on WhatsApp. مطابخ ودريسنج وأثاث تفصيل في القاهرة.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f4f2ec">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Elite Wood"><meta property="og:title" content="Elite Wood | أثاث ومطابخ تفصيل في القاهرة"><meta property="og:description" content="شوف مشاريع حقيقية من تنفيذ Elite Wood: غرف نوم، سفرة، مطابخ وليفينج، واطلب تفصيل على مقاس بيتك."><meta property="og:url" content="https://mohammmedyasssiin-commits.github.io/Elite-wood/"><meta property="og:image" content="https://mohammmedyasssiin-commits.github.io/Elite-wood/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip-link" href="#projects">Skip to projects</a>
-<header>
-  <a class="logo" href="#home" aria-label="Elite Wood home" data-no-translate>ELITE WOOD</a>
-  <nav aria-label="Main navigation">
-    <a href="#projects">Projects</a>
-    <a href="#how">How we work</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <button id="lang-toggle" type="button" data-no-translate>عربي</button>
+<a class="skip-link" href="#main">Skip to content</a>
+<p class="announce">Kitchens, wardrobes and furniture made to fit your home</p>
+<header class="bar">
+  <button id="menu-open" class="icon-button burger" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  <a class="logo" href="#home" aria-label="Elite Wood home" data-no-translate><span>Elite</span><span>Wood</span></a>
+  <form class="search" role="search" data-search>
+    <select name="cat" aria-label="Category"><option value="all">All categories</option><option value="kitchens">Kitchens</option><option value="bedroom">Bedrooms</option><option value="dining">Dining Rooms</option><option value="living">Living &amp; Reception</option><option value="accents">Accent Pieces</option></select>
+    <input name="q" type="search" placeholder="What are you looking for?" aria-label="Search">
+    <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+  </form>
+  <div class="actions">
+    <button id="lang-toggle" type="button" data-no-translate>عربي</button>
+    <button id="order-open" class="icon-button" type="button" aria-label="Your order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h3l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1.300"/><circle cx="17" cy="20" r="1.300"/></svg><span id="order-count" hidden></span></button>
+  </div>
 </header>
-<main>
-  <section class="hero" id="home">
-    <div class="hero-copy">
-      <h1>Kitchens, wardrobes and furniture, made to fit your home</h1>
-      <div>
-        <p>Built in our Cairo workshop and installed in real homes. Open a door to see the work.</p>
-        <a class="btn" href="#contact">Order on WhatsApp</a>
-      </div>
-    </div>
-    <div class="doors" role="group" aria-label="Choose a space">
-      <button class="door" type="button" data-space="kitchens" aria-pressed="false">
-        <img src="assets/p13-02.webp" srcset="assets/sm/p13-02.webp 600w, assets/p13-02.webp 1350w" sizes="(max-width:760px) 100vw, 45vw" alt="">
-        <span class="door-label"><strong>Kitchens</strong><span>Fitted kitchens, breakfast bars and cabinetry.</span></span>
-      </button>
-      <button class="door" type="button" data-space="bedroom" aria-pressed="false">
-        <img src="assets/p16-05.webp" srcset="assets/sm/p16-05.webp 600w, assets/p16-05.webp 1350w" sizes="(max-width:760px) 100vw, 45vw" alt="">
-        <span class="door-label"><strong>Bedrooms</strong><span>Beds, wardrobes and complete bedroom settings.</span></span>
-      </button>
-      <button class="door" type="button" data-space="dining" aria-pressed="false">
-        <img src="assets/p12-01.webp" srcset="assets/sm/p12-01.webp 600w, assets/p12-01.webp 1350w" sizes="(max-width:760px) 100vw, 45vw" alt="">
-        <span class="door-label"><strong>Dining Rooms</strong><span>Dining tables, chairs, sideboards and spaces for gathering.</span></span>
-      </button>
-      <button class="door" type="button" data-space="living" aria-pressed="false">
-        <img src="assets/p11-04.webp" srcset="assets/sm/p11-04.webp 600w, assets/p11-04.webp 1350w" sizes="(max-width:760px) 100vw, 45vw" alt="">
-        <span class="door-label"><strong>Living &amp; Reception</strong><span>Sofas, media units and comfortable spaces to unwind.</span></span>
-      </button>
-      <button class="door" type="button" data-space="accents" aria-pressed="false">
-        <img src="assets/p09-03.webp" srcset="assets/sm/p09-03.webp 600w, assets/p09-03.webp 1350w" sizes="(max-width:760px) 100vw, 45vw" alt="">
-        <span class="door-label"><strong>Accent Pieces</strong><span>Mirrors, occasional chairs, consoles and individual details.</span></span>
-      </button>
-    </div>
-  </section>
-
-  <section class="projects" id="projects">
-    <div class="tabs" role="group" aria-label="Choose a space">
-      <button type="button" data-space="kitchens" aria-pressed="false">Kitchens</button>
-      <button type="button" data-space="bedroom" aria-pressed="false">Bedrooms</button>
-      <button type="button" data-space="dining" aria-pressed="false">Dining Rooms</button>
-      <button type="button" data-space="living" aria-pressed="false">Living &amp; Reception</button>
-      <button type="button" data-space="accents" aria-pressed="false">Accent Pieces</button>
-    </div>
-    <h2 id="space-heading"></h2>
-    <div id="project-list" class="project-list" aria-live="polite"></div>
-    <div id="pieces-wrap">
-      <h3 id="pieces-heading">Order a single piece</h3>
-      <div id="pieces" class="pieces"></div>
-    </div>
-  </section>
-
-  <section class="how" id="how">
-    <img src="assets/tv-console-3.webp" srcset="assets/sm/tv-console-3.webp 600w, assets/tv-console-3.webp 1350w" sizes="(max-width:900px) 100vw, 50vw" alt="Close-up of natural wood grain on a TV console" loading="lazy">
-    <div>
-      <h2>From your idea to installation</h2>
-      <ol>
-        <li><h3>Send us your idea</h3><p>A photo you like, a piece from this page or a rough size is enough.</p></li>
-        <li><h3>We visit and measure</h3><p>We take the exact measurements of your space before anything is made.</p></li>
-        <li><h3>Design and quotation</h3><p>We agree the design, materials and price in writing.</p></li>
-        <li><h3>We build and install</h3><p>Made in our workshop, then fitted in your home.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div>
-      <h2>What would you like us to make?</h2>
-      <p>Write it in one line and we will reply on WhatsApp. You do not need measurements yet.</p>
-      <p class="direct"><a href="https://wa.me/201099599888" target="_blank" rel="noopener"><bdi dir="ltr" data-no-translate>+20 109 959 9888</bdi></a><a href="https://www.instagram.com/elite.wood_m/" target="_blank" rel="noopener"><bdi dir="ltr" data-no-translate>@elite.wood_m</bdi></a></p>
-    </div>
-    <form id="quote-form" novalidate>
-      <label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name" maxlength="100">
-      <label for="q-phone">Phone / WhatsApp</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
-      <label for="quote-piece">What do you need?</label><textarea id="quote-piece" name="need" rows="3" maxlength="1500" placeholder="A kitchen, a bedroom, or a piece you liked here"></textarea>
-      <p id="form-error" class="form-error" role="alert" hidden></p>
-      <button class="btn" type="submit">Continue on WhatsApp</button>
-      <p id="form-done" role="status" hidden><span>If WhatsApp did not open,</span> <a id="whatsapp-send" target="_blank" rel="noopener">open it here</a></p>
-    </form>
-  </section>
-</main>
-<footer><span>Elite Wood, Cairo</span><span>In collaboration with Mohamed Yassin Designs</span></footer>
-<a class="whatsapp-bar" href="#contact">Order on WhatsApp</a>
-
-<dialog id="viewer" aria-labelledby="viewer-title">
-  <div class="viewer-top">
-    <h2 id="viewer-title"></h2>
-    <button id="viewer-close" class="close" type="button" aria-label="Close">×</button>
+<nav class="links" id="links" aria-label="Main navigation"><a href="#shop-all">All pieces</a><a href="#shop-kitchens">Kitchens</a><a href="#shop-bedroom">Bedrooms</a><a href="#shop-dining">Dining Rooms</a><a href="#shop-living">Living &amp; Reception</a><a href="#shop-accents">Accent Pieces</a><a href="#projects">Finished projects</a><a href="https://wa.me/201099599888" target="_blank" rel="noopener">Contact / WhatsApp</a></nav>
+<main id="main" tabindex="-1"></main>
+<footer>
+  <div class="foot-top">
+    <section><h2>Follow us</h2><div class="social">
+      <a href="https://wa.me/201099599888" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.800-2-1.200-1 .9c-1-.5-1.800-1.300-2.200-2.200l.9-1-1.200-2z"/></svg></a>
+      <a href="https://www.instagram.com/elite.wood_m/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.700"/><path d="M16.800 7.200h.01"/></svg></a>
+    </div></section>
+    <section><h2>Have an idea in mind?</h2><p>Write it in one line and we will reply on WhatsApp.</p>
+      <form class="idea" id="idea-form"><input name="idea" required maxlength="500" placeholder="A kitchen, a bed, a table" aria-label="Your idea"><button class="btn" type="submit">Send</button></form>
+      <p id="idea-done" hidden><a target="_blank" rel="noopener">Open WhatsApp</a></p>
+    </section>
   </div>
-  <div id="viewer-strip" class="viewer-strip" tabindex="0"></div>
-  <div class="viewer-foot">
-    <p id="viewer-text"></p>
-    <div class="viewer-nav">
-      <button id="viewer-prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <span id="viewer-count" dir="ltr"></span>
-      <button id="viewer-next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-    <button id="viewer-order" class="btn" type="button">Order something similar</button>
-  </div>
-</dialog>
+  <div class="foot-end"><p><bdi data-no-translate>© 2026 Elite Wood</bdi></p><p>Made to order in Egypt, in collaboration with Mohamed Yassin Designs</p></div>
+</footer>
+<a class="chat" href="https://wa.me/201099599888" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.800-2-1.200-1 .9c-1-.5-1.800-1.300-2.200-2.200l.9-1-1.200-2z"/></svg><span>WhatsApp</span></a>
+
+<dialog id="menu" class="drawer drawer-start" aria-label="Menu"><button class="icon-button" type="button" data-close aria-label="Close">×</button><nav><a href="#shop-all">All pieces</a><a href="#shop-kitchens">Kitchens</a><a href="#shop-bedroom">Bedrooms</a><a href="#shop-dining">Dining Rooms</a><a href="#shop-living">Living &amp; Reception</a><a href="#shop-accents">Accent Pieces</a><a href="#projects">Finished projects</a><a href="https://wa.me/201099599888" target="_blank" rel="noopener">Contact / WhatsApp</a></nav></dialog>
+<dialog id="order" class="drawer drawer-end" aria-labelledby="order-title"><button class="icon-button" type="button" data-close aria-label="Close">×</button><h2 id="order-title">Your order</h2><div id="order-items"></div><div id="order-send"><p>We confirm sizes, materials and price with you before we start.</p><a class="btn wide" target="_blank" rel="noopener">Send the order on WhatsApp</a></div></dialog>
 <script src="ar.js"></script>
 <script src="app.js"></script>
 </body>

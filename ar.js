@@ -1,26 +1,21 @@
 'use strict';
 // Arabic text for the site. Keys are the exact English strings; anything missing falls back to English.
 const AR = {
-  // Page
-  'Skip to projects':'روح للمشاريع','Main navigation':'القائمة الرئيسية','Projects':'المشاريع','How we work':'طريقة الشغل','Contact':'كلّمنا',
-  'Kitchens, wardrobes and furniture, made to fit your home':'مطابخ ودواليب وأثاث، متفصّلين على بيتك',
-  'Built in our Cairo workshop and installed in real homes. Open a door to see the work.':'شغل ورشتنا في القاهرة، متركّب في بيوت حقيقية. افتح ضلفة واتفرّج.',
-  'Order on WhatsApp':'اطلب على واتساب','Choose a space':'اختار المكان',
-  'Kitchens':'المطابخ','Bedrooms':'غرف النوم','Dining Rooms':'السفرة','Living & Reception':'الليفينج','Accent Pieces':'قطع مميزة',
-  'Fitted kitchens, breakfast bars and cabinetry.':'مطابخ على المقاس وبارات ووحدات تخزين.','Beds, wardrobes and complete bedroom settings.':'سراير ودواليب وغرف نوم كاملة.','Dining tables, chairs, sideboards and spaces for gathering.':'ترابيزات سفرة وكراسي وبوفيهات.','Sofas, media units and comfortable spaces to unwind.':'ركن ووحدات تلفزيون وقعدة مريحة.','Mirrors, occasional chairs, consoles and individual details.':'مرايات وكونسولات وقطع بتكمّل المكان.',
-  'Order a single piece':'اطلب قطعة لوحدها',
-  'Close-up of natural wood grain on a TV console':'لقطة قريبة لتجزيعة خشب طبيعي في كونسول تلفزيون',
-  'From your idea to installation':'من الفكرة لحد التركيب',
-  'Send us your idea':'ابعت فكرتك','A photo you like, a piece from this page or a rough size is enough.':'صورة عجبتك، أو قطعة من الصفحة دي، أو مقاس تقريبي يكفي.',
-  'We visit and measure':'بنعاين ونقيس','We take the exact measurements of your space before anything is made.':'بناخد مقاسات مكانك بالظبط قبل ما نقص لوح واحد.',
-  'Design and quotation':'التصميم وعرض السعر','We agree the design, materials and price in writing.':'بنتفق على التصميم والخامات والسعر مكتوبين.',
-  'We build and install':'بننفّذ ونركّب','Made in our workshop, then fitted in your home.':'القطع بتتعمل في ورشتنا وبنركّبها في بيتك.',
-  'What would you like us to make?':'تحب نعملك إيه؟','Write it in one line and we will reply on WhatsApp. You do not need measurements yet.':'اكتبها في سطر وهنرد عليك على واتساب. مش محتاج مقاسات دلوقتي.',
-  'Your name':'الاسم','Phone / WhatsApp':'الموبايل أو واتساب','What do you need?':'محتاج إيه؟','A kitchen, a bedroom, or a piece you liked here':'مطبخ، غرفة نوم، أو قطعة عجبتك هنا',
-  'Continue on WhatsApp':'كمّل على واتساب','If WhatsApp did not open,':'لو واتساب مافتحش،','open it here':'افتحه من هنا',
-  'Please enter your name.':'اكتب اسمك من فضلك.','Please enter a valid phone number.':'اكتب رقم موبايل صحيح.','Please tell us briefly what you need.':'قولّنا باختصار محتاج إيه.',
-  'Elite Wood, Cairo':'Elite Wood، القاهرة','In collaboration with Mohamed Yassin Designs':'بالتعاون مع Mohamed Yassin Designs',
-  'Close':'اقفل','Previous image':'الصورة اللي قبلها','Next image':'الصورة اللي بعدها','Order something similar':'اطلب زي ده',
+  // Page frame
+  'Skip to content':'روح للمحتوى','Kitchens, wardrobes and furniture made to fit your home':'مطابخ ودواليب وأثاث تفصيل على مقاس بيتك','Menu':'القائمة','Close':'اقفل','Main navigation':'القائمة الرئيسية','Breadcrumb':'مكانك في الموقع',
+  'Category':'القسم','All categories':'كل الأقسام','What are you looking for?':'بتدوّر على إيه؟','Search':'بحث','Contact / WhatsApp':'كلّمنا / واتساب',
+  'All pieces':'كل القطع','Kitchens':'المطابخ','Bedrooms':'غرف النوم','Dining Rooms':'السفرة','Living & Reception':'الليفينج','Accent Pieces':'قطع مميزة','Finished projects':'مشاريع متنفّذة',
+  'Follow us':'تابعنا','Have an idea in mind?':'عندك فكرة؟','Write it in one line and we will reply on WhatsApp.':'اكتبها في سطر وهنرد عليك على واتساب.','A kitchen, a bed, a table':'مطبخ، سرير، ترابيزة','Your idea':'فكرتك','Send':'ابعت','Open WhatsApp':'افتح واتساب','WhatsApp':'واتساب','Instagram':'إنستجرام',
+  'Made to order in Egypt, in collaboration with Mohamed Yassin Designs':'أثاث تفصيل معمول في مصر، بالتعاون مع Mohamed Yassin Designs',
+  // Home
+  'Home':'الرئيسية','Oak coffee table and cream corner sofa made by Elite Wood':'ترابيزة قهوة خشب وركنة فاتحة من تنفيذ Elite Wood','Browse the pieces':'شوف القطع','Order on WhatsApp':'اطلب على واتساب','Browse by room':'اختار المكان',
+  'A calm room in cane and oak tones.':'أوضة هادية بالخيزران ولون الخشب.','Cane headboard bed and a wooden daybed, made together so the wood and proportions match. Tap a point to see the piece.':'سرير بظهر خيزران وكنبة خشب، معمولين مع بعض عشان اللون والمقاسات يبقوا متناسقين. دوس على النقطة وشوف القطعة.','View the project':'شوف المشروع','View piece':'شوف القطعة','All projects':'كل المشاريع',
+  'Search our work':'دوّر في شغلنا','Type a word and find the piece or project you are after':'اكتب كلمة وهتلاقي القطعة أو المشروع اللي عايزه','Looking for something specific?':'بتدوّر على حاجة معينة؟',
+  // Pieces and order
+  'Priced to your size':'السعر حسب المقاس','Choose a colour':'اختار اللون','Colour':'اللون','Wood':'خشبي','Beige':'بيج','White':'أبيض','Quantity':'العدد','Fewer':'أقل','More':'أكتر','Add to order':'ضيف للطلب','Order now on WhatsApp':'اطلب دلوقتي على واتساب','View full details':'التفاصيل كاملة',
+  'Categories':'الأقسام','You may also like':'ممكن يعجبك كمان','Pieces in this project':'قطع من المشروع ده','Order something similar':'اطلب زي ده','Search results':'نتايج البحث','Nothing matched. Try a simpler word such as bed, table or kitchen, or send us the idea on WhatsApp.':'مفيش نتيجة. جرّب كلمة أبسط زي سرير أو ترابيزة أو مطبخ، أو ابعتلنا الفكرة على واتساب.',
+  'Your order':'طلبك','Remove':'شيل','No pieces yet. Open any piece and add it here.':'لسه مفيش قطع. افتح أي قطعة وضيفها هنا.','We confirm sizes, materials and price with you before we start.':'بنأكد معاك المقاسات والخامات والسعر قبل ما نبدأ.','Send the order on WhatsApp':'ابعت الطلب على واتساب',
+  'Hello Elite Wood, I would like to order:':'أهلًا Elite Wood، حابب أطلب:','Hello Elite Wood, I would like something similar to:':'أهلًا Elite Wood، حابب حاجة زي:',
   // Project descriptions
   'A made-to-fit window seat with three storage drawers and cushioned seating, framed by recessed shelves. A floating drawer console, extended shelf and illuminated mirror complete the space.':'قعدة شباك على المقاس وتحتها 3 أدراج، وحواليها أرفف غاطسة، ومعاها كونسول معلّق ومراية بإضاءة.',
   'A standalone TV console with expressive wood texture and sculptural supports. Explore the overall setting and close-up details.':'كونسول تلفزيون من خشب بتجزيعة واضحة وقواعد كأنها منحوتة.',
