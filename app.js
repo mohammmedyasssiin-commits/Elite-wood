@@ -57,11 +57,6 @@ Object.assign(projectData,{
         "The Soft Arch Bedroom — actual project view 2."
       ],
       [
-        "p04-03.webp",
-        "Project detail 3",
-        "The Soft Arch Bedroom — actual project view 3."
-      ],
-      [
         "p04-04.webp",
         "Project detail 4",
         "The Soft Arch Bedroom — actual project view 4."
@@ -413,11 +408,6 @@ Object.assign(projectData,{
         "The Social Kitchen — actual project view 5."
       ],
       [
-        "p13-07.webp",
-        "Project detail 7",
-        "The Social Kitchen — actual project view 7."
-      ],
-      [
         "p13-08.webp",
         "Project detail 8",
         "The Social Kitchen — actual project view 8."
@@ -675,11 +665,6 @@ Object.assign(projectData,{
         "The Timber Glow Suite — project photography, view 8."
       ],
       [
-        "p16-09.webp",
-        "Project detail 9",
-        "The Timber Glow Suite — project photography, view 9."
-      ],
-      [
         "p16-10.webp",
         "Project detail 10",
         "The Timber Glow Suite — project photography, view 10."
@@ -752,148 +737,115 @@ products.unshift(...[
     "description": "Shown in The Ivory Line Kitchen, EW-017. Dimensions, materials, finish and installation requirements are confirmed during your quotation."
   }
 ]);
-let activeProject='p16';
-let photos=projectData[activeProject].photos;
-const spaceInfo={"bedroom":["Bedrooms","Beds, wardrobes and complete bedroom settings.","p16-04.webp"],"dining":["Dining Rooms","Dining tables, chairs, sideboards and spaces for gathering.","p12-04.webp"],"living":["Living & Reception","Sofas, media units and comfortable spaces to unwind.","p11-03.webp"],"kitchens":["Kitchens","Fitted kitchens, breakfast bars and cabinetry.","p17-05.webp"],"accents":["Accent Pieces","Mirrors, occasional chairs, consoles and individual details.","IMG_0131.webp"]};
 const roomViews={"suite":{"bedroom":{"files":["IMG_0123.webp","IMG_0125.webp","IMG_0126.webp","IMG_3541.webp"],"items":["EW-F01","EW-F02"]}},"console":{"living":{"items":["EW-F05"]}},"retreat":{"living":{"items":["EW-F06","EW-F07"]}},"p4":{"bedroom":{"items":["EW-F08"]}},"p5":{"kitchens":{"items":["EW-F09"]}},"p6":{"dining":{"indices":[1,3],"items":["EW-F10"]},"living":{"indices":[2,4,5,6,7],"items":[]}},"p7":{"bedroom":{"items":["EW-F11"]}},"p8":{"bedroom":{"items":["EW-F12"]}},"p9":{"bedroom":{"indices":[2,4],"items":["EW-F13"]}},"p10":{"living":{"items":["EW-F14"]}},"p11":{"living":{"items":["EW-F15"]}},"p12":{"dining":{"indices":[1,2,4,5],"items":["EW-F16"]}},"p13":{"kitchens":{"items":["EW-F17"]}},"p14":{"dining":{"items":["EW-F18"]}},"p15":{"dining":{"indices":[1,2,3,4,5,8],"items":["EW-F19"]},"living":{"indices":[6,7,9,10],"items":[]}},"p16":{"bedroom":{"indices":[1,2,4,5,6,8,9,10],"items":["EW-F20"]}},"p17":{"kitchens":{"items":["EW-F21"]}}};
 const productSpaces={"EW-F01":["bedroom"],"EW-F02":["bedroom"],"EW-F03":["accents"],"EW-F04":["accents"],"EW-F05":["living","accents"],"EW-F06":["living"],"EW-F07":["accents"],"EW-F08":["bedroom"],"EW-F09":["kitchens"],"EW-F10":["dining"],"EW-F11":["bedroom"],"EW-F12":["bedroom"],"EW-F13":["accents"],"EW-F14":["living"],"EW-F15":["living","accents"],"EW-F16":["dining"],"EW-F17":["kitchens"],"EW-F18":["dining","accents"],"EW-F19":["dining","accents"],"EW-F20":["bedroom"],"EW-F21":["kitchens"]};
-let currentSpace='bedroom';
-function roomEntries(){return Object.entries(projectData).filter(([key])=>roomViews[key]?.[currentSpace]).sort((a,b)=>b[1].code.localeCompare(a[1].code));}
-function getProjectView(key){
- const original=projectData[key],view=roomViews[key]?.[currentSpace];if(!view)return original;
- const subset=original.photos.filter(photo=>view.files?view.files.includes(photo[0]):view.indices?view.indices.includes(parseInt(photo[0].match(/-(\d+)\./)?.[1])):true);
- return {...original,photos:subset,cover:subset.some(photo=>photo[0]===original.cover)?original.cover:subset[0][0],description:spaceInfo[currentSpace][1],items:view.items};
-}
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-const menu = $('#menu');
-const mobileNav = $('#mobile-nav');
-function closeMenu(){mobileNav.hidden=true;mobileNav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label',t('Open navigation'));}
-menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';mobileNav.hidden=!open;mobileNav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',t(open?'Close navigation':'Open navigation'));});
-mobileNav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus();}});
-window.matchMedia('(min-width:851px)').addEventListener('change',e=>{if(e.matches)closeMenu();});
 
-// Search matches the English text and the visible translation.
-const searchText=(...parts)=>parts.flatMap(part=>[part,t(part)]).join(' ').toLowerCase();
-const countText=(n,one,many,ar)=>lang==='ar'?`${ar}: ${n}`:`${n} ${n===1?one:many}`;
-let category='bedroom';
-function renderProducts(){
- const query=$('#catalogue-search').value.trim().toLowerCase();
- const shown=products.filter(p=>productSpaces[p.id].includes(category)&&searchText(p.name,p.id,p.description).includes(query));
- $('#catalogue').replaceChildren(...shown.map(p=>{
-  const article=document.createElement('article');article.className='product';
-  // Content below comes exclusively from the fixed local catalogue.
-  article.innerHTML=`<button class="image-button" data-product="${p.id}" aria-label="${t(p.name)}"><img src="assets/sm/${p.image}" alt="${t(p.name)}" loading="lazy" decoding="async"></button><div class="product-code">${p.id} · ${t('MADE TO ORDER')}</div><h3>${t(p.name)}</h3><button class="text-button" data-quote="${t(p.name)} · ${p.id}">${t('REQUEST THIS PIECE →')}</button>`;
-  return article;
- }));
- $('#catalogue-count').textContent=countText(shown.length,'piece in this category','pieces in this category','عدد القطع');
- $('#catalogue-empty').hidden=shown.length>0;
+// Best photo to lead with; a project in two spaces can lead with a different photo in each.
+const covers={
+  kitchens:{p13:'p13-06',p17:'p17-07',p5:'p05-05'},
+  bedroom:{p16:'p16-10',p9:'p09-04',p8:'p08-04',p7:'p07-03',p4:'p04-01',suite:'IMG_0123'},
+  dining:{p12:'p12-01',p14:'p14-06',p15:'p15-02',p6:'p06-03'},
+  living:{p11:'p11-03',retreat:'window-retreat-1',console:'tv-console-5',p6:'p06-06',p10:'p10-04',p15:'p15-07'}
+};
+const spaceNames={kitchens:'Kitchens',bedroom:'Bedrooms',dining:'Dining Rooms',living:'Living & Reception',accents:'Accent Pieces'};
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+const scrollTo_=el=>el.scrollIntoView({behavior:calm.matches?'instant':'smooth',block:'start'});
+let currentSpace='kitchens';
+
+// Text below comes only from the fixed local catalogue.
+function photo(file,alt,sizes){return `<img src="assets/sm/${file}" srcset="assets/sm/${file} 600w, assets/${file} 1350w" sizes="${sizes}" alt="${alt}" loading="lazy" decoding="async">`;}
+
+function renderSpace(){
+  $$('[data-space]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.space===currentSpace)));
+  $('#space-heading').textContent=t(spaceNames[currentSpace]);
+  const keys=Object.keys(covers[currentSpace]||{});
+  const rest=keys.length-1;
+  $('#project-list').innerHTML=keys.map((key,i)=>{
+    const p=projectData[key];
+    // The last row holds two or three projects, never one alone.
+    const wide=i>0&&((rest%3===2&&i>rest-2)||(rest%3===1&&i>rest-4));
+    const size=i===0?'(max-width:900px) 100vw, 62vw':'(max-width:700px) 100vw, 45vw';
+    return `<button type="button" class="project${i===0?' lead':wide?' wide':''}" data-project="${key}">${photo(covers[currentSpace][key]+'.webp',t(p.title),size)}<span class="project-text"><strong>${t(p.title)}</strong><span>${t(p.description)}</span><em>${countText(p.photos.length)}</em></span></button>`;
+  }).join('');
+  const pieces=products.filter(p=>productSpaces[p.id].includes(currentSpace));
+  $('#pieces-heading').hidden=currentSpace==='accents';
+  $('#pieces').className=currentSpace==='accents'?'pieces pieces-grid':'pieces';
+  $('#pieces').innerHTML=pieces.map(p=>`<button type="button" class="piece" data-product="${p.id}">${photo(p.image,t(p.name),'320px')}<strong>${t(p.name)}</strong></button>`).join('');
 }
-$$('[data-filter]').forEach(button=>button.addEventListener('click',()=>selectSpace(button.dataset.filter)));
-$('#catalogue-search').addEventListener('input',renderProducts);
-renderProducts();
-function renderProject(key){
- activeProject=key;const project=getProjectView(key);photos=project.photos;galleryIndex=0;
- $('#project-code').textContent=t('Project')+' · '+project.code;
- $('#project-heading').textContent=t(project.title);
- $('#project-description').textContent=t(project.description);
- $('#project-enquiry').dataset.quote=t(project.title)+' · '+project.code;
- $('#gallery-title').textContent=t(project.title);
- $('#project-picker').value=key;
- const pieces=products.filter(item=>(project.items||[]).includes(item.id));
- $('#room-pieces-wrap').hidden=pieces.length===0;
- $('#room-pieces').innerHTML=pieces.map(item=>`<button class="room-piece" data-product="${item.id}"><img src="assets/sm/${item.image}" alt="" loading="lazy"><span>${t(item.name)}<small>${t('View piece →')}</small></span></button>`).join('');
- const video=$('#project-video');video.pause();video.removeAttribute('src');video.load();
- $('#project-video-wrap').hidden=!project.video;
- if(project.video){video.src='assets/'+project.video;video.poster='assets/'+project.cover;}
- $$('.project-tabs [data-project]').forEach(button=>{const active=button.dataset.project===key;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
- $('#project-gallery').replaceChildren(...photos.map((photo,index)=>{
-  const button=document.createElement('button');button.className='gallery-thumb';button.dataset.gallery=index;button.setAttribute('aria-label',t(project.title)+': '+t(photo[1]));
-  button.innerHTML=`<img src="assets/sm/${photo[0]}" alt="${t(photo[2])}" loading="lazy" decoding="async"><span>${t(photo[1])}<small>${t(photo[1]==='During installation'?'Work in progress':'Project photography')} ${lang==='ar'?'↖':'↗'}</small></span>`;
-  return button;
- }));
+function countText(n){return lang==='ar'?(n>=3&&n<=10?`${n} صور`:`${n} صورة`):`${n} photos`;}
+function selectSpace(key){currentSpace=key;renderSpace();}
+
+$$('.door').forEach(door=>door.addEventListener('click',()=>{selectSpace(door.dataset.space);scrollTo_($('#projects'));}));
+$$('.tabs button').forEach(tab=>tab.addEventListener('click',()=>selectSpace(tab.dataset.space)));
+
+// Full-screen viewer, used for projects and single pieces.
+const viewer=$('#viewer'),strip=$('#viewer-strip');
+let viewerIndex=0,viewerQuote='';
+function openViewer({title,text,quote,files,video}){
+  viewerQuote=quote;
+  $('#viewer-title').textContent=title;$('#viewer-text').textContent=text;
+  strip.innerHTML=files.map(([file,,alt])=>`<figure>${photo(file,t(alt),'100vw')}</figure>`).join('')+(video?`<figure><video src="assets/${video}" controls playsinline preload="none" poster="assets/${files[0][0]}"></video></figure>`:'');
+  viewer.showModal();document.body.classList.add('locked');
+  strip.scrollTo({left:0,behavior:'instant'});viewerIndex=0;updateCount();
 }
-let galleryIndex=0;
-let fullProjectGallery=false;
-renderProject(activeProject);
-let projectLimit=6;
-function renderProjectCards(){
- const query=$('#project-search').value.trim().toLowerCase();
- const accent=currentSpace==='accents';
- const entries=accent?products.filter(p=>productSpaces[p.id].includes('accents')).map(p=>[p.id,p]):roomEntries().map(([key])=>[key,getProjectView(key)]);
- const shown=entries.filter(([key,p])=>searchText(p.title||p.name,p.description,p.code||p.id).includes(query));
- $('#project-list').innerHTML=shown.slice(0,projectLimit).map(([key,p])=>accent?`<article class="project-card"><button class="image-button" data-product="${p.id}" aria-label="${t(p.name)}"><img src="assets/sm/${p.image}" alt="${t(p.name)}" loading="lazy"><span class="image-tag">${t('VIEW PIECE ↗')}</span></button><div class="label"><div class="eyebrow">${p.id} · ${t('Accent Pieces')}</div><h3>${t(p.name)}</h3><button class="text-button" data-quote="${t(p.name)} · ${p.id}">${t('ENQUIRE ABOUT THIS PIECE →')}</button></div></article>`:`<article class="project-card"><button class="image-button" data-project="${key}" aria-label="${t(p.title)}"><img src="assets/sm/${p.cover}" alt="${t(p.title)} — ${t(spaceInfo[currentSpace][0])}" loading="lazy"><span class="image-tag">${t('EXPLORE ROOM ↗')}</span></button><div class="label"><div class="eyebrow">${p.code} · ${t(spaceInfo[currentSpace][0])}</div><h3>${t(p.title)}</h3><p>${countText(p.photos.length,'photo','photos','عدد الصور')}${p.video?(lang==='ar'?' + فيديو':' + video'):''}</p><button class="text-button" data-project="${key}">${t('STEP INSIDE →')}</button></div></article>`).join('');
- $('#project-count').textContent=countText(shown.length,accent?'piece':'space',accent?'pieces':'spaces',accent?'عدد القطع':'عدد المشاريع')+(lang==='ar'?' · المعروض: ':' · Showing ')+Math.min(shown.length,projectLimit);
- $('#project-empty').hidden=shown.length>0;$('#project-more').hidden=shown.length<=projectLimit;
+function updateCount(){
+  const total=strip.children.length;
+  $('#viewer-count').textContent=`${viewerIndex+1} / ${total}`;
+  $('.viewer-nav').hidden=total<2;
+  $('#viewer-prev').disabled=viewerIndex===0;$('#viewer-next').disabled=viewerIndex===total-1;
 }
-function selectSpace(key){
- if(!spaceInfo[key])return;
- currentSpace=key;category=key;projectLimit=6;$('#project-search').value='';$('#catalogue-search').value='';
- $('#space-heading').textContent=t(spaceInfo[key][0]);$('#space-description').textContent=t(spaceInfo[key][1]);
- $('#space-pieces-heading').textContent=t(spaceInfo[key][0])+' · '+t('Pieces');
- $$('[data-project-filter]').forEach(button=>{const selected=button.dataset.projectFilter===key;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});
- $$('[data-filter]').forEach(button=>{const selected=button.dataset.filter===key;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});
- $$('[data-space]').forEach(link=>{if(link.dataset.space===key)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
- $('#project-details').hidden=key==='accents';$('#products').hidden=key==='accents';
- if(key!=='accents'){
-  const entries=roomEntries();$('#project-picker').innerHTML=entries.map(([id,p])=>`<option value="${id}">${t(p.title)} · ${p.code}</option>`).join('');renderProject(entries[0][0]);
- }else{$('#project-video').pause();}
- renderProjectCards();renderProducts();
-}
-$$('[data-project-filter]').forEach(button=>button.addEventListener('click',()=>selectSpace(button.dataset.projectFilter)));
-$$('[data-space]').forEach(link=>link.addEventListener('click',()=>selectSpace(link.dataset.space)));
-$('#project-search').addEventListener('input',()=>{projectLimit=6;renderProjectCards();});
-$('#project-more').addEventListener('click',()=>{projectLimit+=6;renderProjectCards();});
-$('#project-picker').addEventListener('change',event=>renderProject(event.target.value));
-selectSpace('bedroom');
-function showPhoto(index){const source=fullProjectGallery?projectData[activeProject].photos:photos;galleryIndex=(index+source.length)%source.length;const photo=source[galleryIndex];$('#gallery-image').src='assets/'+photo[0];$('#gallery-image').alt=t(photo[2]);$('#gallery-caption').textContent='\u2066'+(galleryIndex+1)+' / '+source.length+'\u2069 · '+t(photo[1])+' — '+t(photo[2]);}
-function openDialog(dialog){dialog.showModal();document.body.classList.add('dialog-open');}
-$$('dialog').forEach(dialog=>{dialog.querySelector('.close-dialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{if(!$('dialog[open]'))document.body.classList.remove('dialog-open');});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});});
-$('#gallery-prev').addEventListener('click',()=>showPhoto(galleryIndex-1));
-$('#gallery-next').addEventListener('click',()=>showPhoto(galleryIndex+1));
-$('#gallery-dialog').addEventListener('keydown',e=>{const step={ArrowLeft:-1,ArrowRight:1}[e.key];if(step){e.preventDefault();showPhoto(galleryIndex+(lang==='ar'?-step:step));}});
-function selectQuote(piece){$$('dialog[open]').forEach(d=>d.close());$('#quote-piece').value=piece;invalidateReview();$('#contact').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});$('#quote-piece').focus({preventScroll:true});}
+function goTo(i){const slide=strip.children[i];if(slide)strip.scrollTo({left:slide.offsetLeft-strip.offsetLeft,behavior:calm.matches?'instant':'smooth'});}
+strip.addEventListener('scroll',()=>{const i=Math.round(Math.abs(strip.scrollLeft)/strip.clientWidth);if(i!==viewerIndex){strip.children[viewerIndex]?.querySelector('video')?.pause();viewerIndex=i;updateCount();}},{passive:true});
+$('#viewer-prev').addEventListener('click',()=>goTo(viewerIndex-1));
+$('#viewer-next').addEventListener('click',()=>goTo(viewerIndex+1));
+viewer.addEventListener('keydown',e=>{const step={ArrowLeft:-1,ArrowRight:1}[e.key];if(step&&e.target.tagName!=='VIDEO'){e.preventDefault();goTo(viewerIndex+(lang==='ar'?-step:step));}});
+$('#viewer-close').addEventListener('click',()=>viewer.close());
+viewer.addEventListener('close',()=>{document.body.classList.remove('locked');strip.replaceChildren();});
+$('#viewer-order').addEventListener('click',()=>{viewer.close();$('#quote-piece').value=viewerQuote;scrollTo_($('#contact'));$('#q-name').focus({preventScroll:true});});
+
 document.addEventListener('click',e=>{
- const fullProject=e.target.closest('[data-full-project]');if(fullProject){fullProjectGallery=true;$('#gallery-title').textContent=t(projectData[activeProject].title)+' · '+t('Complete project');showPhoto(0);openDialog($('#gallery-dialog'));return;}
- const project=e.target.closest('[data-project]');if(project){renderProject(project.dataset.project);$('#project-details').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});return;}
- const gallery=e.target.closest('[data-gallery]');if(gallery){fullProjectGallery=false;$('#gallery-title').textContent=t(projectData[activeProject].title);showPhoto(Number(gallery.dataset.gallery));openDialog($('#gallery-dialog'));return;}
- const quote=e.target.closest('[data-quote]');if(quote){selectQuote(quote.dataset.quote);return;}
- const product=e.target.closest('[data-product]');if(product){const p=products.find(p=>p.id===product.dataset.product);$('#detail-image').src=`assets/${p.image}`;$('#detail-image').alt=t(p.name);$('#detail-code').textContent=p.id;$('#product-title').textContent=t(p.name);$('#detail-description').textContent=t(p.description);$('#detail-quote').onclick=()=>selectQuote(`${t(p.name)} · ${p.id}`);openDialog($('#product-dialog'));}
+  const project=e.target.closest('[data-project]');
+  if(project){
+    const key=project.dataset.project,p=projectData[key],cover=covers[currentSpace][key]+'.webp',view=roomViews[key]?.[currentSpace];
+    const inSpace=([file])=>!view||(view.files?view.files.includes(file):view.indices?view.indices.includes(Number(file.match(/-(\d+)\./)?.[1])):true);
+    // Cover first, then the photos of this space, then the rest; the one tilted shot goes last.
+    const rank=f=>f[0]===cover?0:f[0]==='p16-01.webp'?3:inSpace(f)?1:2;
+    openViewer({title:t(p.title),text:t(p.description),quote:`${t(p.title)} (${p.code})`,files:[...p.photos].sort((x,y)=>rank(x)-rank(y)),video:p.video});
+    return;
+  }
+  const piece=e.target.closest('[data-product]');
+  if(piece){const p=products.find(x=>x.id===piece.dataset.product);openViewer({title:t(p.name),text:t(p.description),quote:`${t(p.name)} (${p.id})`,files:[[p.image,'',p.name]]});}
 });
+
 const form=$('#quote-form');
-let currentMessage='';
-function invalidateReview(){currentMessage='';$('#quote-review').hidden=true;$('#quote-status').textContent='';$('#whatsapp-send').removeAttribute('href');}
-form.addEventListener('input',invalidateReview);
-form.addEventListener('change',invalidateReview);
 form.addEventListener('submit',e=>{
- e.preventDefault();if(!form.reportValidity())return;
- const data=new FormData(form);const get=key=>String(data.get(key)||'').trim();
- if(!get('name')){$('[name="name"]').setCustomValidity(t('Please enter your name.'));$('[name="name"]').reportValidity();return;}
- const phoneDigits=get('phone').replace(/\D/g,'');
- if(phoneDigits.length<7){$('[name="phone"]').setCustomValidity(t('Please enter a valid phone number.'));$('[name="phone"]').reportValidity();return;}
- if(!get('need')){$('#quote-piece').setCustomValidity(t('Please tell us briefly what you need.'));$('#quote-piece').reportValidity();return;}
- currentMessage=lang==='ar'?`أهلًا Elite Wood، حابب تتواصلوا معايا بخصوص طلبي.\n\nالاسم: ${get('name')}\nالموبايل / واتساب: ${get('phone')}\nمحتاج: ${get('need')}`:`Hello Elite Wood, please contact me about my enquiry.\n\nName: ${get('name')}\nPhone / WhatsApp: ${get('phone')}\nI need: ${get('need')}\n\nPlease contact me to discuss the details.`;
- $('#quote-message').textContent=currentMessage;
- $('#whatsapp-send').href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(currentMessage)}`;
- $('#quote-review').hidden=false;$('#quote-review').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});
+  e.preventDefault();
+  const get=name=>form.elements[name].value.trim();
+  const problem=!get('name')?['name','Please enter your name.']:get('phone').replace(/\D/g,'').length<7?['phone','Please enter a valid phone number.']:!get('need')?['need','Please tell us briefly what you need.']:null;
+  [...form.elements].forEach(el=>el.removeAttribute('aria-invalid'));
+  $('#form-error').hidden=!problem;$('#form-done').hidden=true;
+  if(problem){$('#form-error').textContent=t(problem[1]);const field=form.elements[problem[0]];field.setAttribute('aria-invalid','true');field.focus();return;}
+  const message=lang==='ar'?`أهلًا Elite Wood، حابب أطلب:\n${get('need')}\n\nالاسم: ${get('name')}\nالموبايل: ${get('phone')}`:`Hello Elite Wood, I would like to order:\n${get('need')}\n\nName: ${get('name')}\nPhone: ${get('phone')}`;
+  const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  $('#whatsapp-send').href=url;$('#form-done').hidden=false;
+  window.open(url,'_blank','noopener');
 });
-['name','phone','need'].forEach(name=>document.querySelector('[name="'+name+'"]').addEventListener('input',e=>e.target.setCustomValidity('')));
-$('#clear-quote').addEventListener('click',()=>{form.reset();['name','phone','need'].forEach(name=>document.querySelector('[name="'+name+'"]').setCustomValidity(''));invalidateReview();$('[name="name"]').focus();});
-$('#copy-quote').addEventListener('click',async()=>{
- try{if(!navigator.clipboard)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(currentMessage);$('#quote-status').textContent=t('Request copied. Paste it into your conversation with Elite Wood.');}
- catch{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents($('#quote-message'));selection.removeAllRanges();selection.addRange(range);$('#quote-status').textContent=t('Automatic copy is unavailable. The request is selected: press Ctrl+C / Cmd+C, or download it below.');}
-});
-$('#download-quote').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob(['\uFEFF'+currentMessage],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='Elite-Wood-Quote-Request.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#quote-status').textContent=t('Request downloaded. You can attach it in your conversation with Elite Wood.');});
+form.addEventListener('input',()=>{$('#form-error').hidden=true;$('#form-done').hidden=true;});
 
 const langToggle=$('#lang-toggle');
-function labelLangToggle(){langToggle.textContent=lang==='ar'?'EN':'عربي';langToggle.lang=lang==='ar'?'en':'ar';langToggle.setAttribute('aria-label',lang==='ar'?'Switch to English':'التحويل للعربي');}
-labelLangToggle();
+function labelLangToggle(){langToggle.textContent=lang==='ar'?'English':'عربي';langToggle.lang=lang==='ar'?'en':'ar';}
 langToggle.addEventListener('click',()=>{
- lang=lang==='ar'?'en':'ar';
- try{localStorage.setItem('ew-lang',lang);}catch{/* Private browsing: the choice lasts for this visit only. */}
- const project=activeProject;
- applyStaticText();closeMenu();invalidateReview();selectSpace(currentSpace);
- if(currentSpace!=='accents')renderProject(project);
- labelLangToggle();
+  lang=lang==='ar'?'en':'ar';
+  try{localStorage.setItem('ew-lang',lang);}catch{/* Private browsing: the choice lasts for this visit only. */}
+  applyStaticText();labelLangToggle();renderSpace();
 });
+
+// The order button at the bottom of phones steps aside while the form is on screen.
+new IntersectionObserver(([entry])=>$('.whatsapp-bar').classList.toggle('away',entry.isIntersecting)).observe($('#contact'));
+
+labelLangToggle();
+renderSpace();
+// One opening moment: the doors start closed, then the first one opens.
+requestAnimationFrame(()=>setTimeout(()=>$('.doors').classList.add('ready'),calm.matches?0:350));

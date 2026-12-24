@@ -1,44 +1,44 @@
 'use strict';
 // Arabic text for the site. Keys are the exact English strings; anything missing falls back to English.
 const AR = {
-  // Header and navigation
-  'Skip to content':'روح للمحتوى','Elite Wood home':'الرئيسية','CRAFTING PREMIUM FURNITURE':'أثاث تفصيل بتشطيب راقي',
-  'Main navigation':'القائمة الرئيسية','Mobile navigation':'قائمة الموبايل','Open navigation':'افتح القائمة','Close navigation':'اقفل القائمة',
-  'Bedrooms':'غرف النوم','Dining Rooms':'السفرة','Living & Reception':'الليفينج والريسبشن','Kitchens':'المطابخ','Accent Pieces':'قطع مميزة',
-  'LET’S TALK ↗':'كلّمنا ↖','Get in touch':'كلّمنا',
-  // Hero
-  'Bespoke Furniture · Cairo':'أثاث تفصيل · القاهرة','Furniture':'أثاث','Crafted':'متفصّل','Around You.':'على بيتك.',
-  'Thoughtful designs, warm natural textures, and handcrafted furniture made for the way you live.':'تصميم مدروس، وخشب بملمس دافي، وقطع بتتنفذ في ورشتنا على مقاس بيتك وطريقة عيشتك.',
-  'EXPLORE PROJECTS':'شوف شغلنا','CUSTOM ORDER':'اطلب تفصيل','Actual Elite Wood cane dining room':'أوضة سفرة خيزران من تنفيذ Elite Wood',
-  // Spaces
-  'Find your space':'ابدأ من المكان','Explore by Space':'اختار المكان','Start with a room, or discover a piece with a character of its own.':'ابدأ بأوضة كاملة، أو اختار قطعة واحدة ليها شخصيتها.',
-  'Beds, wardrobes and complete bedroom settings.':'سراير ودواليب وغرف نوم كاملة.','Dining tables, chairs, sideboards and spaces for gathering.':'ترابيزات سفرة وكراسي وبوفيهات للّمة.',
-  'Sofas, media units and comfortable spaces to unwind.':'ركن ووحدات تلفزيون وقعدة مريحة.','Fitted kitchens, breakfast bars and cabinetry.':'مطابخ على المقاس وبارات فطار ووحدات تخزين.',
-  'Mirrors, occasional chairs, consoles and individual details.':'مرايات وكراسي وكونسولات وتفاصيل بتكمّل المكان.','EXPLORE →':'اتفرّج ←',
-  // Projects
-  'Real work · Individual stories':'شغل حقيقي · كل مشروع له حكاية','Choose a space':'اختار المكان','Find a room or piece':'دوّر على أوضة أو قطعة','Search within this space…':'ابحث في القسم ده…',
-  'No projects match. Try another category or search.':'مفيش مشاريع مطابقة. جرّب قسم أو كلمة تانية.','SHOW MORE PROJECTS ↓':'مشاريع أكتر ↓','Choose a room':'اختار المشروع',
-  'REQUEST A SIMILAR PROJECT →':'اطلب مشروع زي ده ←','VIEW COMPLETE PROJECT →':'شوف المشروع كامل ←','Pieces in this space':'القطع اللي في المكان ده','See the space in motion':'شوف المكان فيديو','Project video':'فيديو المشروع',
-  'Project':'مشروع','EXPLORE ROOM ↗':'ادخل الأوضة ↖','STEP INSIDE →':'اتفرّج على المشروع ←','VIEW PIECE ↗':'شوف القطعة ↖','View piece →':'شوف القطعة ←','ENQUIRE ABOUT THIS PIECE →':'اسأل عن القطعة دي ←',
-  'Work in progress':'أثناء التنفيذ','Project photography':'من تصوير المشروع','Complete project':'المشروع كامل',
-  // Pieces
-  'Made for your space':'معمول لمكانك','Pieces':'القطع','Discover the pieces in this space. Get in touch and our team will help you find the right fit for your home.':'دي القطع اللي في القسم ده. كلّمنا ونساعدك تختار المناسب لبيتك.',
-  'Choose furniture space':'اختار قسم الأثاث','Search pieces':'دوّر على قطعة','Try mirror, bed, cladding…':'جرّب: مراية، سرير، تجليد…','No matching pieces. Try another search or category.':'مفيش قطع مطابقة. جرّب كلمة أو قسم تاني.',
-  'MADE TO ORDER':'تفصيل حسب الطلب','Made to order':'تفصيل حسب الطلب','REQUEST THIS PIECE →':'اطلب القطعة دي ←',
-  // Story
-  'Behind the Craft':'ورا الشغل','Designed with Intention.':'متصمم بفكر.','Crafted with Care.':'ومتنفّذ بضمير.','Real furniture, real workshops, real installations. Explore the journey from concept and fabrication to the final piece in your home.':'أثاث حقيقي من ورشة حقيقية، متركّب في بيوت حقيقية. تابع الرحلة من الفكرة والتصنيع لحد ما القطعة توصل بيتك.','SEE OUR WORK ON INSTAGRAM':'شوف شغلنا على إنستجرام',
-  // Contact
-  "Let's talk about your space":'خلّينا نتكلم عن بيتك','Tell Us What':'قولّنا','You Have in Mind.':'عايز إيه.','Leave your name, phone number and a short note about what you need. Our team will contact you to discuss the details.':'سيب اسمك ورقمك وكلمتين عن اللي محتاجه، وهنكلّمك نتفق على التفاصيل.',
-  'No measurements needed at this stage.':'مش محتاجين مقاسات دلوقتي.','WhatsApp · +20 109 959 9888 ↗':'واتساب · \u2066+20 109 959 9888\u2069 ↖','Prefer Instagram?':'تفضّل إنستجرام؟','Visit @elite.wood_m ↗':'صفحتنا \u2066@elite.wood_m\u2069 ↖',
-  'Request a call back':'اطلب مكالمة','Your name':'الاسم','Phone / WhatsApp':'الموبايل / واتساب','What do you need?':'محتاج إيه؟','A bedroom, a kitchen, a piece you liked, or your own idea…':'غرفة نوم، مطبخ، قطعة عجبتك، أو فكرة في دماغك…',
-  'Send your enquiry on WhatsApp and our team will contact you to discuss it. Nothing is sent until you press Send in WhatsApp.':'هتبعت طلبك على واتساب وهنكلّمك نتفق. مفيش حاجة بتتبعت غير لما تدوس إرسال في واتساب.',
-  'CONTINUE TO WHATSAPP →':'كمّل على واتساب ←','Clear form':'امسح البيانات','Your callback request':'طلبك','OPEN WHATSAPP ↗':'افتح واتساب ↖','Copy request':'انسخ الطلب','Download .txt':'نزّله ملف',
+  // Page
+  'Skip to projects':'روح للمشاريع','Main navigation':'القائمة الرئيسية','Projects':'المشاريع','How we work':'طريقة الشغل','Contact':'كلّمنا',
+  'Kitchens, wardrobes and furniture, made to fit your home':'مطابخ ودواليب وأثاث، متفصّلين على بيتك',
+  'Built in our Cairo workshop and installed in real homes. Open a door to see the work.':'شغل ورشتنا في القاهرة، متركّب في بيوت حقيقية. افتح ضلفة واتفرّج.',
+  'Order on WhatsApp':'اطلب على واتساب','Choose a space':'اختار المكان',
+  'Kitchens':'المطابخ','Bedrooms':'غرف النوم','Dining Rooms':'السفرة','Living & Reception':'الليفينج','Accent Pieces':'قطع مميزة',
+  'Fitted kitchens, breakfast bars and cabinetry.':'مطابخ على المقاس وبارات ووحدات تخزين.','Beds, wardrobes and complete bedroom settings.':'سراير ودواليب وغرف نوم كاملة.','Dining tables, chairs, sideboards and spaces for gathering.':'ترابيزات سفرة وكراسي وبوفيهات.','Sofas, media units and comfortable spaces to unwind.':'ركن ووحدات تلفزيون وقعدة مريحة.','Mirrors, occasional chairs, consoles and individual details.':'مرايات وكونسولات وقطع بتكمّل المكان.',
+  'Order a single piece':'اطلب قطعة لوحدها',
+  'Close-up of natural wood grain on a TV console':'لقطة قريبة لتجزيعة خشب طبيعي في كونسول تلفزيون',
+  'From your idea to installation':'من الفكرة لحد التركيب',
+  'Send us your idea':'ابعت فكرتك','A photo you like, a piece from this page or a rough size is enough.':'صورة عجبتك، أو قطعة من الصفحة دي، أو مقاس تقريبي يكفي.',
+  'We visit and measure':'بنعاين ونقيس','We take the exact measurements of your space before anything is made.':'بناخد مقاسات مكانك بالظبط قبل ما نقص لوح واحد.',
+  'Design and quotation':'التصميم وعرض السعر','We agree the design, materials and price in writing.':'بنتفق على التصميم والخامات والسعر مكتوبين.',
+  'We build and install':'بننفّذ ونركّب','Made in our workshop, then fitted in your home.':'القطع بتتعمل في ورشتنا وبنركّبها في بيتك.',
+  'What would you like us to make?':'تحب نعملك إيه؟','Write it in one line and we will reply on WhatsApp. You do not need measurements yet.':'اكتبها في سطر وهنرد عليك على واتساب. مش محتاج مقاسات دلوقتي.',
+  'Your name':'الاسم','Phone / WhatsApp':'الموبايل أو واتساب','What do you need?':'محتاج إيه؟','A kitchen, a bedroom, or a piece you liked here':'مطبخ، غرفة نوم، أو قطعة عجبتك هنا',
+  'Continue on WhatsApp':'كمّل على واتساب','If WhatsApp did not open,':'لو واتساب مافتحش،','open it here':'افتحه من هنا',
   'Please enter your name.':'اكتب اسمك من فضلك.','Please enter a valid phone number.':'اكتب رقم موبايل صحيح.','Please tell us briefly what you need.':'قولّنا باختصار محتاج إيه.',
-  'Request copied. Paste it into your conversation with Elite Wood.':'الطلب اتنسخ. الصقه في المحادثة مع Elite Wood.','Automatic copy is unavailable. The request is selected: press Ctrl+C / Cmd+C, or download it below.':'النسخ التلقائي مش متاح. الطلب متحدد: دوس Ctrl+C أو نزّله ملف.','Request downloaded. You can attach it in your conversation with Elite Wood.':'الطلب نزل عندك. تقدر تبعته في المحادثة مع Elite Wood.',
-  '© 2026 Elite Wood · Crafting Premium Furniture':'© 2026 Elite Wood · أثاث تفصيل بتشطيب راقي','Furniture by Elite Wood · In collaboration with Mohamed Yassin Designs':'الأثاث من Elite Wood · بالتعاون مع Mohamed Yassin Designs',
-  // Dialogs (the arrows swap because the layout is mirrored)
-  'Close project gallery':'اقفل الصور','Close piece details':'اقفل التفاصيل','Previous image':'الصورة اللي قبلها','Next image':'الصورة اللي بعدها','←':'→','→':'←',
-  'Dimensions':'المقاسات','Tailored to your space':'على مقاس مكانك','Materials & finish':'الخامات والتشطيب','Confirmed during your consultation':'بنأكدها معاك وقت الاتفاق','Made for you':'معمولة ليك','Our team will discuss the details and prepare a tailored proposal.':'بنتناقش في التفاصيل ونجهّز لك عرض مخصوص.',
+  'Elite Wood, Cairo':'Elite Wood، القاهرة','In collaboration with Mohamed Yassin Designs':'بالتعاون مع Mohamed Yassin Designs',
+  'Close':'اقفل','Previous image':'الصورة اللي قبلها','Next image':'الصورة اللي بعدها','Order something similar':'اطلب زي ده',
+  // Project descriptions
+  'A made-to-fit window seat with three storage drawers and cushioned seating, framed by recessed shelves. A floating drawer console, extended shelf and illuminated mirror complete the space.':'قعدة شباك على المقاس وتحتها 3 أدراج، وحواليها أرفف غاطسة، ومعاها كونسول معلّق ومراية بإضاءة.',
+  'A standalone TV console with expressive wood texture and sculptural supports. Explore the overall setting and close-up details.':'كونسول تلفزيون من خشب بتجزيعة واضحة وقواعد كأنها منحوتة.',
+  'Custom cane headboard, wooden daybed, mirror and stool, and jacuzzi wood cladding. Furniture by Elite Wood, in collaboration with Mohamed Yassin Designs.':'سرير بظهر خيزران وكنبة خشب ومراية وستول وتجليد جاكوزي. الأثاث من Elite Wood بالتعاون مع Mohamed Yassin Designs.',
+  'An upholstered bed with lift-up storage, bedside drawers and fitted cabinetry with arched shelving.':'سرير منجّد بتخزين بيترفع، وكومودينات بأدراج، ودولاب بأرفف مقوّسة.',
+  'Wood-look cabinetry, glazed upper doors and a curved, fluted peninsula bring the kitchen together.':'وحدات بلون الخشب، وضلف علوية زجاج، وبنينسولا مقوّسة بشرايح.',
+  'A round dining setting, floating media console and fitted shelving within an open living space.':'سفرة دائرية ووحدة تلفزيون معلّقة وأرفف على المقاس في ليفينج مفتوح.',
+  'A broad wood headboard and raised bed frame, shown during installation and in the furnished room.':'ظهر خشب عريض وسرير مرفوع بإضاءة من تحته، وقت التركيب وبعد الفرش.',
+  'A light bedroom setting with a timber bed, floating surfaces, mirror and slatted wardrobe.':'سرير خشب وأسطح معلّقة ومراية ودولاب شرايح.',
+  'Cane-front cabinetry, an upholstered bed, dressing table and mirrors with warm wood surrounds.':'دولاب بضلف خيزران وسرير منجّد وتسريحة ومرايات بإطار خشب.',
+  'A fitted media corner combining open storage, floating shelves and a wood coffee table.':'وحدة تلفزيون بتخزين مفتوح وأرفف معلّقة وترابيزة قهوة خشب.',
+  'A light upholstered corner sofa, accent chairs and round wood coffee table arranged for conversation.':'ركنة منجّدة فاتحة وكراسي وترابيزة قهوة خشب دائرية.',
+  'A wood dining table and cane chairs, complemented by a cane-front sideboard and arched console mirror.':'سفرة خشب وكراسي خيزران، ومعاهم بوفيه خيزران وكونسول بمراية مقوّسة.',
+  'A breakfast bar with cane stools, illuminated shelving and a framed opening linking kitchen and living spaces.':'بار فطار بكراسي خيزران وأرفف بإضاءة، وإطار خشب بيربط المطبخ بالليفينج.',
+  'A wood dining table with cane-backed armchairs and upholstered seats, photographed at the workshop.':'سفرة خشب بكراسي ظهرها خيزران وقعدة منجّدة، متصوّرة في الورشة.',
+  'A coordinated dining and living setting with cane-backed chairs, a cane-front sideboard, round coffee table and media unit.':'سفرة وليفينج طقم واحد: كراسي وبوفيه خيزران وترابيزة قهوة دائرية ووحدة تلفزيون.',
+  'A bedroom with a slatted wood headboard, floating bedside drawers, glazed wardrobe doors and an illuminated dressing mirror.':'ظهر سرير شرايح خشب وكومودينات معلّقة ودولاب زجاج وتسريحة بمراية منوّرة.',
+  'A fitted kitchen with light cabinet fronts, dark linear details, glazed upper doors and integrated appliance spaces.':'مطبخ بضلف فاتحة وخطوط غامقة وعلوي زجاج وأماكن للأجهزة على المقاس.',
   // Project names
   'The Window Retreat':'ركن الشباك','Natural Wood TV Console':'كونسول تلفزيون خشب طبيعي','The Natural Wood Suite':'جناح الخشب الطبيعي','The Soft Arch Bedroom':'غرفة القوس الناعم','The Warm Grain Kitchen':'مطبخ الخشب الدافي','The Open Living Edit':'الليفينج المفتوح','The Floating Timber Bedroom':'غرفة السرير الطاير','The Quiet Timber Room':'غرفة الخشب الهادية','The Woven Light Suite':'جناح الخيزران','The Everyday Media Corner':'ركن التلفزيون','The Soft Gathering':'قعدة اللمّة','The Cane Dining Room':'سفرة الخيزران','The Social Kitchen':'مطبخ اللمّة','The Workshop Dining Set':'سفرة من الورشة','The Woven Home':'بيت الخيزران','The Timber Glow Suite':'جناح الخشب المضيء','The Ivory Line Kitchen':'المطبخ العاجي',
   // Piece names
@@ -94,7 +94,7 @@ const staticText = [];
 function applyStaticText(){
   document.documentElement.lang=lang;
   document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-  document.title=lang==='ar'?'Elite Wood | أثاث ومطابخ تفصيل في القاهرة':'Elite Wood | Furniture & Bespoke Spaces';
+  document.title=lang==='ar'?'Elite Wood | مطابخ ودواليب وأثاث تفصيل':'Elite Wood | Kitchens, wardrobes and furniture made to measure';
   for(let i=0;i<staticText.length;i+=2) staticText[i](t(staticText[i+1]));
 }
 applyStaticText();
