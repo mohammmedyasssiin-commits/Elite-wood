@@ -75,7 +75,9 @@ input::placeholder{color:#806d5e;opacity:1}
 .buy .price{font-size:20px;margin-block:8px 18px}
 .about{color:var(--mid);max-width:46ch;margin:0 auto 22px}
 .includes{list-style:none;margin:0 auto 22px;padding:0;max-width:300px}.includes li{border-top:1px solid var(--line);padding-block:7px}.includes li:last-child{border-bottom:1px solid var(--line)}
-.one-photo{grid-template-columns:minmax(0,663px) minmax(0,1fr)}
+.apart{color:var(--mid);font-size:14px;margin-bottom:18px}
+.card .link{font-size:14px;margin-top:4px}
+.side-by-side{grid-template-columns:minmax(0,1fr)}.side-by-side .shot{display:grid;grid-template-columns:1fr 1fr;gap:20px}.side-by-side .shot img{aspect-ratio:1}.side-by-side .buy{justify-self:center;width:min(100%,520px);padding:8px 0 14px}
 .set .card img{aspect-ratio:1}
 .offer-line,.promo .offer-line{display:block;color:var(--olive);font-weight:600;font-size:14px}.buy .offer-line{margin:-10px 0 18px}
 .buy legend{font-size:14px;font-weight:700;margin:0 auto 9px;padding:0}
@@ -174,7 +176,7 @@ footer :focus-visible{outline-color:#f5e8d5}
   .look-photo{order:-1}.look-photo>img{aspect-ratio:355/400}
   .look-text{padding-bottom:20px}
   .tip{width:210px;grid-template-columns:64px 1fr;gap:10px;padding:9px}.tip b{font-size:16px}
-  .panel.one-photo{grid-template-columns:minmax(0,1fr)}
+  .side-by-side .shot{grid-template-columns:minmax(0,1fr);gap:10px;padding:0}
   .cards,.view-home .cards{grid-template-columns:1fr 1fr;gap:10px}
   .card{padding:11px}.card .price{font-size:16px;margin-top:12px}
   .shop{grid-template-columns:minmax(0,1fr);gap:18px}

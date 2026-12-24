@@ -754,7 +754,7 @@ const collections=[['bedroom','p08-04'],['kitchens','p13-02'],['living','p11-04'
 // "section" is the heading in prices.txt that holds the price, contents and offer line. "project" marks a room already made.
 // "photos" gives the separate photo of a piece that is not in the catalogue, by the name typed in prices.txt.
 const offers=[
-  {id:'OFFER-LIVING-DINING',section:'ليفينج وسفرة',name:'Living & Dining',description:'A set we have already made and delivered, made again to your measurements.',shots:['set-living-dining'],photos:{'ركنة':'set-sofa','ترابيزة قهوة':'set-coffee-table','سفرة دائرية':'set-dining','4 كراسي':'set-chair'}},
+  {id:'OFFER-LIVING-DINING',section:'ليفينج وسفرة',name:'Living & Dining',description:'A set we have already made and delivered, made again to your measurements.',shots:['set-living','set-dining-room'],sideBySide:true,photos:{'ركنة':'set-sofa','ترابيزة قهوة':'set-coffee-table','ترابيزة جانبية صغيرة':'set-side-table','سفرة دائرية':'set-dining','4 كراسي':'set-chair'}},
   {id:'OFFER-BEDROOM',section:'غرفة النوم',project:'suite',name:'Complete bedroom',description:'The same bedroom we made for The Natural Wood Suite, made again to your room’s measurements.',shots:['IMG_0123','IMG_0125','IMG_0131','IMG_0126']},
   {id:'OFFER-LIVING',section:'الليفينج',project:'p11',name:'Complete living room',description:'The same living room we made for The Soft Gathering, made again to your room’s measurements.',shots:['p11-04','p11-05','p11-03','p11-01']},
   {id:'OFFER-DINING',section:'السفرة',project:'p12',name:'Complete dining room',description:'The same dining room we made for The Cane Dining Room, made again to your room’s measurements.',shots:['p12-05','p12-04','p12-01','p12-03']},
@@ -776,6 +776,7 @@ const crumbs=(...items)=>`<nav class="crumbs" aria-label="Breadcrumb"><a href="#
 const prices={};
 const liveOffer=id=>liveOffers().find(offer=>offer.id===id);
 const liveOffers=()=>offers.filter(offer=>prices[offer.id]);
+const names=list=>list.split('+').map(x=>x.trim()).filter(Boolean);
 function readPrices(text){
   let offer=null,inPieces=false;
   for(const line of text.split(/\r?\n/)){
@@ -786,7 +787,8 @@ function readPrices(text){
     const label=line.slice(0,at).trim(),value=line.slice(at+1).trim();
     if(inPieces){const id=label.match(/EW-F\d+/)?.[0];if(id&&value)prices[id]=value;}
     else if(offer&&label==='السعر'&&value)prices[offer.id]=value;
-    else if(offer&&label==='القطع')offer.contents=value.split('+').map(x=>x.trim()).filter(Boolean);
+    else if(offer&&label==='القطع')offer.contents=names(value);
+    else if(offer&&label==='مش جوه العرض')offer.apart=names(value);
     else if(offer&&label==='جملة العرض')offer.line=value;
     else if(offer&&value)(offer.prices??={})[label]=value;
   }
@@ -846,26 +848,27 @@ function searchForm(){return `<form class="search" role="search" data-search><in
 // An offer is one photo of the whole set, what is in it, and one button. Its pieces follow, each on its own.
 function offerPanel(o,full){
   const name=t(o.name),message=`${t('Hello Elite Wood, I would like this offer:')} ${name}\n${contents(o).join(' + ')}`;
-  return `<article class="panel${o.shots.length>1?'':' one-photo'}" data-panel="${o.id}">
-    ${o.shots.length>1?`<div class="thumbs">${o.shots.map((s,i)=>`<button type="button" data-shot="${s}" aria-label="${name} ${i+1}" aria-pressed="${i===0}">${photo(s,'','64px')}</button>`).join('')}</div>`:''}
-    <div class="shot">${photo(o.shots[0],name,'(max-width:760px) 90vw, 580px',full)}</div>
+  return `<article class="panel${o.sideBySide?' side-by-side':''}" data-panel="${o.id}">
+    ${!o.sideBySide?`<div class="thumbs">${o.shots.map((s,i)=>`<button type="button" data-shot="${s}" aria-label="${name} ${i+1}" aria-pressed="${i===0}">${photo(s,'','64px')}</button>`).join('')}</div>`:''}
+    <div class="shot">${o.shots.slice(0,o.sideBySide?2:1).map(s=>photo(s,name,'(max-width:760px) 90vw, 640px',full)).join('')}</div>
     <div class="buy">
       ${full?`<h1>${name}</h1>`:`<h2><a href="#item-${o.id}">${name}</a></h2>`}
       <p class="price">${priceText(o.id)}</p>${offerLine(o)}
       <p class="about">${t(o.description)}${o.project?` <a class="link" href="#project-${o.project}">${t('View the project')}</a>`:''}</p>
       <ul class="includes" aria-label="${t('What is in the offer')}">${contents(o).map(x=>`<li>${safe(x)}</li>`).join('')}</ul>
+      ${o.apart?.length?`<p class="apart">${t('Shown in the photo but not in the offer, sold separately:')} ${safe(o.apart.map(typed).join(lang==='ar'?'، ':', '))}</p>`:''}
       <a class="btn wa wide" target="_blank" rel="noopener" href="${waLink(message)}">${t('Order the whole set on WhatsApp')}</a>
       ${full?'':`<a class="link" href="#item-${o.id}">${t('See each piece')}</a>`}
     </div>
   </article>`;
 }
-function offerPieces(o){
-  return (o.contents||[]).map(name=>{
+function offerPieces(o,list){
+  return (list||[]).map(name=>{
     const piece=products.find(p=>AR[p.name]===name),room=liveOffers().find(x=>AR[x.name]===name);
     if(room)return `<a class="card" href="#item-${room.id}">${photo(room.shots[0],'','(max-width:760px) 45vw, 25vw')}<span class="price">${priceText(room.id)}</span><strong>${t(room.name)}</strong></a>`;
     if(piece)return pieceCard(piece);
     const shot=o.photos?.[name];
-    return shot?`<div class="card">${photo(shot,safe(typed(name)),'(max-width:760px) 45vw, 25vw')}<span class="price">${priceLabel(o.prices?.[name])}</span><strong>${safe(typed(name))}</strong></div>`:'';
+    return shot?`<a class="card" target="_blank" rel="noopener" href="${waLink(`${t('Hello Elite Wood, I would like to order:')}\n${typed(name)}`)}">${photo(shot,safe(typed(name)),'(max-width:760px) 45vw, 25vw')}<span class="price">${priceLabel(o.prices?.[name])}</span><strong>${safe(typed(name))}</strong><span class="link">${t('Order on WhatsApp')}</span></a>`:'';
   }).join('');
 }
 
@@ -889,8 +892,8 @@ const pages={
   item(id){
     const offer=liveOffer(id),p=product(id);
     if(offer){
-      const others=liveOffers().filter(o=>o!==offer),pieces=offerPieces(offer);
-      return `<section class="block page">${crumbs(`<a href="#offers">${t('Room offers')}</a>`,t(offer.name))}${offerPanel(offer,true)}${pieces?`<h2 class="sub">${t('Each piece on its own')}</h2><div class="cards set">${pieces}</div>`:''}${others.length?`<h2 class="sub">${t('Other offers')}</h2><div class="promo">${others.map(offerCard).join('')}</div>`:''}</section>`;
+      const others=liveOffers().filter(o=>o!==offer),grid=(title,html)=>html?`<h2 class="sub">${t(title)}</h2><div class="cards set">${html}</div>`:'';
+      return `<section class="block page">${crumbs(`<a href="#offers">${t('Room offers')}</a>`,t(offer.name))}${offerPanel(offer,true)}${grid('Each piece on its own',offerPieces(offer,offer.contents))}${grid('Not in the offer, sold separately',offerPieces(offer,offer.apart))}${others.length?`<h2 class="sub">${t('Other offers')}</h2><div class="promo">${others.map(offerCard).join('')}</div>`:''}</section>`;
     }
     const more=products.filter(x=>x.id!==id&&productSpaces[x.id].some(s=>productSpaces[id].includes(s))).slice(0,4);
     return `<section class="block page">${crumbs(`<a href="#shop-${productSpaces[id][0]}">${t(spaceNames[productSpaces[id][0]])}</a>`,t(p.name))}${panel(id,true)}${more.length?`<h2 class="sub">${t('You may also like')}</h2><div class="cards">${more.map(pieceCard).join('')}</div>`:''}</section>`;},
