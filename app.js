@@ -753,8 +753,9 @@ const spaceNames={all:'All pieces',kitchens:'Kitchens',bedroom:'Bedrooms',dining
 const collections=[['bedroom','p08-04'],['kitchens','p13-02'],['living','p11-04'],['dining','p15-02']];
 // "section" is the heading in prices.txt that holds the price, contents and offer line. "project" marks a room already made.
 // "photos" gives the separate photo of a piece that is not in the catalogue, by the name typed in prices.txt.
+// The first of "shots" is the cover: the poster of the whole set, shown uncropped wherever the offer appears.
 const offers=[
-  {id:'OFFER-LIVING-DINING',section:'ليفينج وسفرة',name:'Living & Dining',description:'A set we have already made and delivered, made again to your measurements.',shots:['set-living','set-dining-room'],sideBySide:true,photos:{'ركنة':'set-sofa','ترابيزة قهوة':'set-coffee-table','ترابيزة جانبية صغيرة':'set-side-table','سفرة دائرية':'set-dining','4 كراسي':'set-chair'}},
+  {id:'OFFER-LIVING-DINING',section:'ليفينج وسفرة',name:'Living & Dining',description:'A set we have already made and delivered, made again to your measurements.',shots:['set-living-dining','set-living','set-dining-room'],photos:{'ركنة':'set-sofa','ترابيزة قهوة':'set-coffee-table','ترابيزة جانبية صغيرة':'set-side-table','سفرة دائرية':'set-dining','4 كراسي':'set-chair'}},
   {id:'OFFER-BEDROOM',section:'غرفة النوم',project:'suite',name:'Complete bedroom',description:'The same bedroom we made for The Natural Wood Suite, made again to your room’s measurements.',shots:['IMG_0123','IMG_0125','IMG_0131','IMG_0126']},
   {id:'OFFER-LIVING',section:'الليفينج',project:'p11',name:'Complete living room',description:'The same living room we made for The Soft Gathering, made again to your room’s measurements.',shots:['p11-04','p11-05','p11-03','p11-01']},
   {id:'OFFER-DINING',section:'السفرة',project:'p12',name:'Complete dining room',description:'The same dining room we made for The Cane Dining Room, made again to your room’s measurements.',shots:['p12-05','p12-04','p12-01','p12-03']},
@@ -840,7 +841,7 @@ function panel(id,full){
 }
 function pieceCard(p){return `<a class="card" href="#item-${p.id}">${photo(pieceShots[p.id][0],t(p.name),'(max-width:760px) 45vw, 25vw')}<span class="price">${priceText(p.id)}</span><strong>${t(p.name)}</strong></a>`;}
 function offerCard(o){return `<a href="#item-${o.id}">${photo(o.shots[0],t(o.name),'(max-width:760px) 95vw, 25vw')}<strong>${t(o.name)}</strong><span>${safe(contents(o).join(lang==='ar'?'، ':', '))}</span><b class="price">${priceText(o.id)}</b>${offerLine(o)}</a>`;}
-const offerCards=()=>`<div class="promo">${liveOffers().map(offerCard).join('')}</div>`;
+const offerCards=()=>`<div class="promo posters">${liveOffers().map(offerCard).join('')}</div>`;
 const projectCover=key=>Object.values(covers).map(set=>set[key]).find(Boolean);
 function projectCard(key){return `<a class="card" href="#project-${key}">${photo(projectCover(key),t(projectData[key].title),'(max-width:760px) 45vw, 25vw')}<strong>${t(projectData[key].title)}</strong></a>`;}
 function searchForm(){return `<form class="search" role="search" data-search><input name="q" type="search" placeholder="${t('Looking for something specific?')}" aria-label="${t('Search')}"><button type="submit" aria-label="${t('Search')}">${$('.bar .search button').innerHTML}</button></form>`;}
@@ -848,9 +849,9 @@ function searchForm(){return `<form class="search" role="search" data-search><in
 // An offer is one photo of the whole set, what is in it, and one button. Its pieces follow, each on its own.
 function offerPanel(o,full){
   const name=t(o.name),message=`${t('Hello Elite Wood, I would like this offer:')} ${name}\n${contents(o).join(' + ')}`;
-  return `<article class="panel${o.sideBySide?' side-by-side':''}" data-panel="${o.id}">
-    ${!o.sideBySide?`<div class="thumbs">${o.shots.map((s,i)=>`<button type="button" data-shot="${s}" aria-label="${name} ${i+1}" aria-pressed="${i===0}">${photo(s,'','64px')}</button>`).join('')}</div>`:''}
-    <div class="shot">${o.shots.slice(0,o.sideBySide?2:1).map(s=>photo(s,name,'(max-width:760px) 90vw, 640px',full)).join('')}</div>
+  return `<article class="panel offer" data-panel="${o.id}">
+    <div class="thumbs">${o.shots.map((s,i)=>`<button type="button" data-shot="${s}" aria-label="${name} ${i+1}" aria-pressed="${i===0}">${photo(s,'','64px')}</button>`).join('')}</div>
+    <div class="shot">${photo(o.shots[0],name,'(max-width:760px) 90vw, 580px',full)}</div>
     <div class="buy">
       ${full?`<h1>${name}</h1>`:`<h2><a href="#item-${o.id}">${name}</a></h2>`}
       <p class="price">${priceText(o.id)}</p>${offerLine(o)}
@@ -893,7 +894,7 @@ const pages={
     const offer=liveOffer(id),p=product(id);
     if(offer){
       const others=liveOffers().filter(o=>o!==offer),grid=(title,html)=>html?`<h2 class="sub">${t(title)}</h2><div class="cards set">${html}</div>`:'';
-      return `<section class="block page">${crumbs(`<a href="#offers">${t('Room offers')}</a>`,t(offer.name))}${offerPanel(offer,true)}${grid('Each piece on its own',offerPieces(offer,offer.contents))}${grid('Not in the offer, sold separately',offerPieces(offer,offer.apart))}${others.length?`<h2 class="sub">${t('Other offers')}</h2><div class="promo">${others.map(offerCard).join('')}</div>`:''}</section>`;
+      return `<section class="block page">${crumbs(`<a href="#offers">${t('Room offers')}</a>`,t(offer.name))}${offerPanel(offer,true)}${grid('Each piece on its own',offerPieces(offer,offer.contents))}${grid('Not in the offer, sold separately',offerPieces(offer,offer.apart))}${others.length?`<h2 class="sub">${t('Other offers')}</h2><div class="promo posters">${others.map(offerCard).join('')}</div>`:''}</section>`;
     }
     const more=products.filter(x=>x.id!==id&&productSpaces[x.id].some(s=>productSpaces[id].includes(s))).slice(0,4);
     return `<section class="block page">${crumbs(`<a href="#shop-${productSpaces[id][0]}">${t(spaceNames[productSpaces[id][0]])}</a>`,t(p.name))}${panel(id,true)}${more.length?`<h2 class="sub">${t('You may also like')}</h2><div class="cards">${more.map(pieceCard).join('')}</div>`:''}</section>`;},
@@ -909,7 +910,7 @@ const pages={
     const list=products.filter(p=>(space==='all'||productSpaces[p.id].includes(space))&&hit(p.name,p.id,p.description,...productSpaces[p.id].map(s=>spaceNames[s])));
     const keys=projectKeys.filter(k=>(space==='all'||covers[space]?.[k])&&hit(projectData[k].title,projectData[k].description,projectData[k].code));
     const rooms=liveOffers().filter(o=>space==='all'&&hit(o.name,o.description,...contents(o)));
-    return `<section class="block page">${crumbs(t('Search'))}<h1>${t('Search results')}</h1><p class="term"></p>${list.length?`<div class="cards">${list.map(pieceCard).join('')}</div>`:''}${rooms.length?`<h2 class="sub">${t('Room offers')}</h2><div class="promo">${rooms.map(offerCard).join('')}</div>`:''}${keys.length?`<h2 class="sub">${t('Finished projects')}</h2><div class="cards">${keys.map(projectCard).join('')}</div>`:''}${list.length||rooms.length||keys.length?'':`<p>${t('Nothing matched. Try a simpler word such as bed, table or kitchen, or send us the idea on WhatsApp.')}</p>${searchForm()}`}</section>`;}
+    return `<section class="block page">${crumbs(t('Search'))}<h1>${t('Search results')}</h1><p class="term"></p>${list.length?`<div class="cards">${list.map(pieceCard).join('')}</div>`:''}${rooms.length?`<h2 class="sub">${t('Room offers')}</h2><div class="promo posters">${rooms.map(offerCard).join('')}</div>`:''}${keys.length?`<h2 class="sub">${t('Finished projects')}</h2><div class="cards">${keys.map(projectCard).join('')}</div>`:''}${list.length||rooms.length||keys.length?'':`<p>${t('Nothing matched. Try a simpler word such as bed, table or kitchen, or send us the idea on WhatsApp.')}</p>${searchForm()}`}</section>`;}
 };
 let query={q:'',cat:'all'};
 function route(){
