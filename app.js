@@ -139,7 +139,7 @@ const pages={
   projects(){return `<section class="block page">${crumbs(t('Finished projects'))}<h1>${t('Finished projects')}</h1><div class="cards">${site.projects.map(projectCard).join('')}</div></section>`;},
   project(id){
     const p=project(id),items=p.pieces.map(product).filter(Boolean),name=say(p.name);
-    return `<section class="block page">${crumbs(`<a href="#projects">${t('Finished projects')}</a>`,name)}<div class="project-head"><div><h1>${name}</h1><p>${say(p.about)}</p></div><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`${t('Hello Elite Wood, I would like something similar to:')} ${raw(p.name)} (${p.code})`)}">${t('Order something similar')}</a></div><div class="album">${p.photos.map((s,i)=>photo(s,`${name} ${i+1}`,'(max-width:760px) 95vw, 45vw')).join('')}${p.video?`<video src="assets/${safe(p.video)}" controls playsinline preload="none" poster="${safe(photoFile(p.photos[0]))}" aria-label="${name}"></video>`:''}</div>${items.length?`<h2 class="sub">${t('Pieces in this project')}</h2><div class="cards">${items.map(pieceCard).join('')}</div>`:''}</section>`;},
+    return `<section class="block page">${crumbs(`<a href="#projects">${t('Finished projects')}</a>`,name)}<div class="project-head"><div><h1>${name}</h1><p>${say(p.about)}</p></div><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`${t('Hello Elite Wood, I would like something similar to:')} ${raw(p.name)} (${p.code})`)}">${t('Order something similar')}</a></div><div class="album">${p.photos.map((s,i)=>photo(s,`${name} ${i+1}`,'(max-width:760px) 95vw, 45vw')).join('')}${p.video?`<video src="assets/${safe(p.video)}" controls controlslist="nodownload" playsinline preload="none" poster="${safe(photoFile(p.photos[0]))}" aria-label="${name}"></video>`:''}</div>${items.length?`<h2 class="sub">${t('Pieces in this project')}</h2><div class="cards">${items.map(pieceCard).join('')}</div>`:''}</section>`;},
   search(){
     const words=query.q.toLowerCase().split(/\s+/).filter(Boolean),space=query.cat;
     // Match the English text and the Arabic one, whichever language is on screen.
@@ -209,6 +209,9 @@ document.addEventListener('submit',e=>{
     $('#idea-done').hidden=false;$('#idea-done a').href=url;window.open(url,'_blank','noopener');
   }
 });
+
+// Makes saving a photo less easy: no right-click menu and no dragging. It cannot stop screenshots.
+for(const type of ['contextmenu','dragstart'])document.addEventListener(type,e=>{if(e.target.closest?.('img,video')||(type==='dragstart'&&e.target.querySelector?.('img')))e.preventDefault();});
 
 const langToggle=$('#lang-toggle');
 function labelLangToggle(){langToggle.textContent=lang==='ar'?'English':'عربي';langToggle.lang=lang==='ar'?'en':'ar';}
