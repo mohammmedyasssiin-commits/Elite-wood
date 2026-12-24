@@ -59,7 +59,10 @@ input::placeholder{color:#806d5e;opacity:1}
 .promo{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .promo a{position:relative;display:block}
 .promo img{aspect-ratio:323/375;object-fit:cover}
-.promo span{display:block;text-align:center;padding-top:10px}
+.promo a{text-align:center}
+.promo strong{display:block;font:400 19px/1.35 var(--serif);padding-top:12px}
+.promo span{display:block;color:var(--mid);font-size:14px;line-height:1.55;margin-block:3px 5px}
+.promo b{font-weight:600;font-size:15px}
 .panel{background:var(--paper);border:1px solid var(--line);padding:25px;display:grid;grid-template-columns:64px minmax(0,580px) minmax(0,1fr);gap:20px 19px}
 .panel+.panel{margin-top:28px}
 .thumbs{display:grid;gap:10px;align-content:start}
@@ -71,6 +74,8 @@ input::placeholder{color:#806d5e;opacity:1}
 .buy h1,.buy h2{font-size:22.4px}
 .buy .price{font-size:20px;margin-block:8px 18px}
 .about{color:var(--mid);max-width:46ch;margin:0 auto 22px}
+.includes{list-style:none;margin:0 auto 22px;padding:0;max-width:300px}.includes li{border-top:1px solid var(--line);padding-block:7px}.includes li:last-child{border-bottom:1px solid var(--line)}
+.offer-line,.promo .offer-line{display:block;color:var(--olive);font-weight:600;font-size:14px}.buy .offer-line{margin:-10px 0 18px}
 .buy legend{font-size:14px;font-weight:700;margin:0 auto 9px;padding:0}
 .buy label{display:inline-block;margin:0 2.5px 5px}
 .buy label input{position:absolute;opacity:0}
@@ -139,7 +144,7 @@ footer :focus-visible{outline-color:#f5e8d5}
 .drawer nav a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
 .drawer h2{margin-bottom:20px}
 .line{display:grid;grid-template-columns:80px 1fr;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}
-.line img{aspect-ratio:4/5;object-fit:cover}.line strong{display:block;font-weight:400;font-size:17px;line-height:1.4}.line span{color:var(--mid);font-size:14px}
+.line img{aspect-ratio:4/5;object-fit:cover}.line strong{display:block;font-weight:400;font-size:17px;line-height:1.4}.line span{display:block;color:var(--mid);font-size:14px}.line .price{color:var(--price)}
 .line .qty{width:140px;height:44px;margin-block:8px}.line .link{min-height:32px;font-size:14px}
 #order-send p{color:var(--mid);font-size:14px;margin-bottom:14px}
 
@@ -158,7 +163,7 @@ footer :focus-visible{outline-color:#f5e8d5}
   .plain{padding-block:46px 18px}
   .promo{grid-template-columns:minmax(0,1fr);gap:10px}
   .promo img{aspect-ratio:355/325;border-radius:4px}
-  .promo span{padding-block:6px 10px}
+  .promo a{padding-bottom:18px}
   .panel{grid-template-columns:minmax(0,1fr);padding:25px 20px;gap:12px}
   .shot{order:-1;padding-inline:15px}
   .thumbs{display:flex;justify-content:center;gap:8px}.thumbs button{width:52px}

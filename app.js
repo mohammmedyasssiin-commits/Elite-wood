@@ -751,27 +751,64 @@ const pieceShots={'EW-F18':['p14-06','p14-02','p14-01','p14-04'],'EW-F19':['p15-
 const colours=['Wood','Beige','White'];
 const spaceNames={all:'All pieces',kitchens:'Kitchens',bedroom:'Bedrooms',dining:'Dining Rooms',living:'Living & Reception',accents:'Accent Pieces'};
 const collections=[['bedroom','p08-04'],['kitchens','p13-02'],['living','p11-04'],['dining','p15-02']];
+// Rooms we have already made. "section" is the heading in prices.txt that holds the price, contents and offer line.
+const offers=[
+  {id:'OFFER-BEDROOM',section:'غرفة النوم',project:'suite',name:'Complete bedroom',description:'The same bedroom we made for The Natural Wood Suite, made again to your room’s measurements.',shots:['IMG_0123','IMG_0125','IMG_0131','IMG_0126']},
+  {id:'OFFER-LIVING',section:'الليفينج',project:'p11',name:'Complete living room',description:'The same living room we made for The Soft Gathering, made again to your room’s measurements.',shots:['p11-04','p11-05','p11-03','p11-01']},
+  {id:'OFFER-DINING',section:'السفرة',project:'p12',name:'Complete dining room',description:'The same dining room we made for The Cane Dining Room, made again to your room’s measurements.',shots:['p12-05','p12-04','p12-01','p12-03']},
+  {id:'OFFER-HOME',section:'3 غرف سوا',name:'Three rooms together',description:'Bedroom, living room and dining room in one order.',shots:['p12-04','IMG_0123','p11-04','p12-05']}
+];
+offers.forEach(offer=>{pieceShots[offer.id]=offer.shots;});
 const spots=[['EW-F01',68.5,36],['EW-F02',26,60]];
 
 const $=(s,root=document)=>root.querySelector(s);
 const $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const main=$('#main');
-const product=id=>products.find(p=>p.id===id);
+const product=id=>products.find(p=>p.id===id)||liveOffers().find(o=>o.id===id);
 // Markup below is built only from the fixed local catalogue; typed text is always set with textContent.
 function photo(name,alt,sizes,eager){return `<img src="assets/sm/${name}.webp" srcset="assets/sm/${name}.webp 600w, assets/${name}.webp 1350w" sizes="${sizes}" alt="${alt}"${eager?'':' loading="lazy"'} decoding="async">`;}
 const waLink=text=>`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 const crumbs=(...items)=>`<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">${t('Home')}</a>${items.map(x=>`<span>${x}</span>`).join('')}</nav>`;
 
+/* ---------- Prices and offers, all typed in prices.txt ---------- */
+const prices={};
+const liveOffers=()=>offers.filter(offer=>prices[offer.id]);
+function readPrices(text){
+  let offer=null,inPieces=false;
+  for(const line of text.split(/\r?\n/)){
+    const heading=line.match(/^\s*\[(.+)\]\s*$/)?.[1].trim();
+    if(heading){inPieces=heading==='القطع';offer=offers.find(o=>o.section===heading);continue;}
+    const at=line.indexOf('=');
+    if(at<0)continue;
+    const label=line.slice(0,at).trim(),value=line.slice(at+1).trim();
+    if(inPieces){const id=label.match(/EW-F\d+/)?.[0];if(id&&value)prices[id]=value;}
+    else if(offer&&label==='السعر'&&value)prices[offer.id]=value;
+    else if(offer&&label==='القطع')offer.contents=value.split('+').map(x=>x.trim()).filter(Boolean);
+    else if(offer&&label==='جملة العرض')offer.line=value;
+  }
+}
+const safe=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+// Typed text is Arabic; names the site already knows are shown in the visitor's language.
+const typed=s=>lang==='ar'?s:Object.keys(AR).find(key=>AR[key]===s)||s;
+function priceText(id){
+  const value=prices[id];
+  if(!value)return t('Priced to your size');
+  const number=value.replace(/[,\s]/g,'');
+  return /^\d+$/.test(number)?`${Number(number).toLocaleString('en-US')} ${t('EGP')}`:`<bdi>${safe(value)}</bdi>`;
+}
+const contents=offer=>(offer.contents||[]).map(typed);
+const offerLine=offer=>offer.line?`<span class="offer-line"><bdi>${safe(offer.line)}</bdi></span>`:'';
+
 /* ---------- Order list ---------- */
 let order=[];
-try{order=(JSON.parse(localStorage.getItem('ew-order'))||[]).filter(line=>product(line.id)&&colours.includes(line.colour)&&line.qty>0);}catch{/* No saved order, or storage is blocked. */}
-function lineText(line){return `${line.qty} × ${t(product(line.id).name)} (${line.id})، ${t('Colour')}: ${t(line.colour)}`.replace('،',lang==='ar'?'،':',');}
+function loadOrder(){try{order=(JSON.parse(localStorage.getItem('ew-order'))||[]).filter(line=>product(line.id)&&colours.includes(line.colour)&&line.qty>0);}catch{/* No saved order, or storage is blocked. */}}
+function lineText(line){return `${line.qty} × ${t(product(line.id).name)} (${line.id})، ${t('Colour')}: ${t(line.colour)}${product(line.id).section?` [${contents(product(line.id)).join(' + ')}]`:''}`.replace('،',lang==='ar'?'،':',');}
 function orderMessage(lines){return `${t('Hello Elite Wood, I would like to order:')}\n${lines.map(lineText).join('\n')}`;}
 function saveOrder(){try{localStorage.setItem('ew-order',JSON.stringify(order));}catch{/* The order lasts for this visit only. */}renderOrder();}
 function renderOrder(){
   const count=order.reduce((sum,line)=>sum+line.qty,0);
   $('#order-count').hidden=!count;$('#order-count').textContent=count;
-  $('#order-items').innerHTML=order.length?order.map((line,i)=>`<div class="line">${photo(pieceShots[line.id][0],'','80px')}<div><strong>${t(product(line.id).name)}</strong><span>${t(line.colour)}</span>${quantity(line.qty,`data-line="${i}"`)}<button type="button" class="link" data-remove="${i}">${t('Remove')}</button></div></div>`).join(''):`<p>${t('No pieces yet. Open any piece and add it here.')}</p>`;
+  $('#order-items').innerHTML=order.length?order.map((line,i)=>`<div class="line">${photo(pieceShots[line.id][0],'','80px')}<div><strong>${t(product(line.id).name)}</strong><span>${t(line.colour)}</span><span class="price">${priceText(line.id)}</span>${quantity(line.qty,`data-line="${i}"`)}<button type="button" class="link" data-remove="${i}">${t('Remove')}</button></div></div>`).join(''):`<p>${t('No pieces yet. Open any piece and add it here.')}</p>`;
   $('#order-send').hidden=!order.length;
   $('#order-send a').href=waLink(orderMessage(order));
 }
@@ -785,8 +822,8 @@ function panel(id,full){
     <div class="shot">${photo(shots[0],name,'(max-width:760px) 90vw, 580px',full)}</div>
     <div class="buy">
       ${full?`<h1>${name}</h1>`:`<h2><a href="#item-${id}">${name}</a></h2>`}
-      <p class="price">${t('Priced to your size')}</p>
-      ${full?`<p class="about">${t(p.description)}</p>`:''}
+      <p class="price">${priceText(id)}</p>${p.section?offerLine(p):''}
+      ${full?`<p class="about">${t(p.description)}${p.project?` <a class="link" href="#project-${p.project}">${t('View the project')}</a>`:''}</p>`:''}${p.section?`<ul class="includes" aria-label="${t('What is in the offer')}">${contents(p).map(x=>`<li>${safe(x)}</li>`).join('')}</ul>`:''}
       <fieldset><legend>${t('Choose a colour')}</legend>${colours.map((c,i)=>`<label><input type="radio" name="colour-${id}" value="${c}"${i===0?' checked':''}><span>${t(c)}</span></label>`).join('')}</fieldset>
       <strong class="qty-label">${t('Quantity')}</strong>
       <div class="buy-row">${quantity(1)}<button type="button" class="btn" data-add="${id}">${t('Add to order')}</button></div>
@@ -795,7 +832,9 @@ function panel(id,full){
     </div>
   </article>`;
 }
-function pieceCard(p){return `<a class="card" href="#item-${p.id}">${photo(pieceShots[p.id][0],t(p.name),'(max-width:760px) 45vw, 25vw')}<span class="price">${t('Priced to your size')}</span><strong>${t(p.name)}</strong></a>`;}
+function pieceCard(p){return `<a class="card" href="#item-${p.id}">${photo(pieceShots[p.id][0],t(p.name),'(max-width:760px) 45vw, 25vw')}<span class="price">${priceText(p.id)}</span><strong>${t(p.name)}</strong></a>`;}
+function offerCard(o){return `<a href="#item-${o.id}">${photo(o.shots[0],t(o.name),'(max-width:760px) 95vw, 25vw')}<strong>${t(o.name)}</strong><span>${safe(contents(o).join(lang==='ar'?'، ':', '))}</span><b class="price">${priceText(o.id)}</b>${offerLine(o)}</a>`;}
+const offerCards=()=>`<div class="promo">${liveOffers().map(offerCard).join('')}</div>`;
 const projectCover=key=>Object.values(covers).map(set=>set[key]).find(Boolean);
 function projectCard(key){return `<a class="card" href="#project-${key}">${photo(projectCover(key),t(projectData[key].title),'(max-width:760px) 45vw, 25vw')}<strong>${t(projectData[key].title)}</strong></a>`;}
 function searchForm(){return `<form class="search" role="search" data-search><input name="q" type="search" placeholder="${t('Looking for something specific?')}" aria-label="${t('Search')}"><button type="submit" aria-label="${t('Search')}">${$('.bar .search button').innerHTML}</button></form>`;}
@@ -805,7 +844,8 @@ const projectKeys=Object.keys(projectData).sort((a,b)=>projectData[b].code.local
 const pages={
   home(){return `
     <section class="hero">${photo('p11-01',t('Oak coffee table and cream corner sofa made by Elite Wood'),'100vw',true)}<div><a class="btn" href="#shop-all">${t('Browse the pieces')}</a><a class="btn wa" href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">${t('Order on WhatsApp')}</a></div></section>
-    <section class="block"><h2 class="plain">${t('Browse by room')}</h2><div class="promo">${collections.map(([k,s])=>`<a href="#shop-${k}">${photo(s,'','(max-width:760px) 95vw, 25vw')}<span>${t(spaceNames[k])}</span></a>`).join('')}</div></section>
+    <section class="block"><h2 class="plain">${t('Browse by room')}</h2><div class="promo">${collections.map(([k,s])=>`<a href="#shop-${k}">${photo(s,'','(max-width:760px) 95vw, 25vw')}<strong>${t(spaceNames[k])}</strong></a>`).join('')}</div></section>
+    ${liveOffers().length?`<section class="block"><h2 class="plain">${t('Room offers')}</h2>${offerCards()}</section>`:''}
     <section class="block">${panel('EW-F15')}${panel('EW-F13')}</section>
     <section class="block look"><div class="look-text"><h2>${t('The Natural Wood Suite')}</h2><strong>${t('A calm room in cane and oak tones.')}</strong><p>${t('Cane headboard bed and a wooden daybed, made together so the wood and proportions match. Tap a point to see the piece.')}</p><a class="btn" href="#project-suite">${t('View the project')}</a></div>
       <div class="look-photo">${photo('suite-look',t('The Natural Wood Suite'),'(max-width:760px) 95vw, 900px')}${spots.map(([id,x,y])=>`<button type="button" class="spot" style="left:${x}%;top:${y}%" aria-expanded="false" aria-label="${t(product(id).name)}"></button><a class="tip" hidden style="left:${x}%;top:${y}%" href="#item-${id}">${photo(pieceShots[id][0],'','80px')}<span><b>${t(product(id).name)}</b><i>${t('View piece')}</i></span></a>`).join('')}</div></section>
@@ -815,9 +855,15 @@ const pages={
     const list=products.filter(p=>space==='all'||productSpaces[p.id].includes(space));
     const keys=space==='all'?[]:Object.keys(covers[space]||{});
     return `<section class="block page">${crumbs(t(spaceNames[space]))}<h1>${t(spaceNames[space])}</h1><div class="shop"><aside><h2>${t('Categories')}</h2>${Object.entries(spaceNames).map(([k,n])=>`<a href="#shop-${k}"${k===space?' aria-current="page"':''}>${t(n)} (${k==='all'?products.length:products.filter(p=>productSpaces[p.id].includes(k)).length})</a>`).join('')}</aside><div><div class="cards">${list.map(pieceCard).join('')}</div>${keys.length?`<h2 class="sub">${t('Finished projects')}</h2><div class="cards">${keys.map(projectCard).join('')}</div>`:''}</div></div></section>`;},
+  offers(){return `<section class="block page">${crumbs(t('Room offers'))}<h1>${t('Room offers')}</h1>${offerCards()}</section>`;},
   item(id){
-    const more=products.filter(p=>p.id!==id&&productSpaces[p.id].some(s=>productSpaces[id].includes(s))).slice(0,4);
-    return `<section class="block page">${crumbs(`<a href="#shop-${productSpaces[id][0]}">${t(spaceNames[productSpaces[id][0]])}</a>`,t(product(id).name))}${panel(id,true)}${more.length?`<h2 class="sub">${t('You may also like')}</h2><div class="cards">${more.map(pieceCard).join('')}</div>`:''}</section>`;},
+    const p=product(id);
+    if(p.section){
+      const others=liveOffers().filter(o=>o!==p);
+      return `<section class="block page">${crumbs(`<a href="#offers">${t('Room offers')}</a>`,t(p.name))}${panel(id,true)}${others.length?`<h2 class="sub">${t('Other offers')}</h2><div class="promo">${others.map(offerCard).join('')}</div>`:''}</section>`;
+    }
+    const more=products.filter(x=>x.id!==id&&productSpaces[x.id].some(s=>productSpaces[id].includes(s))).slice(0,4);
+    return `<section class="block page">${crumbs(`<a href="#shop-${productSpaces[id][0]}">${t(spaceNames[productSpaces[id][0]])}</a>`,t(p.name))}${panel(id,true)}${more.length?`<h2 class="sub">${t('You may also like')}</h2><div class="cards">${more.map(pieceCard).join('')}</div>`:''}</section>`;},
   projects(){return `<section class="block page">${crumbs(t('Finished projects'))}<h1>${t('Finished projects')}</h1><div class="cards">${projectKeys.map(projectCard).join('')}</div></section>`;},
   project(key){
     const p=projectData[key],items=[...new Set(Object.values(roomViews[key]||{}).flatMap(v=>v.items||[]))].filter(product),first=projectCover(key);
@@ -829,7 +875,8 @@ const pages={
     const hit=(...parts)=>{const text=parts.flatMap(x=>[x,AR[x]||'',t(x)]).join(' ').toLowerCase();return words.every(w=>text.includes(w));};
     const list=products.filter(p=>(space==='all'||productSpaces[p.id].includes(space))&&hit(p.name,p.id,p.description,...productSpaces[p.id].map(s=>spaceNames[s])));
     const keys=projectKeys.filter(k=>(space==='all'||covers[space]?.[k])&&hit(projectData[k].title,projectData[k].description,projectData[k].code));
-    return `<section class="block page">${crumbs(t('Search'))}<h1>${t('Search results')}</h1><p class="term"></p>${list.length?`<div class="cards">${list.map(pieceCard).join('')}</div>`:''}${keys.length?`<h2 class="sub">${t('Finished projects')}</h2><div class="cards">${keys.map(projectCard).join('')}</div>`:''}${list.length||keys.length?'':`<p>${t('Nothing matched. Try a simpler word such as bed, table or kitchen, or send us the idea on WhatsApp.')}</p>${searchForm()}`}</section>`;}
+    const rooms=liveOffers().filter(o=>space==='all'&&hit(o.name,o.description,...contents(o)));
+    return `<section class="block page">${crumbs(t('Search'))}<h1>${t('Search results')}</h1><p class="term"></p>${list.length?`<div class="cards">${list.map(pieceCard).join('')}</div>`:''}${rooms.length?`<h2 class="sub">${t('Room offers')}</h2><div class="promo">${rooms.map(offerCard).join('')}</div>`:''}${keys.length?`<h2 class="sub">${t('Finished projects')}</h2><div class="cards">${keys.map(projectCard).join('')}</div>`:''}${list.length||rooms.length||keys.length?'':`<p>${t('Nothing matched. Try a simpler word such as bed, table or kitchen, or send us the idea on WhatsApp.')}</p>${searchForm()}`}</section>`;}
 };
 let query={q:'',cat:'all'};
 function route(){
@@ -837,6 +884,7 @@ function route(){
   if(name==='shop'&&spaceNames[arg])return ['shop',arg];
   if(name==='item'&&product(arg))return ['item',arg];
   if(name==='project'&&projectData[arg])return ['project',arg];
+  if(name==='offers'&&liveOffers().length)return [name];
   if(name==='projects'||name==='search')return [name];
   return ['home'];
 }
@@ -899,4 +947,11 @@ langToggle.addEventListener('click',()=>{
 });
 // Once the links scroll away, the menu button takes their place.
 new IntersectionObserver(([entry])=>$('.bar').classList.toggle('stuck',!entry.isIntersecting),{rootMargin:'-90px 0px 0px 0px'}).observe($('#links'));
-labelLangToggle();render();
+labelLangToggle();
+// The page waits for the prices, but never for long, and still opens without them.
+const priceFile=fetch('prices.txt',{cache:'no-cache',signal:AbortSignal.timeout(3000)}).then(r=>r.ok?r.text():'').catch(()=>'');
+priceFile.then(text=>{
+  readPrices(text);loadOrder();
+  $$('a[href="#offers"]').forEach(link=>{link.hidden=!liveOffers().length;});
+  render();
+});
