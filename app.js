@@ -33,9 +33,12 @@ const liveOffers=()=>site.offers.filter(offer=>offer.visible);
 const liveOffer=id=>liveOffers().find(offer=>offer.id===id);
 // No price typed: nothing at all is shown in its place.
 const priceTag=(value,tag='span')=>value?`<${tag} class="price">${priceLabel(value)}</${tag}>`:'';
+// A plain number, or a range such as 28000-35000, gets separators and the currency. Anything else shows as typed.
 function priceLabel(value){
-  const number=value.replace(/[,\s]/g,'');
-  return /^\d+$/.test(number)?`${Number(number).toLocaleString('en-US')} ${t('EGP')}`:`<bdi>${safe(value)}</bdi>`;
+  const plain=value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g,'');
+  if(!/^\d+([-–—]\d+)?$/.test(plain))return `<bdi>${safe(value)}</bdi>`;
+  // Kept left to right in Arabic too, so the lower number stays where it was typed.
+  return `<bdi dir="ltr">${plain.split(/[-–—]/).map(n=>Number(n).toLocaleString('en-US')).join(' - ')}</bdi> ${t('EGP')}`;
 }
 // An offer holds catalogue pieces, whole rooms (other offers) and pieces that exist only in it.
 const itemName=item=>raw(item.piece?product(item.piece)?.name:item.offer?site.offers.find(o=>o.id===item.offer)?.name:item.name);
