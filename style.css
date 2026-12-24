@@ -121,7 +121,6 @@ input::placeholder{color:#806d5e;opacity:1}
 .page>.panel{margin-top:22px}
 .crumbs{display:flex;flex-wrap:wrap;color:var(--mid)}
 .crumbs a{color:var(--price)}.crumbs span::before{content:'›';margin-inline:9px;color:var(--mid)}
-[dir=rtl] .crumbs span::before{content:'‹'}
 .sub{margin-block:52px 20px}
 .shop{display:grid;grid-template-columns:187px minmax(0,1fr);gap:25px}
 .shop aside h2{font-size:18px;padding-bottom:16px;border-bottom:2px solid var(--line);margin-bottom:12px}
