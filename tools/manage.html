@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <!-- This page can talk to GitHub and nowhere else. The access key is never written into any file. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com https://raw.githubusercontent.com; img-src blob: https://raw.githubusercontent.com; media-src https://raw.githubusercontent.com; font-src https://raw.githubusercontent.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com https://raw.githubusercontent.com; img-src blob: data: https://raw.githubusercontent.com; media-src https://raw.githubusercontent.com; font-src https://raw.githubusercontent.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
 <title>إدارة موقع Elite Wood</title>
 <style>
 @font-face{font-family:'Plex Arabic';font-weight:400;font-display:swap;src:url('https://raw.githubusercontent.com/mohammmedyasssiin-commits/Elite-wood/arabic-and-fast-images/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2') format('woff2')}
@@ -95,6 +95,7 @@ dialog ol{margin:0;padding-inline-start:22px;display:grid;gap:10px}
   .two{grid-template-columns:1fr}
   .item{grid-template-columns:48px minmax(0,1fr) auto}.item .price{grid-column:1/-1;order:1}
   main{padding:18px 12px}
+  #size{display:none}
   #bar{padding:10px 12px}#state{flex:1 0 100%}#bar .btn{flex:1}
 }
 </style>
@@ -123,8 +124,7 @@ dialog ol{margin:0;padding-inline-start:22px;display:grid;gap:10px}
 <dialog id="ask" aria-labelledby="ask-title"><div class="stack"><h2 id="ask-title"></h2><div id="ask-body" class="stack"></div><div class="end" id="ask-end"></div></div></dialog>
 <dialog id="preview" aria-label="معاينة"><div class="top"><b>معاينة قبل الحفظ</b><span class="hint">محدش شايفها غيرك</span><span style="margin-inline-start:auto"></span><button class="btn small" type="button" id="size">شكل الموبايل</button><button class="btn small" type="button" id="preview-close">اقفل</button></div><div class="stage"></div></dialog>
 
-<script>
-"use strict";
+<script type="module">
 const REPO='mohammmedyasssiin-commits/Elite-wood';
 const API=`https://api.github.com/repos/${REPO}`;
 const RAW=`https://raw.githubusercontent.com/${REPO}`;
@@ -555,7 +555,7 @@ $('look').addEventListener('click',async()=>{
   $('look').disabled=true;
   try{
     const [html,css,ar,app]=await Promise.all(['index.html','style.css','ar.js','app.js'].map(f=>rawText(sha,f)));
-    const boot=`const ready=new Promise(ok=>addEventListener('message',e=>{if(e.source!==parent||!e.data.content)return;window.EW_FILES=Object.fromEntries(e.data.files.map(([n,b])=>[n,URL.createObjectURL(b)]));ok(e.data.content);}));window.fetch=()=>ready.then(c=>new Response(c));document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();location.hash=a.getAttribute('href');}});`;
+    const boot=`Object.defineProperty(navigator,'language',{value:'ar'});const ready=new Promise(ok=>addEventListener('message',e=>{if(e.source!==parent||!e.data.content)return;window.EW_FILES=Object.fromEntries(e.data.files.map(([n,b])=>[n,URL.createObjectURL(b)]));ok(e.data.content);}));window.fetch=()=>ready.then(c=>new Response(c));document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();location.hash=a.getAttribute('href');}});`;
     const page=html.replace('<head>',()=>`<head><base href="${RAW}/${sha}/">`).replace('<html lang="en">','<html lang="ar" dir="rtl">')
       .replace('<link rel="stylesheet" href="style.css">',()=>`<style>${css}</style>`)
       .replace('<script src="ar.js"><\/script>',()=>`<script>${boot}<\/script><script>${ar}<\/script>`)
